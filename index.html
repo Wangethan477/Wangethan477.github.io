@@ -25,7 +25,8 @@ p{color:#999;line-height:1.9}
 .photo img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;transition:transform .6s}
 .photo img:hover{transform:scale(1.03)}
 .photo.wide{grid-column:span 2}
-#globe{width:100%;height:360px;background:#090909}
+#solar{width:100%;height:min(78vh,620px);background:radial-gradient(ellipse at center,#10131f 0%,#090909 70%);border:1px solid #222;border-radius:6px;cursor:grab;touch-action:none}
+#solar:active{cursor:grabbing}
 .map{width:100%;height:300px;border:0;filter:grayscale(1)}
 .track{display:flex;justify-content:space-between;gap:16px;padding:13px 4px;border-bottom:1px solid #222}
 .track .t{color:#eee}
@@ -51,7 +52,7 @@ footer{padding:40px 8%;color:#666;font-size:12px}
 <div>
 <a href="#about">ABOUT</a>
 <a href="#journey">JOURNEY</a>
-<a href="#earth">EARTH</a>
+<a href="#earth">SOLAR SYSTEM</a>
 <a href="#music">MUSIC</a>
 </div>
 </nav>
@@ -97,10 +98,10 @@ This is my little corner of the internet.</p>
 </section>
 
 <section id="earth">
-<div class="tag">03 / THE EARTH</div>
-<h2>ONE PLANET.<br>ENDLESS STORIES.</h2>
-<p>Drag to explore our beautiful planet.</p>
-<div id="globe"></div>
+<div class="tag">03 / THE SOLAR SYSTEM</div>
+<h2>ONE SYSTEM.<br>ENDLESS STORIES.</h2>
+<p>拖动可以手动转动整个太阳系，双指或滚轮缩放。八大行星沿各自的轨道运行。</p>
+<canvas id="solar" style="margin-top:26px"></canvas>
 </section>
 
 <section id="music">
@@ -172,19 +173,73 @@ W. — WANGETHAN477<br><br>
 MADE WITH CURIOSITY. © 2026
 </footer>
 
-<script src="https://unpkg.com/globe.gl"></script>
 <script>
-const el=document.getElementById('globe');
-if(window.Globe){
-const globe=Globe()(el)
-.globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
-.backgroundColor('#090909')
-.showAtmosphere(true)
-.atmosphereColor('#777777')
-.atmosphereAltitude(0.15);
-globe.controls().autoRotate=true;
-globe.controls().autoRotateSpeed=0.5;
+(function(){
+const cv=document.getElementById('solar'),ctx=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+resize();addEventListener('resize',resize);
+const planets=[
+{name:'水星 Mercury',r:14,size:2.2,color:'#b8a89a',speed:1.60,phase:0.5},
+{name:'金星 Venus',r:21,size:3.6,color:'#e8c47a',speed:1.17,phase:2.4},
+{name:'地球 Earth',r:29,size:3.8,color:'#5aa2e8',speed:1.00,phase:4.1},
+{name:'火星 Mars',r:37,size:2.9,color:'#d96b43',speed:0.81,phase:1.2},
+{name:'木星 Jupiter',r:50,size:9.5,color:'#d8b48f',speed:0.44,phase:5.3},
+{name:'土星 Saturn',r:64,size:8.0,color:'#e3cf9e',speed:0.32,phase:3.0,ring:true},
+{name:'天王星 Uranus',r:78,size:5.6,color:'#8fd4d9',speed:0.23,phase:0.9},
+{name:'海王星 Neptune',r:91,size:5.4,color:'#5b7fe8',speed:0.18,phase:5.9}];
+const stars=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.3+0.3,a:Math.random()*0.7+0.2}));
+let yaw=0.6,pitch=0.95,zoom=1,dragging=false,lx=0,ly=0,vyaw=0.0006,pinch=0;
+cv.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-lx)*0.008;pitch+=(e.clientY-ly)*0.008;pitch=Math.max(0.08,Math.min(1.5,pitch));lx=e.clientX;ly=e.clientY;});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>dragging=false));
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.45,Math.min(2.6,zoom*(e.deltaY<0?1.08:0.93)));},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.max(0.45,Math.min(2.6,zoom*d/pinch));pinch=d;}},{passive:false});
+cv.addEventListener('touchend',()=>pinch=0);
+function project(x,y,z){
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ let X=x*cy-z*sy, Z=x*sy+z*cy, Y=y*cp-Z*sp; Z=y*sp+Z*cp;
+ const scale=Math.min(W,H)/150*zoom, f=340/(340+Z*scale*0.55);
+ return [W/2+X*scale*f,H/2+Y*scale*f,Z,f];
 }
+let t0=performance.now();
+function frame(now){
+ const t=(now-t0)/1000;
+ if(!dragging)yaw+=vyaw;
+ ctx.clearRect(0,0,W,H);
+ for(const st of stars){ctx.globalAlpha=st.a;ctx.fillStyle='#fff';ctx.fillRect(st.x*W,st.y*H,st.s,st.s);}
+ ctx.globalAlpha=1;
+ const draw=[];
+ for(const p of planets){
+  ctx.beginPath();
+  for(let i=0;i<=90;i++){const a=i/90*Math.PI*2;const q=project(Math.cos(a)*p.r,0,Math.sin(a)*p.r);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}
+  ctx.strokeStyle='rgba(190,200,230,0.22)';ctx.lineWidth=1;ctx.stroke();
+  const a=p.phase+t*p.speed*0.28;
+  draw.push({p,q:project(Math.cos(a)*p.r,0,Math.sin(a)*p.r)});
+ }
+ draw.push({sun:true,q:project(0,0,0)});
+ draw.sort((a,b)=>b.q[2]-a.q[2]);
+ for(const d of draw){
+  const [x,y,,f]=d.q;
+  if(d.sun){
+   const R=11*f*zoom, g=ctx.createRadialGradient(x,y,0,x,y,R*3.2);
+   g.addColorStop(0,'rgba(255,220,150,0.95)');g.addColorStop(0.35,'rgba(255,170,60,0.45)');g.addColorStop(1,'rgba(255,140,0,0)');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*3.2,0,7);ctx.fill();
+   ctx.fillStyle='#ffd98a';ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+   ctx.fillStyle='rgba(255,240,210,0.9)';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('太阳 Sun',x,y-R-8);
+  }else{
+   const p=d.p,R=Math.max(1.4,p.size*f*zoom);
+   if(p.ring){ctx.save();ctx.translate(x,y);ctx.rotate(-0.35);ctx.strokeStyle='rgba(227,207,158,0.75)';ctx.lineWidth=Math.max(1.4,R*0.32);ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*0.55,0,0,7);ctx.stroke();ctx.restore();}
+   const g=ctx.createRadialGradient(x-R*0.4,y-R*0.4,R*0.1,x,y,R);
+   g.addColorStop(0,'#ffffff');g.addColorStop(0.25,p.color);g.addColorStop(1,'#0a0a12');
+   ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.fill();
+   ctx.fillStyle='rgba(230,235,250,0.85)';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(p.name,x,y-R-6);
+  }
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
