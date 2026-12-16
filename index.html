@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wangethan — Personal Universe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#090909;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+nav{position:sticky;top:0;z-index:10;background:#090909dd;backdrop-filter:blur(15px);padding:22px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #292929}
+nav a{color:#aaa;text-decoration:none;font-size:12px;margin-left:15px}
+.logo{font-size:17px;font-weight:700;letter-spacing:3px}
+section{padding:90px 8%;border-bottom:1px solid #222}
+.tag{color:#888;font-size:11px;letter-spacing:4px}
+h1{font-size:clamp(48px,12vw,100px);line-height:1.05;letter-spacing:-5px;margin:28px 0}
+h2{font-size:38px;margin:18px 0 30px;letter-spacing:-1px}
+p{color:#999;line-height:1.9}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
+.hero p{max-width:440px}
+.btn{display:inline-block;margin-top:30px;padding:14px 24px;border:1px solid #555;color:white;text-decoration:none;font-size:12px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo{background:#202020;min-height:190px;display:flex;align-items:end;padding:18px;color:#aaa}
+.photo img{width:100%;height:100%;object-fit:cover}
+#globe{width:100%;height:360px;background:#090909}
+.map{width:100%;height:300px;border:0;filter:grayscale(1)}
+.music{padding:22px;border:1px solid #333;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+.music a{color:white;text-decoration:none}
+footer{padding:40px 8%;color:#666;font-size:12px}
+@media(max-width:600px){nav a{margin-left:8px;font-size:10px}section{padding:70px 7%}.grid{grid-template-columns:1fr}h1{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">W.</div>
+<div>
+<a href="#about">ABOUT</a>
+<a href="#journey">JOURNEY</a>
+<a href="#earth">EARTH</a>
+<a href="#music">MUSIC</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="tag">WELCOME TO MY WORLD · 2026</div>
+<h1>MY<br>UNIVERSE.</h1>
+<p>A personal space to collect moments, explore the world, discover music and document life.</p>
+<a class="btn" href="#about">EXPLORE MY WORLD ↗</a>
+</section>
+
+<section id="about">
+<div class="tag">01 / ABOUT</div>
+<h2>A LITTLE ABOUT ME.</h2>
+<p>Hello, I'm Ethan.<br>
+A university student, a traveler and an explorer.<br>
+I love photography, music, technology and discovering new places.<br>
+This is my little corner of the internet.</p>
+</section>
+
+<section id="journey">
+<div class="tag">02 / JOURNEY</div>
+<h2>COLLECTING MOMENTS.</h2>
+<p>Every journey tells a story. More photographs coming soon.</p>
+<div class="grid" style="margin-top:30px">
+<div class="photo">01 — TRAVEL DIARY</div>
+<div class="photo">02 — CITY STORIES</div>
+<div class="photo">03 — LANDSCAPES</div>
+<div class="photo">04 — MOMENTS</div>
+</div>
+<p style="margin-top:25px">EXPLORE THE MAP ↗</p>
+<iframe class="map" src="https://www.openstreetmap.org/export/embed.html?bbox=100%2C0%2C125%2C25&layer=mapnik" loading="lazy"></iframe>
+</section>
+
+<section id="earth">
+<div class="tag">03 / THE EARTH</div>
+<h2>ONE PLANET.<br>ENDLESS STORIES.</h2>
+<p>Drag to explore our beautiful planet.</p>
+<div id="globe"></div>
+</section>
+
+<section id="music">
+<div class="tag">04 / SOUNDTRACK</div>
+<h2>MY SOUNDTRACK.</h2>
+<p>Music makes every moment unforgettable.</p>
+<div class="music">
+<span>♫ &nbsp; MY FAVORITE MUSIC</span>
+<a href="https://music.youtube.com/" target="_blank">LISTEN ↗</a>
+</div>
+<div class="music">
+<span>♫ &nbsp; DISCOVER NEW SOUNDS</span>
+<a href="https://open.spotify.com/" target="_blank">EXPLORE ↗</a>
+</div>
+</section>
+
+<footer>
+W. — WANGETHAN477<br><br>
+MADE WITH CURIOSITY. © 2026
+</footer>
+
+<script src="https://unpkg.com/globe.gl"></script>
+<script>
+const el=document.getElementById('globe');
+if(window.Globe){
+const globe=Globe()(el)
+.globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+.backgroundColor('#090909')
+.showAtmosphere(true)
+.atmosphereColor('#777777')
+.atmosphereAltitude(0.15);
+globe.controls().autoRotate=true;
+globe.controls().autoRotateSpeed=0.5;
+}
+</script>
+</body>
+</html>
