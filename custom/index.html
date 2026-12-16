@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>为你定制 · 节日情感定制页</title>
+<meta name="description" content="圣诞粒子树、表白页、生日页、纪念日页专属定制。挂上你们的照片和心里话，生成专属链接，29元起。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e8c476;--gold2:#f6e2b3;--ink:#eef1ff;--muted:rgba(226,232,255,.62);--glass:rgba(255,255,255,.055);--line:rgba(255,255,255,.11)}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#060a1c;color:var(--ink);overflow-x:hidden;line-height:1.6}
+.bg{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 600px at 85% -10%,rgba(96,64,180,.42),transparent 60%),
+ radial-gradient(800px 560px at -15% 30%,rgba(24,72,140,.5),transparent 60%),
+ radial-gradient(700px 520px at 60% 115%,rgba(150,52,96,.32),transparent 60%),
+ linear-gradient(180deg,#070b20,#050816 55%,#070a1e)}
+#stars{position:fixed;inset:0;z-index:-1;opacity:.85}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-size:15px;letter-spacing:.34em;color:var(--gold2);font-weight:600}
+.logo small{display:block;letter-spacing:.18em;font-size:10px;color:var(--muted);margin-top:3px;font-weight:400}
+.nav-cta{font-size:13px;color:#0a0f24;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 8px 28px rgba(232,196,118,.28)}
+.hero{text-align:center;padding:56px 0 30px}
+.eyebrow{font-size:12px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(38px,8.5vw,68px);line-height:1.16;font-weight:700;letter-spacing:.01em;margin:20px 0 16px}
+h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--gold2) 45%,#e9a8c0 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(15px,3.8vw,18px);max-width:560px;margin:0 auto}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;transition:transform .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-gold{color:#0a0f24;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 36px rgba(232,196,118,.32)}
+.btn-glass{color:var(--ink);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.stats{display:flex;justify-content:center;gap:clamp(22px,7vw,64px);margin:46px 0 8px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--gold2);font-weight:700}
+.stats span{font-size:12px;color:var(--muted);letter-spacing:.14em}
+section{padding:64px 0 8px}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head .eyebrow{font-size:11px}
+h2{font-size:clamp(26px,6vw,38px);font-weight:700;margin-top:12px}
+.sec-head p{color:var(--muted);margin-top:10px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:26px;overflow:hidden;backdrop-filter:blur(16px);transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(232,196,118,.45)}
+.thumb{height:190px;position:relative;overflow:hidden}
+.thumb canvas{width:100%;height:100%;display:block}
+.thumb .tag{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.16em;padding:5px 12px;border-radius:999px;background:rgba(6,10,28,.55);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--gold2)}
+.card-body{padding:20px 20px 22px}
+.card-body h3{font-size:19px;font-weight:700}
+.card-body p{color:var(--muted);font-size:14px;margin:8px 0 16px;min-height:44px}
+.card-link{font-size:14px;font-weight:600;color:var(--gold2);text-decoration:none;cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
+.card-link::after{content:" →"}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:30px 26px;backdrop-filter:blur(16px);position:relative}
+.plan.hot{border-color:rgba(232,196,118,.6);background:linear-gradient(180deg,rgba(232,196,118,.13),rgba(255,255,255,.04));box-shadow:0 24px 60px rgba(232,196,118,.14)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0a0f24;font-size:12px;font-weight:700;padding:5px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:16px;letter-spacing:.22em;color:var(--muted);font-weight:600;text-align:center}
+.plan .amount{text-align:center;font-size:46px;font-weight:800;margin:12px 0 2px;color:#fff}
+.plan .amount small{font-size:15px;color:var(--muted);font-weight:500}
+.plan .for{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+.plan ul{list-style:none;font-size:14px;color:rgba(238,241,255,.86)}
+.plan li{padding:8px 0 8px 26px;position:relative;border-top:1px solid rgba(255,255,255,.06)}
+.plan li::before{content:"✦";position:absolute;left:2px;color:var(--gold);font-size:12px;top:11px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
+.step{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:30px 22px;backdrop-filter:blur(16px)}
+.step .n{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0f24;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(232,196,118,.3)}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+.cta{text-align:center;margin:70px 0 20px;padding:56px 24px;border-radius:32px;background:linear-gradient(160deg,rgba(232,196,118,.16),rgba(150,52,96,.14));border:1px solid rgba(232,196,118,.35);backdrop-filter:blur(16px)}
+.cta h2{margin:0 0 12px}
+.cta p{color:var(--muted);margin-bottom:28px}
+footer{text-align:center;color:rgba(226,232,255,.4);font-size:12px;padding:36px 0 46px;letter-spacing:.1em}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* demo overlay */
+#demo{position:fixed;inset:0;z-index:50;background:#050816;display:none;flex-direction:column}
+#demo.open{display:flex}
+#demoCanvas{flex:1;width:100%;display:block;touch-action:none}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:rgba(6,10,28,.72);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.demo-bar .t{font-size:15px;font-weight:600}
+.demo-bar .t small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.demo-close{color:#0a0f24;background:linear-gradient(135deg,var(--gold2),var(--gold));border:none;padding:11px 24px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+@media(max-width:560px){.hero{padding-top:36px}.card-body p{min-height:0}section{padding-top:48px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><canvas id="stars"></canvas>
+<div class="wrap">
+<nav><div class="logo">为你定制<small>CUSTOM MADE FOR YOU</small></div><a class="nav-cta" href="#price">看价目</a></nav>
+
+<header class="hero">
+<div class="eyebrow">Christmas · Love · Birthday</div>
+<h1>把心里话<br><span class="grad">做成一页星光</span></h1>
+<p>圣诞树、表白页、生日页、纪念日页——挂上你们的照片和那句没说出口的话，生成专属链接，发给 TA，打开就是惊艳。</p>
+<div class="hero-btns"><a class="btn btn-gold" href="#samples">先看样品</a><a class="btn btn-glass" href="#price">29 元起定制</a></div>
+<div class="stats">
+<div><b>4 款</b><span>热门样品</span></div>
+<div><b>当天</b><span>交付链接</span></div>
+<div><b>专属</b><span>照片 · 文案 · 音乐</span></div>
+</div>
+</header>
+
+<section id="samples">
+<div class="sec-head reveal"><div class="eyebrow">Samples</div><h2>样品先睹为快</h2><p>每一个都能点开真实体验，你的专属版只会更贴合你们的故事</p></div>
+<div class="cards">
+<article class="card reveal"><div class="thumb"><canvas data-thumb="tree"></canvas><span class="tag">圣诞限定</span></div>
+<div class="card-body"><h3>金色粒子圣诞树</h3><p>上千颗金色粒子拼成圣诞树，雪花飘落带钢琴曲，点粒子挂照片写留言，还能变成平安果和小鹿。</p>
+<a class="card-link" href="https://wangethan477.github.io/christmas/" target="_blank" rel="noopener noreferrer">打开真实样品</a></div></article>
+
+<article class="card reveal"><div class="thumb"><canvas data-thumb="heart"></canvas><span class="tag">表白神器</span></div>
+<div class="card-body"><h3>心动表白页</h3><p>粒子汇聚成一颗跳动的心，烟花在夜空绽开，你的那句话缓缓浮现。告白、求婚、挽回都适用。</p>
+<button class="card-link" data-demo="heart">点开演示</button></div></article>
+
+<article class="card reveal"><div class="thumb"><canvas data-thumb="cake"></canvas><span class="tag">生日惊喜</span></div>
+<div class="card-body"><h3>生日烟花页</h3><p>点击夜空放烟花，蜡烛许愿、照片轮播、生日歌氛围拉满。朋友圈截图发出去直接被问爆。</p>
+<button class="card-link" data-demo="cake">点开演示</button></div></article>
+
+<article class="card reveal"><div class="thumb"><canvas data-thumb="moon"></canvas><span class="tag">纪念日</span></div>
+<div class="card-body"><h3>纪念日星空页</h3><p>在一起的天数实时跳动，星轨环绕月亮，你们的故事一页讲完。一周年、100 天、520 都能做。</p>
+<button class="card-link" data-demo="moon">点开演示</button></div></article>
+</div>
+</section>
+
+<section id="price">
+<div class="sec-head reveal"><div class="eyebrow">Pricing</div><h2>明码标价，不玩套路</h2><p>学生价 · 当天交付 · 专属链接长期有效</p></div>
+<div class="price-grid">
+<div class="plan reveal"><h3>基础版</h3><div class="amount">29<small> 元</small></div><div class="for">简单心意，快速表白</div>
+<ul><li>任选一款样品模板</li><li>换上你们的名字和一句话</li><li>挂 3 张照片</li><li>专属链接，当天交付</li><li>1 次免费微调</li></ul></div>
+
+<div class="plan hot reveal"><span class="badge">最受欢迎</span><h3>标准版</h3><div class="amount">59<small> 元</small></div><div class="for">照片故事 + 专属音乐</div>
+<ul><li>任选模板，文案全定制</li><li>挂 10 张照片 + 每张留言</li><li>换专属背景音乐</li><li>纪念日天数 / 倒计时</li><li>2 次免费微调</li></ul></div>
+
+<div class="plan reveal"><h3>高级版</h3><div class="amount">99<small> 元</small></div><div class="for">独一无二，全站定制</div>
+<ul><li>专属设计，不套模板</li><li>照片不限 + 故事时间线</li><li>音乐、配色、动画全定制</li><li>二维码海报，方便分享</li><li>3 次免费微调，优先交付</li></ul></div>
+</div>
+</section>
+
+<section>
+<div class="sec-head reveal"><div class="eyebrow">How it works</div><h2>三步拿到你的专属页</h2></div>
+<div class="steps">
+<div class="step reveal"><div class="n">1</div><h3>私聊说需求</h3><p>选好样品，把照片、名字和想说的话发过来，不会写文案我帮你写。</p></div>
+<div class="step reveal"><div class="n">2</div><h3>确认后付款</h3><p>先确认档位和效果再付款，明码标价，学生党友好。</p></div>
+<div class="step reveal"><div class="n">3</div><h3>交付专属链接</h3><p>当天给你专属链接和二维码，直接发给 TA，打开就是惊喜。</p></div>
+</div>
+</section>
+
+<div class="cta reveal">
+<h2>这个圣诞，把惊喜做成链接</h2>
+<p>私聊咨询，告诉我想做哪一款、送给谁，剩下的交给我。</p>
+<a class="btn btn-gold" href="#samples">再看看样品</a>
+</div>
+
+<footer>为你定制 · CUSTOM MADE FOR YOU · 私聊咨询</footer>
+</div>
+
+<div id="demo" role="dialog" aria-label="样品演示">
+<canvas id="demoCanvas"></canvas>
+<div class="demo-bar"><div class="t"><span id="demoTitle"></span><small id="demoHint"></small></div>
+<button class="demo-close" id="demoClose">关闭演示</button></div>
+</div>
+
+<script>
+"use strict";
+const DPR=Math.min(devicePixelRatio||1,2.5);
+/* starfield */
+(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,pts=[];
+function rs(){W=c.width=innerWidth*DPR;H=c.height=innerHeight*DPR;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+pts=Array.from({length:Math.min(160,innerWidth/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.1+.3)*DPR,p:Math.random()*6.28,s:.4+Math.random()}));}
+rs();addEventListener('resize',rs);
+(function loop(t){x.clearRect(0,0,W,H);for(const p of pts){const a=.25+.55*Math.abs(Math.sin(t*.0006*p.s+p.p));
+x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fillStyle=`rgba(230,236,255,${a})`;x.fill();}requestAnimationFrame(loop);})(0);})();
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* thumbnails: mini particle shapes */
+function shapePoints(kind,n){
+ const pts=[];
+ if(kind==='tree'){for(let i=0;i<n;i++){const t=Math.pow(Math.random(),.85);
+  const y=.14+t*.68,w=.015+.20*t;
+  const spiral=i%5===0;const sx=spiral?.5+Math.sin(t*17)*w*.92:.5+(Math.random()*2-1)*w;
+  pts.push({x:sx,y,c:spiral?'#fff3c9':(Math.random()<.12?'#ff9db1':(Math.random()<.18?'#a8e6c9':'#e8c476'))});}
+  for(let i=0;i<n*.08;i++)pts.push({x:.5+(Math.random()*2-1)*.015,y:.82+Math.random()*.08,c:'#c99a5b'});
+  pts.push({x:.5,y:.09,c:'#fff3c9',big:1});}
+ else if(kind==='heart'){for(let i=0;i<n;i++){const t=Math.random()*6.283,r=Math.pow(Math.random(),.42);
+  const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  pts.push({x:.5+hx*r/58,y:.5-hy*r/40,c:Math.random()<.25?'#ffc2d4':'#ff7d9c'});}}
+ else if(kind==='cake'){for(let i=0;i<n;i++){const layer=Math.random();
+  if(layer<.55)pts.push({x:.36+Math.random()*.28,y:.58+Math.random()*.24,c:'#f6e2b3'});
+  else if(layer<.85)pts.push({x:.41+Math.random()*.18,y:.42+Math.random()*.16,c:'#ffc2d4'});
+  else pts.push({x:.5+(Math.random()*2-1)*.012,y:.24+Math.random()*.16,c:'#ffd97a'});}}
+ else{for(let i=0;i<n;i++){const a=Math.random()*6.283,r=.3+Math.random()*.06;
+  pts.push({x:.5+Math.cos(a)*r*.58,y:.5+Math.sin(a)*r*.95,c:Math.random()<.3?'#cdd8ff':'#e8c476'});}
+  for(let i=0;i<n*.5;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*.17;
+  pts.push({x:.5+Math.cos(a)*r*.58,y:.5+Math.sin(a)*r,c:'#f4f0dc'});}}
+ return pts;}
+document.querySelectorAll('canvas[data-thumb]').forEach(cv=>{
+ const kind=cv.dataset.thumb,ctx=cv.getContext('2d');const pts=shapePoints(kind,950);let W,H,t0=performance.now();
+ function rs(){const r=cv.getBoundingClientRect();W=cv.width=r.width*DPR;H=cv.height=r.height*DPR;}
+ rs();addEventListener('resize',rs);
+ (function loop(now){const t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+  const g=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,W*.7);
+  g.addColorStop(0,'rgba(80,60,160,.35)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<pts.length;i++){const p=pts[i],tw=.55+.45*Math.sin(t*2.2+i*1.7);
+   const px=(p.x+Math.sin(t*.7+i)*.004)*W,py=(p.y+Math.cos(t*.6+i*1.3)*.004)*H;
+   ctx.beginPath();ctx.arc(px,py,(p.big?3.2:1.5)*DPR*tw,0,6.29);
+   ctx.fillStyle=p.c;ctx.globalAlpha=.35+.65*tw;ctx.fill();}
+  ctx.globalAlpha=1;requestAnimationFrame(loop);})(t0);});
+/* full-screen demos */
+const demo=document.getElementById('demo'),dc=document.getElementById('demoCanvas'),dx=dc.getContext('2d');
+const dTitle=document.getElementById('demoTitle'),dHint=document.getElementById('demoHint');
+let raf=0,mode='',particles=[],rockets=[],bursts=[],startT=0,W=0,H=0;
+const TEXT={heart:{t:'心动表白页 · 演示',h:'点一下屏幕，放一朵烟花',main:'我喜欢你',sub:'从遇见你的那天起，星星都变得具体'},
+cake:{t:'生日烟花页 · 演示',h:'点夜空任意位置放烟花',main:'生日快乐',sub:'愿你的每一岁，都奔走在热爱里'},
+moon:{t:'纪念日星空页 · 演示',h:'在一起的每一天都值得纪念',main:'在一起 520 天',sub:'月亮很亮，亮也没用，没用也亮'}};
+function resizeDemo(){const r=dc.getBoundingClientRect();W=dc.width=r.width*DPR;H=dc.height=r.height*DPR;}
+function buildParticles(){
+ const n=Math.min(1500,innerWidth*2.2);particles=shapePoints(mode,n).map((p,i)=>({
+  tx:p.x,ty:p.y,c:p.c,big:p.big,x:Math.random(),y:Math.random(),vx:0,vy:0,ph:i*1.37}));}
+function firework(x,y){const hues=['#ffd97a','#ff9db1','#a8c8ff','#a8e6c9','#e3b8ff'];
+ const col=hues[Math.floor(Math.random()*hues.length)];
+ for(let i=0;i<70;i++){const a=Math.random()*6.283,sp=(Math.random()*.16+.05)*Math.min(W,H)/600;
+  bursts.push({x,y,vx:Math.cos(a)*sp*DPR,vy:Math.sin(a)*sp*DPR,life:1,c:col});}}
+dc.addEventListener('pointerdown',e=>{const r=dc.getBoundingClientRect();
+ firework((e.clientX-r.left)*DPR,(e.clientY-r.top)*DPR);});
+function demoLoop(now){
+ const t=(now-startT)/1000;dx.clearRect(0,0,W,H);
+ const g=dx.createRadialGradient(W/2,H*.42,10,W/2,H*.42,Math.max(W,H)*.75);
+ g.addColorStop(0,'rgba(86,64,170,.4)');g.addColorStop(1,'rgba(0,0,0,0)');
+ dx.fillStyle=g;dx.fillRect(0,0,W,H);
+ /* falling snow/sparkles */
+ for(let i=0;i<40;i++){const sx=((i*137.5+t*(14+i%7)*8)%(W/DPR))*DPR,sy=((i*89.3+t*(26+i%5)*10)%(H/DPR))*DPR;
+  dx.beginPath();dx.arc(sx,sy,1.3*DPR,0,6.29);dx.fillStyle='rgba(235,240,255,.5)';dx.fill();}
+ const cx=W/2,cy=H*.44,scale=Math.min(W,H*1.25);
+ for(const p of particles){
+  const breathe=1+Math.sin(t*1.6+p.ph*.1)*.012;
+  const tx=cx+(p.tx-.5)*scale*breathe,ty=cy+(p.ty-.5)*scale*.92;
+  p.vx+=(tx-p.x*W)*.012;p.vy+=(ty-p.y*H)*.012;p.vx*=.86;p.vy*=.86;
+  p.x+=p.vx/W;p.y+=p.vy/H;
+  const tw=.6+.4*Math.sin(t*2.6+p.ph);
+  dx.beginPath();dx.arc(p.x*W,p.y*H,(p.big?3.4:1.7)*DPR*tw,0,6.29);
+  dx.fillStyle=p.c;dx.globalAlpha=.4+.6*tw;dx.fill();}
+ dx.globalAlpha=1;
+ /* auto fireworks */
+ if(Math.random()<.012)firework(W*(.15+Math.random()*.7),H*(.12+Math.random()*.3));
+ bursts=bursts.filter(b=>b.life>0);
+ for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.035*DPR;b.vx*=.985;b.life-=.011;
+  dx.beginPath();dx.arc(b.x,b.y,1.8*DPR*b.life,0,6.29);dx.fillStyle=b.c;dx.globalAlpha=Math.max(b.life,0);dx.fill();}
+ dx.globalAlpha=1;
+ /* text */
+ const info=TEXT[mode],fade=Math.min(1,Math.max(0,(t-1.1)/1.2));
+ dx.textAlign='center';dx.globalAlpha=fade;
+ dx.fillStyle='#ffffff';dx.font=`700 ${Math.min(44,innerWidth*.1)*DPR}px -apple-system,"PingFang SC",sans-serif`;
+ dx.shadowColor='rgba(232,196,118,.65)';dx.shadowBlur=26*DPR;
+ dx.fillText(info.main,cx,H*.8);dx.shadowBlur=0;
+ dx.fillStyle='rgba(226,232,255,.78)';dx.font=`${Math.min(16,innerWidth*.04)*DPR}px -apple-system,"PingFang SC",sans-serif`;
+ dx.fillText(info.sub,cx,H*.8+34*DPR);dx.globalAlpha=1;
+ raf=requestAnimationFrame(demoLoop);}
+function openDemo(m){mode=m;dTitle.textContent=TEXT[m].t;dHint.textContent=TEXT[m].h;
+ demo.classList.add('open');document.body.style.overflow='hidden';
+ resizeDemo();buildParticles();bursts=[];startT=performance.now();
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(demoLoop);
+ setTimeout(()=>firework(W*.3,H*.25),500);setTimeout(()=>firework(W*.72,H*.2),950);}
+function closeDemo(){demo.classList.remove('open');document.body.style.overflow='';cancelAnimationFrame(raf);}
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>openDemo(b.dataset.demo)));
+document.getElementById('demoClose').addEventListener('click',closeDemo);
+addEventListener('resize',()=>{if(demo.classList.contains('open'))resizeDemo();});
+</script>
+</body>
+</html>
