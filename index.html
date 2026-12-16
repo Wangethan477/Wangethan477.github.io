@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://www.openstreetmap.org; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://is1-ssl.mzstatic.com data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://www.openstreetmap.org; media-src https://audio-ssl.itunes.apple.com https://*.mzstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 
 <title>Wangethan — Personal Universe</title>
@@ -45,6 +45,17 @@ p{color:#999;line-height:1.9}
 .ring img{width:100%;height:100%;object-fit:cover;display:block}
 .ring figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:12px;line-height:1.35}
 .ring figcaption small{color:#bbb;display:block}
+#player{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#14161fee;border:1px solid #333;border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;backdrop-filter:blur(10px)}
+#player img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+#player.playing img{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#player .meta{flex:1;min-width:0}
+#player .meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .meta span{font-size:12px;color:#999}
+#player .bar{height:3px;background:#333;border-radius:2px;margin-top:6px;overflow:hidden}
+#player .bar i{display:block;height:100%;width:0;background:#e8c47a}
+#player button{background:none;border:1px solid #555;color:#fff;border-radius:50%;width:42px;height:42px;font-size:15px;cursor:pointer;flex:none}
+#player a{color:#ccc;font-size:11px;text-decoration:none;border:1px solid #444;padding:8px 10px;border-radius:8px;flex:none}
 #song-sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
 #song-sheet .box{background:#14161f;width:min(480px,100%);border-radius:16px 16px 0 0;padding:22px 20px 30px}
 #song-sheet h4{font-size:18px}#song-sheet p{font-size:13px;margin:4px 0 14px}
@@ -62,8 +73,7 @@ p{color:#999;line-height:1.9}
 .playlist ol{margin:16px 0 0 20px;color:#aaa;line-height:2;font-size:14px}
 footer{padding:40px 8%;color:#666;font-size:12px}
 .marquee{overflow:hidden;margin:30px -8% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.marquee-track{display:flex;gap:12px;width:max-content;animation:scroll 40s linear infinite}
-.marquee:hover .marquee-track,.marquee:active .marquee-track{animation-play-state:paused}
+.marquee{cursor:grab;touch-action:pan-y}.marquee:active{cursor:grabbing}.marquee-track{display:flex;gap:12px;width:max-content;will-change:transform}
 .marquee .photo{flex:none;width:min(72vw,420px);height:min(96vw,540px)}
 .marquee .photo img{min-height:0;height:100%}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -145,7 +155,7 @@ This is my little corner of the internet.</p>
 <a href="https://music.apple.com/us/album/the-way-i-still-love-you/1773692671?i=1773692737&uo=4" target="_blank" style="transform:rotateY(288deg) translateZ(330px)"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/d8/9b/edd89b34-8d6a-3395-7b2b-aea4b3b717ae/859793925645_cover.jpg/600x600bb.jpg" alt="The Way I Still Love You 封面" loading="lazy"><figcaption>The Way I Still Love You<small>Reynard Silva</small></figcaption></a>
 <a href="https://music.apple.com/us/album/dusk-till-dawn/1305180336?i=1305180495&uo=4" target="_blank" style="transform:rotateY(324deg) translateZ(330px)"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/14/50/06/1450065d-8686-c76e-c32e-4e856c99a9f8/5052917026555.jpg/600x600bb.jpg" alt="Dusk Till Dawn 封面" loading="lazy"><figcaption>Dusk Till Dawn<small>ZAYN ft. Sia</small></figcaption></a>
 </div></div>
-<p style="text-align:center;font-size:12px">喜爱歌曲封面 · 拖动旋转 · 点击任意歌曲，可选 Apple Music / Spotify / QQ音乐 / 网易云 等打开</p>
+<p style="text-align:center;font-size:12px">喜爱歌曲封面 · 拖动旋转 · 点击任意歌曲，直接在本站播放试听</p>
 <h3>喜爱歌曲 · TOP 10</h3>
 <div class="track"><span class="n">01</span><img class="thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg" alt="" loading="lazy"><span class="t">The Hills</span><span class="a">The Weeknd · 23 次</span></div>
 <div class="track"><span class="n">02</span><img class="thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/92/14/e3/9214e352-3322-3708-4903-cf5059c4985f/21UM1IM58861.rgb.jpg/600x600bb.jpg" alt="" loading="lazy"><span class="t">Is There Someone Else?</span><span class="a">The Weeknd · 20 次</span></div>
@@ -330,15 +340,54 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.style.display='none
 document.querySelectorAll('.ring a').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();
  const cap=a.querySelector('figcaption');
- openSong(cap.childNodes[0].textContent.trim(),cap.querySelector('small').textContent.trim(),a.href);
+ playSong(cap.childNodes[0].textContent.trim(),cap.querySelector('small').textContent.trim(),a.href);
 }));
 document.querySelectorAll('.track').forEach(r=>r.addEventListener('click',()=>{
- openSong(r.querySelector('.t').textContent.trim(),r.querySelector('.a').textContent.replace(/·.*$/,'').trim());
+ playSong(r.querySelector('.t').textContent.trim(),r.querySelector('.a').textContent.replace(/·.*$/,'').trim());
 }));
 document.querySelectorAll('.playlist li').forEach(li=>li.addEventListener('click',()=>{
- const parts=li.textContent.split('—');openSong(parts[0].trim(),(parts[1]||'').trim());
+ const parts=li.textContent.split('—');playSong(parts[0].trim(),(parts[1]||'').trim());
 }));
 })();
+</script>
+<div id="player"><img id="pl-img" alt=""><div class="meta"><b id="pl-title"></b><span id="pl-artist"></span><div class="bar"><i id="pl-prog"></i></div></div><button id="pl-toggle">❚❚</button><a id="pl-full" href="#" target="_blank" rel="noopener noreferrer">听完整版 ↗</a></div>
+<audio id="audio" preload="none"></audio>
+<script>
+const PREVIEWS={"The Hills": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/70/c8/0b70c898-ec23-3131-5d17-aa7417045013/mzaf_3059117378996578649.plus.aac.p.m4a", "Is There Someone Else?": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/05/2d/70052d8a-44e1-4fa2-8b24-504cf28d3506/mzaf_10428041991938795363.plus.aac.p.m4a", "Blinding Lights": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/73/ca/1273ca46-233a-5331-189b-25ac1d656533/mzaf_976341070785891411.plus.aac.p.m4a", "One Of The Girls": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/2f/1f/9e2f1f11-20a8-767a-0e33-9029028a7024/mzaf_1603981766065362477.plus.aac.p.m4a", "After Hours": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/c1/c7/77c1c7dd-0a25-932e-a15e-e73e333e9672/mzaf_5894519604259432400.plus.aac.p.m4a", "Starboy": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/71/d6/1171d6ad-3c96-e027-2af6-58028426588c/mzaf_15137631797407745471.plus.aac.p.m4a", "Die For You": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/50/1a/50501a86-bd74-e90d-8a56-68c9b5e6e7d6/mzaf_4588197682084244913.plus.aac.p.m4a", "Hong Kong": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/5c/84/475c8403-bdc0-78be-93ce-303ded165e98/mzaf_18425538056420932541.plus.aac.p.m4a", "The Way I Still Love You": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/96/6a/d7966a3b-d066-343c-fd56-da4a5332a1ca/mzaf_12733622594580748082.plus.aac.p.m4a", "Dusk Till Dawn": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/38/be/7538be15-9811-3497-d8e2-98894122a5b0/mzaf_1741433384565157326.plus.aac.p.m4a", "Say It": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/21/57/83215759-f831-b7ff-cfd5-282d6d94e46b/mzaf_13722211509712253755.plus.aac.p.m4a", "Crew Love": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/fe/73/8ffe73a3-85e4-174b-35a8-0bb71bf73730/mzaf_11076272330288107983.plus.aac.p.m4a", "White Ferrari": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/94/4d/b6944d5f-b66c-ef53-6fd5-8f0aaa92846c/mzaf_16355860049074950110.plus.aac.p.m4a", "Get You": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/47/df/6847df01-ae8f-5bc2-8746-c4f9998f30c1/mzaf_18050833150545971362.plus.aac.p.m4a", "Sativa": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/39/cd/2339cd13-3d40-edb5-d01f-e0b7d4274875/mzaf_15800300655751349188.plus.aac.p.m4a", "Love Galore": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/93/0e/80930e81-73a0-f495-5ce7-46013e73ab6b/mzaf_10823851631334035424.plus.aac.p.m4a", "Heartless": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/2e/bb/c32ebbd5-9ed4-659e-161f-41e79ce1a0ad/mzaf_17099620641848520890.plus.aac.p.m4a", "Often": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/ef/7b/86ef7b65-1697-bf86-90d2-7d4da15972ce/mzaf_11995524161420522844.plus.aac.p.m4a", "Exchange": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/cc/55/91cc5538-d27a-ef8b-3cac-76a050c142ca/mzaf_16074457493192612098.plus.aac.p.m4a", "Playing Games": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/56/80/615680c2-1b98-7d0f-9263-0fd8db621002/mzaf_12409524856996533521.plus.aac.p.m4a", "Adorn": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/22/a8/b422a8b6-bb67-d455-9fc4-21bd751a84d9/mzaf_720917998794500513.plus.aac.p.m4a", "Japanese Denim": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/3c/a2/af/3ca2afc4-aed3-ebda-2966-cfa1899e866f/mzaf_8817211835647375832.plus.aac.p.m4a", "Pink + White": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/dc/ba11dccd-16d2-9cd8-13f0-85b73acc0a09/mzaf_1304250511099243436.plus.aac.p.m4a", "Teenage Fever": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/a3/2f/83a32f43-5987-b58c-a92f-bd1e209a6e9c/mzaf_16425272575780815137.plus.aac.p.m4a", "90210": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/03/82/d403824c-eef6-f81a-48c4-2a5d46a00331/mzaf_15709722861758924148.plus.aac.p.m4a", "Ghost Town": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/4e/f1/444ef1f6-7655-3942-1751-7696cb55e27e/mzaf_6604609548483025737.plus.aac.p.m4a", "Wicked Games": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/a8/be/2fa8be8c-4dd8-5b72-a100-855acf921275/mzaf_9274276073018723273.plus.aac.p.m4a", "Location": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/f8/66/8ef866e9-5d33-1f6d-3ce6-7d7f8a060c41/mzaf_4830540290440739615.plus.aac.p.m4a", "Break from Toronto": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/40/5f/ed405f54-4337-0054-0616-da0deafe975c/mzaf_16233153828180889424.plus.aac.p.m4a", "Clouded": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/8c/bd/508cbde5-8653-314c-cbb4-e3e584872547/mzaf_8997366784471799748.plus.aac.p.m4a", "PRBLMS": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/83/3d/b8833d49-8bec-5d95-ac75-b3e43d871c6b/mzaf_16428502987838336757.plus.aac.p.m4a", "No Idea": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/4f/0f/0d4f0f87-a930-c4c9-99e8-0edce8e4f91a/mzaf_7455232474434756947.plus.aac.p.m4a", "SLOW DANCING IN THE DARK": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/73/81/e37381e3-23f4-caaa-42cc-44a54c83962f/mzaf_11759626948546127311.plus.aac.p.m4a", "Heartbreak Anniversary": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/60/33/94603392-2593-5774-0130-f874074fdd6e/mzaf_11055143639753501022.plus.aac.p.m4a", "Good Days": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/3d/d6/a83dd6cb-0549-705a-2740-137c6af35308/mzaf_1322215329927386508.plus.aac.p.m4a"};
+const COVERS={"The Hills": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg", "Is There Someone Else?": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/92/14/e3/9214e352-3322-3708-4903-cf5059c4985f/21UM1IM58861.rgb.jpg/600x600bb.jpg", "Blinding Lights": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/61/e7/3f/61e73f94-018d-5f50-50ec-8521952bc72e/20UM1IM11629.rgb.jpg/600x600bb.jpg", "One Of The Girls": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/db/28/e7/db28e7c3-f53a-76c8-eaa4-d92a22e4f160/23UMGIM72115.rgb.jpg/600x600bb.jpg", "After Hours": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/600x600bb.jpg", "Starboy": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/600x600bb.jpg", "Die For You": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/61/f8/e261f8c1-73db-9a7a-c89e-1068f19970e0/16UMGIM67863.rgb.jpg/600x600bb.jpg", "Hong Kong": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7c/60/c4/7c60c4c0-002a-5d06-d401-fef3720bbc7b/7300340181333.jpg/600x600bb.jpg", "The Way I Still Love You": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/d8/9b/edd89b34-8d6a-3395-7b2b-aea4b3b717ae/859793925645_cover.jpg/600x600bb.jpg", "Dusk Till Dawn": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/14/50/06/1450065d-8686-c76e-c32e-4e856c99a9f8/5052917026555.jpg/600x600bb.jpg", "Say It": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/4a/b6/c9/4ab6c9bb-b868-752f-0f1d-cfd0d0bc6d4b/00602557045987.rgb.jpg/600x600bb.jpg", "Crew Love": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d2/53/62/d2536245-b94c-b3fd-7168-9512f655f6d4/00602527899091.rgb.jpg/600x600bb.jpg", "White Ferrari": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg", "Get You": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/cd/1a/b6cd1a5b-83af-a1e2-0ad7-ea530fcf2522/859722261219.jpg/600x600bb.jpg", "Sativa": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/88/85/26/88852625-38db-8f1c-2c7c-d5823300cd3d/17UM1IM29249.rgb.jpg/600x600bb.jpg", "Love Galore": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a2/bc/ad/a2bcad46-b389-4be1-8bac-5a0959b0b8e4/886446548449.jpg/600x600bb.jpg", "Heartless": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4d/75/2d/4d752db1-022d-f65d-40a1-a2390f01427a/13UAEIM26465.rgb.jpg/600x600bb.jpg", "Often": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg", "Exchange": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/87/b1/2f/87b12f45-de6b-fb0e-870a-8323004321fb/886448804413.jpg/600x600bb.jpg", "Playing Games": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b2/44/8b/b2448b3b-e882-d5d3-6042-2477e354e72e/19UMGIM85342.rgb.jpg/600x600bb.jpg", "Adorn": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/a1/56/ac/a156acb2-068e-a616-3e56-86ca656c14ce/886443632943.jpg/600x600bb.jpg", "Japanese Denim": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/48/0a/80/480a80b6-4835-9c62-a9b7-1460aa8d1c23/artwork.jpg/600x600bb.jpg", "Pink + White": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg", "Teenage Fever": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/18/9d/b8/189db80b-bfa8-89d1-1514-5fcb7e5cf8f4/00602557611526.rgb.jpg/600x600bb.jpg", "90210": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6d/fb/f1/6dfbf17d-4032-f585-35ad-f3f9b6859cd9/886445460421.jpg/600x600bb.jpg", "Ghost Town": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f8/92/62/f892628e-bfd5-2437-c1f5-0ebbd366de09/00602577303098.rgb.jpg/600x600bb.jpg", "Wicked Games": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4b/ab/3c/4bab3c0d-ea9a-ad8e-4229-b1e73cad0283/21UMGIM06668.rgb.jpg/600x600bb.jpg", "Location": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f8/45/5a/f8455a71-8307-aa9a-9c95-3d22efe0804f/886446326146.jpg/600x600bb.jpg", "Break from Toronto": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/25/65/3c256521-476e-af50-e9a1-6aacbe34b441/93624942191.jpg/600x600bb.jpg", "Clouded": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1c/7c/b5/1c7cb5b9-1c46-8dfd-ebb9-ad4615fbf4e1/artwork.jpg/600x600bb.jpg", "PRBLMS": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3a/7d/5c/3a7d5c46-9eb6-59a8-6947-cdfeea84d408/16UMGIM79049.rgb.jpg/600x600bb.jpg", "No Idea": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c2/a5/a5c2a541-9f56-7c98-eb01-3c3198267851/075679823908.jpg/600x600bb.jpg", "SLOW DANCING IN THE DARK": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/94/bc/1094bcd8-7c1d-e9ba-567e-35040bb01f6f/190296925382_Cover.jpg/600x600bb.jpg", "Heartbreak Anniversary": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/51/89/1b/51891b63-e1cd-bda7-9473-31fb6b473040/886448298816.jpg/600x600bb.jpg", "Good Days": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/62/93/13/6293132e-20ff-67ab-3d1f-96bb6797a6ba/196589564955.jpg/600x600bb.jpg"};
+(function(){
+const audio=document.getElementById('audio'),player=document.getElementById('player');
+let cur='';
+window.playSong=function(title,artist,appleUrl){
+ if(cur===title&&!audio.paused){audio.pause();return;}
+ if(cur===title&&audio.src){audio.play();return;}
+ cur=title;audio.src=PREVIEWS[title]||'';audio.play();
+ document.getElementById('pl-img').src=COVERS[title]||'';
+ document.getElementById('pl-title').textContent=title;
+ document.getElementById('pl-artist').textContent=artist+' · 30 秒试听';
+ const q=encodeURIComponent(title+' '+artist);
+ document.getElementById('pl-full').href=appleUrl||('https://music.apple.com/cn/search?term='+q);
+ player.style.display='flex';
+};
+document.getElementById('pl-toggle').onclick=()=>audio.paused?audio.play():audio.pause();
+audio.addEventListener('play',()=>{player.classList.add('playing');document.getElementById('pl-toggle').textContent='❚❚';});
+audio.addEventListener('pause',()=>{player.classList.remove('playing');document.getElementById('pl-toggle').textContent='▶';});
+audio.addEventListener('timeupdate',()=>{if(audio.duration)document.getElementById('pl-prog').style.width=(audio.currentTime/audio.duration*100)+'%';});
+audio.addEventListener('ended',()=>player.classList.remove('playing'));
+})();
+</script>
+<script>
+(function(){const m=document.querySelector('.marquee'),track=document.querySelector('.marquee-track');if(!m)return;
+let x=0,drag=false,lx=0,vel=0,lastMove=0;
+function half(){return track.scrollWidth/2;}
+function loop(){if(!drag){x+=vel;vel*=0.95;if(Math.abs(vel)<0.45)vel=-0.45;}
+ const h=half();if(h){while(x<=-h)x+=h;while(x>0)x-=h;}
+ track.style.transform=`translateX(${x}px)`;requestAnimationFrame(loop);}
+m.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;m.setPointerCapture(e.pointerId);});
+m.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.clientX;x+=d;vel=d;});
+['pointerup','pointercancel'].forEach(ev=>m.addEventListener(ev,()=>drag=false));
+m.querySelectorAll('img').forEach(i=>i.draggable=false);
+requestAnimationFrame(loop);})();
 </script>
 </body>
 </html>
