@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>圣诞粒子树 · Merry Christmas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#04081f;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#16265e 0%,#0a1338 42%,#04081f 78%)}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;text-align:center;pointer-events:none;z-index:5}
+h1{font-size:clamp(26px,6vw,44px);font-weight:700;letter-spacing:.14em;background:linear-gradient(180deg,#fff8e1,#ffd873 55%,#e8a93d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{margin-top:6px;font-size:clamp(12px,3vw,15px);color:#cdd8ff;letter-spacing:.28em}
+#countdown{margin-top:8px;font-size:13px;color:#ffe9b0;letter-spacing:.1em}
+#countdown b{font-size:17px;color:#ffd873}
+.bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;padding:0 14px}
+.shapes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;cursor:pointer;border:1px solid rgba(255,216,115,.45);background:rgba(16,24,64,.55);color:#ffe9b0;padding:9px 16px;border-radius:999px;font-size:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:all .25s}
+button:active{transform:scale(.96)}
+button.on{background:linear-gradient(180deg,#ffd873,#e8a93d);color:#3a2403;border-color:#ffd873;font-weight:700;box-shadow:0 4px 24px rgba(255,190,60,.45)}
+.actions{display:flex;gap:10px}
+.actions button{padding:11px 22px;font-size:15px}
+#hang{background:linear-gradient(180deg,#ff5f6d,#d92b3a);border-color:#ff8a94;color:#fff;font-weight:700;box-shadow:0 4px 24px rgba(255,70,90,.4)}
+.hint{font-size:12px;color:rgba(205,216,255,.75);letter-spacing:.06em;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(3,6,24,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.open{display:flex}
+.sheet{background:linear-gradient(180deg,#141f4d,#0b1233);border:1px solid rgba(255,216,115,.35);border-bottom:none;border-radius:24px 24px 0 0;width:100%;max-width:520px;max-height:88dvh;overflow:auto;padding:22px 20px calc(env(safe-area-inset-bottom) + 22px)}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid rgba(255,216,115,.35)}}
+.sheet h2{font-size:19px;color:#ffd873;letter-spacing:.08em;margin-bottom:14px}
+label{display:block;font-size:13px;color:#cdd8ff;margin:14px 0 6px}
+input[type=text],textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;padding:12px;font:inherit;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:#ffd873}
+textarea{resize:none;height:84px}
+#photoPick{width:100%;padding:14px;border:1.5px dashed rgba(255,216,115,.55);border-radius:14px;background:rgba(255,216,115,.06);color:#ffe9b0;font-size:15px}
+#preview{width:100%;border-radius:14px;margin-top:12px;display:none;max-height:300px;object-fit:cover}
+.row{display:flex;gap:10px;margin-top:20px}
+.row button{flex:1;padding:13px}
+.primary{background:linear-gradient(180deg,#ffd873,#e8a93d);color:#3a2403;font-weight:700;border-color:#ffd873}
+#wallGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.card img{width:100%;height:120px;object-fit:cover;display:block}
+.card .txt{padding:10px;font-size:13px;line-height:1.5;color:#e8ecff;word-break:break-word}
+.card .who{padding:0 10px 10px;font-size:12px;color:#ffd873}
+.empty{color:#9fb0e8;font-size:14px;text-align:center;padding:28px 0;line-height:1.8}
+#viewImg{width:100%;border-radius:14px;max-height:52dvh;object-fit:cover;display:none}
+#viewMsg{font-size:16px;line-height:1.7;margin-top:14px;word-break:break-word}
+#viewWho{color:#ffd873;font-size:13px;margin-top:8px}
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(20,31,77,.92);border:1px solid rgba(255,216,115,.5);color:#ffe9b0;padding:10px 20px;border-radius:999px;font-size:14px;z-index:20;transition:transform .35s;white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="scene"></canvas>
+<header>
+  <h1>圣诞快乐</h1>
+  <div class="sub">MERRY CHRISTMAS</div>
+  <div id="countdown"></div>
+</header>
+<div class="bar">
+  <div class="shapes" id="shapes">
+    <button data-shape="tree" class="on">🎄 圣诞树</button>
+    <button data-shape="apple">🍎 平安果</button>
+    <button data-shape="deer">🦌 小鹿</button>
+    <button data-shape="star">⭐ 星星</button>
+    <button data-shape="snowman">⛄ 雪人</button>
+  </div>
+  <div class="actions">
+    <button id="hang">🎁 挂一颗回忆</button>
+    <button id="wallBtn">🖼 回忆墙</button>
+  </div>
+  <div class="hint">点任意一颗粒子，就能挂上你的照片和祝福</div>
+</div>
+
+<div class="modal" id="hangModal"><div class="sheet">
+  <h2>🎁 挂一颗回忆</h2>
+  <button id="photoPick">📷 上传照片（可选）</button>
+  <input type="file" id="file" accept="image/*" hidden>
+  <img id="preview" alt="">
+  <label>写一段话</label>
+  <textarea id="msg" maxlength="200" placeholder="比如：今年圣诞，和你一起过。"></textarea>
+  <label>你的昵称</label>
+  <input type="text" id="nick" maxlength="20" placeholder="比如：Ethan">
+  <div class="row"><button id="cancelHang">取消</button><button class="primary" id="submitHang">挂上去 ✨</button></div>
+</div></div>
+
+<div class="modal" id="wallModal"><div class="sheet">
+  <h2>🖼 回忆墙</h2>
+  <div id="wallGrid"></div>
+  <div class="row"><button id="closeWall">关闭</button></div>
+</div></div>
+
+<div class="modal" id="viewModal"><div class="sheet">
+  <img id="viewImg" alt="">
+  <div id="viewMsg"></div>
+  <div id="viewWho"></div>
+  <div class="row"><button id="delMem">摘下这颗</button><button class="primary" id="closeView">关闭</button></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2.5);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);layout();}
+addEventListener('resize',resize);
+
+/* ---------- sharp sprite: hard bright core, thin halo (not blurry) ---------- */
+function makeSprite(inner,mid){
+  const s=64,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d');
+  const grad=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+  grad.addColorStop(0,'rgba(255,255,255,1)');
+  grad.addColorStop(.18,inner);
+  grad.addColorStop(.42,mid);
+  grad.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=grad;g.fillRect(0,0,s,s);return c;
+}
+const SPRITES={
+  gold:makeSprite('rgba(255,224,130,1)','rgba(232,169,61,.28)'),
+  bright:makeSprite('rgba(255,246,200,1)','rgba(255,200,80,.30)'),
+  red:makeSprite('rgba(255,150,150,1)','rgba(220,50,60,.30)'),
+  green:makeSprite('rgba(170,255,200,1)','rgba(60,200,120,.28)'),
+  blue:makeSprite('rgba(170,220,255,1)','rgba(80,150,255,.28)'),
+  pink:makeSprite('rgba(255,190,225,1)','rgba(255,110,180,.28)'),
+  white:makeSprite('rgba(255,255,255,1)','rgba(190,210,255,.25)')
+};
+
+/* ---------- shape point generators (unit space, y down, -1..1) ---------- */
+function inPoly(x,y,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}return inside;}
+function samplePoly(poly,n){
+  let minX=9,maxX=-9,minY=9,maxY=-9;poly.forEach(p=>{minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);});
+  const pts=[];let guard=0;
+  while(pts.length<n&&guard++<n*60){const x=minX+Math.random()*(maxX-minX),y=minY+Math.random()*(maxY-minY);if(inPoly(x,y,poly))pts.push([x,y]);}
+  return pts;
+}
+function sampleCircle(cx,cy,r,n){const pts=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=r*Math.sqrt(Math.random());pts.push([cx+Math.cos(a)*d,cy+Math.sin(a)*d]);}return pts;}
+function sampleEllipse(cx,cy,rx,ry,rot,n){const pts=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random());const x=Math.cos(a)*rx*d,y=Math.sin(a)*ry*d;pts.push([cx+x*Math.cos(rot)-y*Math.sin(rot),cy+x*Math.sin(rot)+y*Math.cos(rot)]);}return pts;}
+function starPoly(cx,cy,R,r,rot){const p=[];for(let i=0;i<10;i++){const rad=i%2?r:R,a=rot+i*Math.PI/5-Math.PI/2;p.push([cx+Math.cos(a)*rad,cy+Math.sin(a)*rad]);}return p;}
+
+const SHAPES={
+  tree(n){
+    const pts=[];
+    const layers=[[-.78,.30,0],[ -.52,.62,0],[-.26,.92,0]]; // [topY, bottomY, _]
+    const widths=[.42,.64,.86];
+    layers.forEach((L,i)=>{
+      const tri=[[0,L[0]],[-widths[i],L[1]],[widths[i],L[1]]];
+      pts.push(...samplePoly(tri,Math.round(n*.30)));
+    });
+    pts.push(...samplePoly([[-.09,.92],[.09,.92],[.09,1.08],[-.09,1.08]],Math.round(n*.05)));
+    pts.push(...samplePoly(starPoly(0,-.88,.17,.07,0),Math.round(n*.05)));
+    return pts;
+  },
+  apple(n){
+    const pts=sampleCircle(0,.18,.72,Math.round(n*.86));
+    pts.push(...sampleEllipse(.22,-.62,.30,.13,-.6,Math.round(n*.08)));
+    pts.push(...samplePoly([[-.035,-.42],[.035,-.42],[.06,-.78],[-.06,-.78]],Math.round(n*.06)));
+    return pts;
+  },
+  deer(n){
+    const pts=[];
+    pts.push(...sampleEllipse(-.08,.28,.58,.34,-.12,Math.round(n*.42)));       // body
+    pts.push(...samplePoly([[.28,.12],[.52,-.42],[.70,-.34],[.48,.30]],Math.round(n*.16))); // neck
+    pts.push(...sampleEllipse(.66,-.48,.20,.15,-.5,Math.round(n*.14)));          // head
+    pts.push(...sampleCircle(.84,-.38,.055,Math.round(n*.03)));                  // nose
+    [[-.48,.55],[-.30,.58],[.28,.58],[.44,.52]].forEach(l=>pts.push(...samplePoly([[l[0]-.05,l[1]],[l[0]+.05,l[1]],[l[0]+.04,1.05],[l[0]-.04,1.05]],Math.round(n*.05))));
+    // antlers: branching lines
+    const branch=(x,y,ang,len,w)=>{const out=[];for(let i=0;i<w;i++){const t=Math.random();out.push([x+Math.cos(ang)*len*t+(Math.random()-.5)*.02,y+Math.sin(ang)*len*t+(Math.random()-.5)*.02]);}return out;};
+    pts.push(...branch(.56,-.60,-1.9,.42,Math.round(n*.03)));
+    pts.push(...branch(.44,-.82,-2.4,.26,Math.round(n*.02)));
+    pts.push(...branch(.50,-.74,-1.2,.24,Math.round(n*.02)));
+    pts.push(...branch(.72,-.62,-1.2,.40,Math.round(n*.03)));
+    pts.push(...branch(.82,-.84,-.7,.24,Math.round(n*.02)));
+    pts.push(...branch(.78,-.76,-1.9,.22,Math.round(n*.02)));
+    return pts;
+  },
+  star(n){return samplePoly(starPoly(0,0,.95,.42,0),n);},
+  snowman(n){
+    const pts=[];
+    pts.push(...sampleCircle(0,.55,.52,Math.round(n*.48)));
+    pts.push(...sampleCircle(0,-.18,.38,Math.round(n*.32)));
+    pts.push(...sampleCircle(0,-.72,.27,Math.round(n*.20)));
+    return pts;
+  }
+};
+const SHAPE_COLORS={
+  tree:()=>Math.random()<.10?['red','green','blue','pink'][Math.random()*4|0]:(Math.random()<.25?'bright':'gold'),
+  apple:()=>Math.random()<.12?'green':(Math.random()<.85?'red':'pink'),
+  deer:()=>Math.random()<.05?'red':(Math.random()<.3?'bright':'gold'),
+  star:()=>Math.random()<.4?'bright':'gold',
+  snowman:()=>Math.random()<.12?'red':(Math.random()<.7?'white':'blue')
+};
+
+/* ---------- particles ---------- */
+const N=innerWidth<640?1500:2200;
+const parts=[];
+for(let i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),tx:0,ty:0,vx:0,vy:0,s:.7+Math.random()*1.5,ph:Math.random()*Math.PI*2,sp:.6+Math.random()*1.6,col:'gold',mem:-1});
+let cx=0,cy=0,scale=0;
+function layout(){cx=W/2;cy=H*.52;scale=Math.min(W*.40,H*.38);}
+let curShape='tree';
+function setShape(name){
+  curShape=name;
+  const pts=SHAPES[name](N);
+  for(let i=0;i<N;i++){const p=pts[i%pts.length];parts[i].tx=cx+p[0]*scale;parts[i].ty=cy+p[1]*scale;parts[i].col=SHAPE_COLORS[name]();}
+  document.querySelectorAll('#shapes button').forEach(b=>b.classList.toggle('on',b.dataset.shape===name));
+}
+document.getElementById('shapes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setShape(b.dataset.shape);});
+
+/* ---------- snow ---------- */
+const snow=[];
+for(let i=0;i<130;i++)snow.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,vy:.012+Math.random()*.03,vx:(Math.random()-.5)*.008,ph:Math.random()*Math.PI*2});
+function drawSnowflake(x,y,r,a){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle='rgba(230,240,255,.9)';ctx.lineWidth=Math.max(1,r*.22);ctx.lineCap='round';
+  for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r*2.2);ctx.moveTo(0,-r*1.3);ctx.lineTo(-r*.7,-r*1.9);ctx.moveTo(0,-r*1.3);ctx.lineTo(r*.7,-r*1.9);ctx.stroke();}
+  ctx.restore();
+}
+
+/* ---------- memories (localStorage, per-device) ---------- */
+const KEY='christmas-memories-v1';
+let memories=[];
+try{memories=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){memories=[];}
+function saveMemories(){try{localStorage.setItem(KEY,JSON.stringify(memories));return true;}catch(e){toast('照片太多了，存不下了');return false;}}
+function assignMemoryParticles(){
+  parts.forEach(p=>p.mem=-1);
+  memories.forEach((m,i)=>{const idx=(i*137+53)%N;parts[idx].mem=i;});
+}
+assignMemoryParticles();
+
+/* ---------- render ---------- */
+let t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  ctx.clearRect(0,0,W,H);
+  // ground glow
+  const gg=ctx.createRadialGradient(cx,cy+scale*1.12,0,cx,cy+scale*1.12,scale*1.15);
+  gg.addColorStop(0,'rgba(255,190,80,.20)');gg.addColorStop(1,'rgba(255,190,80,0)');
+  ctx.fillStyle=gg;ctx.beginPath();ctx.ellipse(cx,cy+scale*1.12,scale*1.15,scale*.22,0,0,Math.PI*2);ctx.fill();
+  // snow
+  for(const s of snow){
+    s.y+=s.vy/60;s.x+=s.vx/60+Math.sin(t+s.ph)*.0004;
+    if(s.y>1.02){s.y=-.02;s.x=Math.random();}
+    if(s.x<-.02)s.x=1.02;if(s.x>1.02)s.x=-.02;
+    const x=s.x*W,y=s.y*H;
+    if(s.r>2.1)drawSnowflake(x,y,s.r,t*.3+s.ph);
+    else{const sz=s.r*7;ctx.globalAlpha=.75;ctx.drawImage(SPRITES.white,x-sz/2,y-sz/2,sz,sz);ctx.globalAlpha=1;}
+  }
+  // particles: spring to target + gentle breathing
+  ctx.globalCompositeOperation='lighter';
+  for(const p of parts){
+    const breathe=Math.sin(t*p.sp+p.ph)*1.6;
+    p.vx+=(p.tx+breathe-p.x)*.045;p.vy+=(p.ty+Math.cos(t*p.sp*.8+p.ph)*1.6-p.y)*.045;
+    p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;
+    const tw=.72+.28*Math.sin(t*2.2*p.sp+p.ph);
+    const base=p.mem>=0?12:7.5;
+    const sz=base*p.s*tw;
+    ctx.globalAlpha=p.mem>=0?1:.92;
+    ctx.drawImage(SPRITES[p.mem>=0?'pink':p.col],p.x-sz/2,p.y-sz/2,sz,sz);
+    if(p.mem>=0){ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(p.x,p.y,7.5+Math.sin(t*3+p.ph)*1.2,0,Math.PI*2);ctx.stroke();}
+  }
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  requestAnimationFrame(frame);
+}
+resize();
+parts.forEach(p=>{p.x=cx+(Math.random()-.5)*W;p.y=Math.random()*H;});
+setShape('tree');
+requestAnimationFrame(frame);
+
+/* ---------- countdown ---------- */
+function tickCountdown(){
+  const now=new Date();let xmas=new Date(now.getFullYear(),11,25);
+  if(now>xmas)xmas=new Date(now.getFullYear()+1,11,25);
+  const d=Math.floor((xmas-now)/864e5),h=Math.floor((xmas-now)/36e5)%24,m=Math.floor((xmas-now)/6e4)%60;
+  document.getElementById('countdown').innerHTML='距离圣诞还有 <b>'+d+'</b> 天 <b>'+h+'</b> 小时 <b>'+m+'</b> 分';
+}
+tickCountdown();setInterval(tickCountdown,30000);
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+let toastTimer;
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(id){$(id).classList.add('open');}
+function closeModal(id){$(id).classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+let photoData='';
+$('photoPick').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){toast('请选择图片文件');return;}
+  if(f.size>12*1024*1024){toast('照片太大了，换一张小一点的');return;}
+  const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{
+    const max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    photoData=c.toDataURL('image/jpeg',.82);
+    $('preview').src=photoData;$('preview').style.display='block';
+    URL.revokeObjectURL(url);
+  };
+  img.src=url;
+};
+$('hang').onclick=()=>openModal('hangModal');
+$('cancelHang').onclick=()=>closeModal('hangModal');
+$('submitHang').onclick=()=>{
+  const msg=$('msg').value.trim().slice(0,200),nick=$('nick').value.trim().slice(0,20)||'一位朋友';
+  if(!photoData&&!msg){toast('上传一张照片，或者写一段话吧');return;}
+  memories.push({photo:photoData,msg,nick,at:Date.now()});
+  if(!saveMemories()){memories.pop();return;}
+  assignMemoryParticles();
+  photoData='';$('preview').style.display='none';$('msg').value='';$('file').value='';
+  closeModal('hangModal');toast('挂上去了 ✨ 点那颗粉色粒子就能看');
+};
+function renderWall(){
+  const g=$('wallGrid');
+  if(!memories.length){g.innerHTML='<div class="empty">还没有回忆挂上来<br>点「挂一颗回忆」，做第一个吧 🎄</div>';return;}
+  g.innerHTML=memories.map((m,i)=>'<div class="card" data-i="'+i+'">'+(m.photo?'<img src="'+m.photo+'" alt="">':'')+'<div class="txt">'+esc(m.msg||'（一张照片）')+'</div><div class="who">— '+esc(m.nick)+'</div></div>').join('');
+  g.querySelectorAll('.card').forEach(c=>c.onclick=()=>{closeModal('wallModal');viewMemory(+c.dataset.i);});
+}
+$('wallBtn').onclick=()=>{renderWall();openModal('wallModal');};
+$('closeWall').onclick=()=>closeModal('wallModal');
+
+let viewIdx=-1;
+function viewMemory(i){
+  const m=memories[i];if(!m)return;viewIdx=i;
+  const img=$('viewImg');
+  if(m.photo){img.src=m.photo;img.style.display='block';}else img.style.display='none';
+  $('viewMsg').textContent=m.msg||'';
+  $('viewWho').textContent='— '+m.nick+' · '+new Date(m.at).toLocaleDateString('zh-CN');
+  openModal('viewModal');
+}
+$('closeView').onclick=()=>closeModal('viewModal');
+$('delMem').onclick=()=>{
+  if(viewIdx<0)return;
+  memories.splice(viewIdx,1);saveMemories();assignMemoryParticles();
+  closeModal('viewModal');toast('已摘下');
+};
+
+/* click particle: memory particle -> view; any particle -> hang */
+canvas.addEventListener('click',e=>{
+  const x=e.clientX,y=e.clientY;let best=null,bd=1e9;
+  for(const p of parts){const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=p;}}
+  if(best&&bd<34*34){
+    if(best.mem>=0)viewMemory(best.mem);
+    else openModal('hangModal');
+  }
+});
+</script>
+</body>
+</html>
