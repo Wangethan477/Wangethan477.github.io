@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -16,19 +15,28 @@ section{padding:90px 8%;border-bottom:1px solid #222}
 .tag{color:#888;font-size:11px;letter-spacing:4px}
 h1{font-size:clamp(48px,12vw,100px);line-height:1.05;letter-spacing:-5px;margin:28px 0}
 h2{font-size:38px;margin:18px 0 30px;letter-spacing:-1px}
+h3{font-size:20px;margin:36px 0 14px}
 p{color:#999;line-height:1.9}
 .hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center}
 .hero p{max-width:440px}
 .btn{display:inline-block;margin-top:30px;padding:14px 24px;border:1px solid #555;color:white;text-decoration:none;font-size:12px;letter-spacing:2px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.photo{background:#202020;min-height:190px;display:flex;align-items:end;padding:18px;color:#aaa}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo{background:#202020;overflow:hidden;border-radius:4px}
+.photo img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;transition:transform .6s}
+.photo img:hover{transform:scale(1.03)}
+.photo.wide{grid-column:span 2}
 #globe{width:100%;height:360px;background:#090909}
 .map{width:100%;height:300px;border:0;filter:grayscale(1)}
-.music{padding:22px;border:1px solid #333;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
-.music a{color:white;text-decoration:none}
+.track{display:flex;justify-content:space-between;gap:16px;padding:13px 4px;border-bottom:1px solid #222}
+.track .t{color:#eee}
+.track .a{color:#888;font-size:13px;text-align:right}
+.track .n{color:#555;font-size:12px;width:34px;flex:none;padding-top:2px}
+.playlist{border:1px solid #333;padding:24px;margin:16px 0}
+.playlist .head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.playlist a{color:white;text-decoration:none;border:1px solid #555;padding:9px 16px;font-size:11px;letter-spacing:2px}
+.playlist ol{margin:16px 0 0 20px;color:#aaa;line-height:2;font-size:14px}
 footer{padding:40px 8%;color:#666;font-size:12px}
-@media(max-width:600px){nav a{margin-left:8px;font-size:10px}section{padding:70px 7%}.grid{grid-template-columns:1fr}h1{letter-spacing:-3px}}
+@media(max-width:600px){nav a{margin-left:8px;font-size:10px}section{padding:70px 7%}.grid{grid-template-columns:1fr}.photo.wide{grid-column:span 1}h1{letter-spacing:-3px}}
 </style>
 </head>
 <body>
@@ -61,12 +69,15 @@ This is my little corner of the internet.</p>
 <section id="journey">
 <div class="tag">02 / JOURNEY</div>
 <h2>COLLECTING MOMENTS.</h2>
-<p>Every journey tells a story. More photographs coming soon.</p>
+<p>Every journey tells a story.</p>
 <div class="grid" style="margin-top:30px">
-<div class="photo">01 — TRAVEL DIARY</div>
-<div class="photo">02 — CITY STORIES</div>
-<div class="photo">03 — LANDSCAPES</div>
-<div class="photo">04 — MOMENTS</div>
+<div class="photo wide"><img src="IMG_2506.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="IMG_2230.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="IMG_5079.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="IMG_6663.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="IMG_6675.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="IMG_7723.jpeg" alt="Ethan 的照片" loading="lazy"></div>
+<div class="photo"><img src="publish_photo_980B9093-4EC0-41C9-8A01-91245A0397EA_0.jpeg" alt="Ethan 的照片" loading="lazy"></div>
 </div>
 <p style="margin-top:25px">EXPLORE THE MAP ↗</p>
 <iframe class="map" src="https://www.openstreetmap.org/export/embed.html?bbox=100%2C0%2C125%2C25&layer=mapnik" loading="lazy"></iframe>
@@ -82,14 +93,64 @@ This is my little corner of the internet.</p>
 <section id="music">
 <div class="tag">04 / SOUNDTRACK</div>
 <h2>MY SOUNDTRACK.</h2>
-<p>Music makes every moment unforgettable.</p>
-<div class="music">
-<span>♫ &nbsp; MY FAVORITE MUSIC</span>
-<a href="https://music.youtube.com/" target="_blank">LISTEN ↗</a>
+<p>Dark R&amp;B / hip-hop, late-night atmosphere. The Weeknd 与 Kanye West 为双核，延伸到 Frank Ocean、Drake、Travis Scott 与 Daniel Caesar。</p>
+
+<h3>喜爱歌曲 · TOP 10</h3>
+<div class="track"><span class="n">01</span><span class="t">The Hills</span><span class="a">The Weeknd · 23 次</span></div>
+<div class="track"><span class="n">02</span><span class="t">Is There Someone Else?</span><span class="a">The Weeknd · 20 次</span></div>
+<div class="track"><span class="n">03</span><span class="t">Blinding Lights</span><span class="a">The Weeknd · 19 次</span></div>
+<div class="track"><span class="n">04</span><span class="t">One Of The Girls</span><span class="a">The Weeknd, JENNIE &amp; Lily Rose Depp · 18 次</span></div>
+<div class="track"><span class="n">05</span><span class="t">After Hours</span><span class="a">The Weeknd · 15 次</span></div>
+<div class="track"><span class="n">06</span><span class="t">Starboy</span><span class="a">The Weeknd ft. Daft Punk · 14 次</span></div>
+<div class="track"><span class="n">07</span><span class="t">Die For You</span><span class="a">The Weeknd · 13 次</span></div>
+<div class="track"><span class="n">08</span><span class="t">Hong Kong</span><span class="a">The Weeknd ft. 王菲季候風 · 13 次</span></div>
+<div class="track"><span class="n">09</span><span class="t">The Way I Still Love You</span><span class="a">Reynard Silva · 13 次</span></div>
+<div class="track"><span class="n">10</span><span class="t">Dusk Till Dawn</span><span class="a">ZAYN ft. Sia · 12 次</span></div>
+<p style="margin-top:14px;font-size:13px">按 Apple Music「喜爱歌曲」播放次数排序 · 2026-12-16</p>
+
+<h3>我的歌单 · APPLE MUSIC</h3>
+
+<div class="playlist">
+<div class="head"><strong>Ethan 午夜漫游 | After Midnight</strong><a href="https://music.apple.com/cn/playlist/ethan-%E5%8D%88%E5%A4%9C%E6%BC%AB%E6%B8%B8-after-midnight/pl.u-6mo4aoms87ddoAl" target="_blank">在 APPLE MUSIC 打开 ↗</a></div>
+<ol>
+<li>Say It — Tory Lanez</li>
+<li>Crew Love — Drake ft. The Weeknd</li>
+<li>White Ferrari — Frank Ocean</li>
+<li>Get You — Daniel Caesar ft. Kali Uchis</li>
+<li>Sativa — Jhené Aiko</li>
+<li>Love Galore — SZA ft. Travis Scott</li>
+<li>Heartless — Kanye West</li>
+<li>Often — The Weeknd</li>
+</ol>
 </div>
-<div class="music">
-<span>♫ &nbsp; DISCOVER NEW SOUNDS</span>
-<a href="https://open.spotify.com/" target="_blank">EXPLORE ↗</a>
+
+<div class="playlist">
+<div class="head"><strong>Ethan 深夜电台 | Midnight Drive</strong><a href="https://music.apple.com/cn/playlist/ethan-%E6%B7%B1%E5%A4%9C%E7%94%B5%E5%8F%B0-midnight-drive/pl.u-BNA6YljteK77xv3" target="_blank">在 APPLE MUSIC 打开 ↗</a></div>
+<ol>
+<li>Exchange — Bryson Tiller</li>
+<li>Playing Games — Summer Walker</li>
+<li>Adorn — Miguel</li>
+<li>Japanese Denim — Daniel Caesar</li>
+<li>Pink + White — Frank Ocean</li>
+<li>Teenage Fever — Drake</li>
+<li>90210 — Travis Scott ft. Kacy Hill</li>
+<li>Ghost Town — Kanye West ft. PARTYNEXTDOOR</li>
+<li>Wicked Games — The Weeknd</li>
+<li>Location — Khalid</li>
+</ol>
+</div>
+
+<div class="playlist">
+<div class="head"><strong>Ethan 深夜氛围 | Late Night Vibes</strong><a href="https://music.apple.com/cn/playlist/ethan-%E6%B7%B1%E5%A4%9C%E6%B0%9B%E5%9B%B4-late-night-vibes/pl.u-leyl096uMy88m2g" target="_blank">在 APPLE MUSIC 打开 ↗</a></div>
+<ol>
+<li>Break from Toronto — PARTYNEXTDOOR</li>
+<li>Clouded — Brent Faiyaz</li>
+<li>PRBLMS — 6LACK</li>
+<li>No Idea — Don Toliver</li>
+<li>SLOW DANCING IN THE DARK — Joji</li>
+<li>Heartbreak Anniversary — GIVĒON</li>
+<li>Good Days — SZA</li>
+</ol>
 </div>
 </section>
 
