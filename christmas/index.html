@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.telegra.ph; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>圣诞粒子树 · Merry Christmas</title>
 <style>
@@ -71,6 +71,7 @@ textarea{resize:none;height:84px}
   <div class="actions">
     <button id="hang">🎁 挂一颗回忆</button>
     <button id="wallBtn">🖼 回忆墙</button>
+    <button id="musicBtn">🎹 音乐开</button>
   </div>
   <div class="hint">点任意一颗粒子，就能挂上你的照片和祝福</div>
 </div>
@@ -218,16 +219,69 @@ function drawSnowflake(x,y,r,a){
   ctx.restore();
 }
 
-/* ---------- memories (localStorage, per-device) ---------- */
-const KEY='christmas-memories-v1';
+/* ---------- memories: shared via Telegraph public API + local cache ---------- */
+const TG='https://api.telegra.ph/';
+const INDEX_PATH='christmas-index-12-16';
+const INDEX_TOKEN='1dcd6ffa3d73e0f756060f19850ec986ee565df80d3f1660d3d2d2878a56';
+const KEY='christmas-memories-v2';
 let memories=[];
 try{memories=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){memories=[];}
-function saveMemories(){try{localStorage.setItem(KEY,JSON.stringify(memories));return true;}catch(e){toast('照片太多了，存不下了');return false;}}
+function cacheMemories(){try{localStorage.setItem(KEY,JSON.stringify(memories.slice(0,60)));}catch(e){}}
+async function tg(method,params){
+  const body=new URLSearchParams(params);
+  const r=await fetch(TG+method,{method:'POST',body});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'tg error');
+  return j.result;
+}
+function pageText(content){
+  let out='';
+  (content||[]).forEach(n=>{(n.children||[]).forEach(c=>{if(typeof c==='string')out+=c;});});
+  return out;
+}
+async function loadShared(){
+  try{
+    const idx=await tg('getPage',{path:INDEX_PATH,return_content:'true'});
+    const paths=JSON.parse(pageText(idx.content)||'[]');
+    const mine=new Set(memories.map(m=>m.path).filter(Boolean));
+    const fresh=[];
+    for(const p of paths.slice(-60)){
+      if(mine.has(p)){fresh.push(memories.find(m=>m.path===p));continue;}
+      try{
+        const pg=await tg('getPage',{path:p,return_content:'true'});
+        const m=JSON.parse(pageText(pg.content));
+        if(m&&!m.deleted)fresh.push({path:p,photo:m.photo||'',msg:String(m.msg||'').slice(0,200),nick:String(m.nick||'一位朋友').slice(0,20),at:m.at||Date.now()});
+      }catch(e){}
+    }
+    if(fresh.length||paths.length===0){memories=fresh;cacheMemories();assignMemoryParticles();}
+  }catch(e){/* offline: keep local cache */}
+}
+async function visitorToken(){
+  let tok=localStorage.getItem('christmas-visitor-token');
+  if(tok)return tok;
+  const acc=await tg('createAccount',{short_name:'xmas-visitor',author_name:'Christmas visitor'});
+  tok=acc.access_token;localStorage.setItem('christmas-visitor-token',tok);return tok;
+}
+async function publishMemory(m){
+  const tok=await visitorToken();
+  const page=await tg('createPage',{access_token:tok,title:'christmas-memory',content:JSON.stringify([{tag:'p',children:[JSON.stringify(m)]}])});
+  m.path=page.path;
+  for(let attempt=0;attempt<3;attempt++){
+    const idx=await tg('getPage',{path:INDEX_PATH,return_content:'true'});
+    let paths=[];try{paths=JSON.parse(pageText(idx.content)||'[]');}catch(e){}
+    if(!paths.includes(m.path))paths.push(m.path);
+    await tg('editPage',{access_token:INDEX_TOKEN,path:INDEX_PATH,title:'christmas-index',content:JSON.stringify([{tag:'p',children:[JSON.stringify(paths.slice(-200))]}])});
+    const check=await tg('getPage',{path:INDEX_PATH,return_content:'true'});
+    if(pageText(check.content).includes(m.path))break;
+  }
+  return m;
+}
 function assignMemoryParticles(){
   parts.forEach(p=>p.mem=-1);
   memories.forEach((m,i)=>{const idx=(i*137+53)%N;parts[idx].mem=i;});
 }
 assignMemoryParticles();
+loadShared();
 
 /* ---------- render ---------- */
 let t0=performance.now();
@@ -294,10 +348,10 @@ $('file').onchange=e=>{
   if(f.size>12*1024*1024){toast('照片太大了，换一张小一点的');return;}
   const img=new Image();const url=URL.createObjectURL(f);
   img.onload=()=>{
-    const max=720,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const max=560,sc=Math.min(1,max/Math.max(img.width,img.height));
     const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    photoData=c.toDataURL('image/jpeg',.82);
+    photoData=c.toDataURL('image/jpeg',.72);if(photoData.length>120000){const c2=document.createElement('canvas');c2.width=Math.round(c.width*.7);c2.height=Math.round(c.height*.7);c2.getContext('2d').drawImage(c,0,0,c2.width,c2.height);photoData=c2.toDataURL('image/jpeg',.65);}
     $('preview').src=photoData;$('preview').style.display='block';
     URL.revokeObjectURL(url);
   };
@@ -305,14 +359,22 @@ $('file').onchange=e=>{
 };
 $('hang').onclick=()=>openModal('hangModal');
 $('cancelHang').onclick=()=>closeModal('hangModal');
-$('submitHang').onclick=()=>{
+$('submitHang').onclick=async()=>{
   const msg=$('msg').value.trim().slice(0,200),nick=$('nick').value.trim().slice(0,20)||'一位朋友';
   if(!photoData&&!msg){toast('上传一张照片，或者写一段话吧');return;}
-  memories.push({photo:photoData,msg,nick,at:Date.now()});
-  if(!saveMemories()){memories.pop();return;}
-  assignMemoryParticles();
+  const btn=$('submitHang');btn.disabled=true;btn.textContent='正在挂…';
+  const m={photo:photoData,msg,nick,at:Date.now()};
+  try{
+    await publishMemory(m);
+    memories.push(m);cacheMemories();assignMemoryParticles();
+    toast('挂上去了 ✨ 所有人都能看到');
+  }catch(e){
+    memories.push(m);cacheMemories();assignMemoryParticles();
+    toast('网络有点问题，先存在这台手机上');
+  }
   photoData='';$('preview').style.display='none';$('msg').value='';$('file').value='';
-  closeModal('hangModal');toast('挂上去了 ✨ 点那颗粉色粒子就能看');
+  btn.disabled=false;btn.textContent='挂上去 ✨';
+  closeModal('hangModal');
 };
 function renderWall(){
   const g=$('wallGrid');
@@ -333,10 +395,58 @@ function viewMemory(i){
   openModal('viewModal');
 }
 $('closeView').onclick=()=>closeModal('viewModal');
-$('delMem').onclick=()=>{
+$('delMem').onclick=async()=>{
   if(viewIdx<0)return;
-  memories.splice(viewIdx,1);saveMemories();assignMemoryParticles();
+  const m=memories[viewIdx];
+  memories.splice(viewIdx,1);cacheMemories();assignMemoryParticles();
   closeModal('viewModal');toast('已摘下');
+  if(m&&m.path){
+    try{
+      const idx=await tg('getPage',{path:INDEX_PATH,return_content:'true'});
+      let paths=[];try{paths=JSON.parse(pageText(idx.content)||'[]');}catch(e){}
+      paths=paths.filter(p=>p!==m.path);
+      await tg('editPage',{access_token:INDEX_TOKEN,path:INDEX_PATH,title:'christmas-index',content:JSON.stringify([{tag:'p',children:[JSON.stringify(paths)]}])});
+    }catch(e){}
+  }
+};
+
+
+/* ---------- background music: synthesized piano, public-domain melody ---------- */
+let audioCtx=null,musicOn=true,musicTimer=null;
+const MEL=[[67,1],[72,1],[72,.5],[74,.5],[72,.5],[71,.5],[69,1],[69,1],[74,1],[74,.5],[76,.5],[74,.5],[72,.5],[71,1],[67,1],[67,1],[76,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,1],[69,1],[67,.5],[67,.5],[69,1],[74,1],[71,1],[72,2],[0,2]];
+const BASS=[48,55,53,55,48,55,53,55,50,55,48,55,53,55,48,55];
+function pianoNote(midi,when,vol,dur){
+  const f=440*Math.pow(2,(midi-69)/12);
+  const g=audioCtx.createGain();g.connect(audioCtx.destination);
+  g.gain.setValueAtTime(0,when);
+  g.gain.linearRampToValueAtTime(vol,when+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+  [[1,'triangle',1],[2,'sine',.45],[3,'sine',.18],[4,'sine',.07]].forEach(([mult,type,amp])=>{
+    const o=audioCtx.createOscillator(),og=audioCtx.createGain();
+    o.type=type;o.frequency.value=f*mult;og.gain.value=amp;
+    o.connect(og);og.connect(g);o.start(when);o.stop(when+dur+.1);
+  });
+}
+function playLoop(){
+  if(!audioCtx||!musicOn)return;
+  const beat=.52;let t=audioCtx.currentTime+.08;const start=t;
+  MEL.forEach(([m,d])=>{if(m)pianoNote(m,t,.20,Math.max(1.4,d*beat*2.2));t+=d*beat;});
+  BASS.forEach((m,i)=>pianoNote(m,start+i*2*beat,.10,2.4));
+  const total=MEL.reduce((a,x)=>a+x[1],0)*beat;
+  musicTimer=setTimeout(playLoop,total*1000);
+}
+function startMusic(){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  if(musicOn&&!musicTimer)playLoop();
+}
+addEventListener('pointerdown',startMusic,{once:false});
+$('musicBtn').onclick=e=>{
+  e.stopPropagation();
+  musicOn=!musicOn;
+  $('musicBtn').textContent=musicOn?'🎹 音乐开':'🔇 音乐关';
+  if(musicOn)startMusic();
+  else{clearTimeout(musicTimer);musicTimer=null;if(audioCtx)audioCtx.suspend();}
 };
 
 /* click particle: memory particle -> view; any particle -> hang */
