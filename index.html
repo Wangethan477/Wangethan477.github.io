@@ -78,13 +78,64 @@ footer{padding:40px 8%;color:#666;font-size:12px}
 .marquee .photo img{min-height:0;height:100%}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){nav a{margin-left:8px;font-size:10px}section{padding:70px 7%}.marquee{margin:30px -7% 0}h1{letter-spacing:-3px}}
+
+/* === 2026-12-16 视觉升级：星云背景 / 作品集 === */
+body{background:#05060d;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 600px at 85% -10%,rgba(88,60,180,.38),transparent 60%),
+ radial-gradient(800px 550px at -10% 25%,rgba(20,90,160,.32),transparent 60%),
+ radial-gradient(700px 500px at 60% 110%,rgba(180,60,120,.22),transparent 60%),
+ linear-gradient(180deg,#070818 0%,#05060d 45%,#090612 100%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+nav{background:rgba(6,7,18,.72);border-bottom:1px solid rgba(255,255,255,.08)}
+section{border-bottom:1px solid rgba(255,255,255,.06);position:relative}
+.hero{min-height:92vh}
+.hero .badge{display:inline-block;align-self:flex-start;padding:7px 14px;border:1px solid rgba(232,196,122,.45);color:#e8c47a;border-radius:999px;font-size:11px;letter-spacing:3px;margin-bottom:8px;background:rgba(232,196,122,.07)}
+h1{background:linear-gradient(100deg,#fff 20%,#b9c8ff 55%,#e8c47a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px}
+.hero-stats div b{display:block;font-size:26px;color:#fff}
+.hero-stats div span{font-size:11px;color:#8b93b8;letter-spacing:2px}
+.btn{border-radius:999px;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);transition:.25s}
+.btn:hover{background:rgba(232,196,122,.16);border-color:#e8c47a}
+.btn.solid{background:linear-gradient(100deg,#e8c47a,#d98a5a);color:#1a1206;font-weight:700;border-color:transparent}
+.scroll-hint{margin-top:44px;color:#7780a8;font-size:11px;letter-spacing:4px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.work{border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+.work:hover{transform:translateY(-4px);border-color:rgba(232,196,122,.55)}
+.work .cover{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.work .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.work .cover .big{font-size:52px;font-weight:800;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.work .cover .cap{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.85)}
+.cov-solar{background:radial-gradient(circle at 50% 55%,#f5c86e 0 9%,rgba(245,200,110,.25) 10% 16%,transparent 17%),radial-gradient(ellipse 78% 34% at 50% 55%,transparent 62%,rgba(150,180,255,.55) 63% 64%,transparent 65%),radial-gradient(ellipse 55% 24% at 50% 55%,transparent 62%,rgba(232,196,122,.5) 63% 64%,transparent 65%),linear-gradient(160deg,#101736,#1b0f33 60%,#0a0d24)}
+.cov-poster{background:linear-gradient(140deg,#3a1c71,#d76d77 55%,#ffaf7b)}
+.cov-douyin{background:linear-gradient(140deg,#0f2027,#203a43 55%,#2c5364)}
+.work .body{padding:18px}
+.work h4{font-size:18px;margin-bottom:7px}
+.work p{font-size:13px;line-height:1.75}
+.work .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.chip{font-size:11px;color:#b9c8ff;border:1px solid rgba(150,180,255,.4);padding:4px 10px;border-radius:999px;letter-spacing:1px}
+.price{color:#e8c47a;font-size:13px;font-weight:700}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+.svc .card{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;background:rgba(255,255,255,.035);backdrop-filter:blur(10px)}
+.svc .card h4{font-size:19px;margin-bottom:8px}
+.svc .card p{font-size:13px;line-height:1.8}
+.svc .amt{font-size:30px;font-weight:800;color:#e8c47a;margin:14px 0 4px}
+.svc .amt small{font-size:13px;color:#999;font-weight:400}
+.svc-note{margin-top:22px;border:1px dashed rgba(232,196,122,.5);border-radius:14px;padding:18px 20px;color:#e8ddc4;font-size:14px;line-height:1.9;background:rgba(232,196,122,.05)}
+.playlist{border-color:rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03)}
+@media(max-width:640px){.works,.svc{grid-template-columns:1fr}.work .cover{height:170px}nav{padding:16px 5%}nav a{margin-left:7px}.hero-stats{gap:18px}}
 </style>
 </head>
 <body>
+<canvas id="stars"></canvas>
 <nav>
 <div class="logo">W.</div>
 <div>
 <a href="#about" data-zh="关于" data-en="ABOUT">关于</a>
+<a href="#works" data-zh="作品" data-en="WORKS">作品</a>
 <a href="#journey" data-zh="旅程" data-en="JOURNEY">旅程</a>
 <a href="#earth" data-zh="太阳系" data-en="SOLAR SYSTEM">太阳系</a>
 <a href="#" id="lang-toggle" style="border:1px solid #444;padding:5px 10px;border-radius:20px">EN</a>
@@ -93,21 +144,62 @@ footer{padding:40px 8%;color:#666;font-size:12px}
 </nav>
 
 <section class="hero">
+<div class="badge"><span data-zh="大学生创作者 · 2026" data-en="STUDENT CREATOR · 2026">大学生创作者 · 2026</span></div>
 <div class="tag"><span data-zh="欢迎来到我的世界 · 2026" data-en="WELCOME TO MY WORLD · 2026">欢迎来到我的世界 · 2026</span></div>
 <h1><span data-zh="我的&lt;br&gt;宇宙。" data-en="MY&lt;br&gt;UNIVERSE.">我的<br>宇宙。</span></h1>
 <p><span data-zh="一个收集瞬间、探索世界、发现音乐、记录生活的个人空间。" data-en="A personal space to collect moments, explore the world, discover music and document life.">一个收集瞬间、探索世界、发现音乐、记录生活的个人空间。</span></p>
-<a class="btn" href="#about"><span data-zh="探索我的世界 ↗" data-en="EXPLORE MY WORLD ↗">探索我的世界 ↗</span></a>
+<div><a class="btn solid" href="#works"><span data-zh="看代表作品 ↗" data-en="SEE MY WORKS ↗">看代表作品 ↗</span></a>
+<a class="btn" href="#about" style="margin-left:10px"><span data-zh="探索我的世界" data-en="EXPLORE MY WORLD">探索我的世界</span></a></div>
+<div class="hero-stats">
+<div><b>1241</b><span data-zh="抖音单条最高赞" data-en="TOP DOUYIN LIKES">抖音单条最高赞</span></div>
+<div><b>35</b><span data-zh="站内可试听歌曲" data-en="PLAYABLE TRACKS">站内可试听歌曲</span></div>
+<div><b>8</b><span data-zh="可点击的行星" data-en="CLICKABLE PLANETS">可点击的行星</span></div>
+<div><b>7</b><span data-zh="旅程照片" data-en="JOURNEY PHOTOS">旅程照片</span></div>
+</div>
+<div class="scroll-hint"><span data-zh="向下滚动 · 进入宇宙 ↓" data-en="SCROLL · ENTER THE UNIVERSE ↓">向下滚动 · 进入宇宙 ↓</span></div>
 </section>
 
 <section id="about">
 <div class="tag"><span data-zh="01 / 关于" data-en="01 / ABOUT">01 / 关于</span></div>
-<h2><span data-zh="关于我。" data-en="A LITTLE ABOUT ME.">关于我。</span></h2>
+<h2 class="reveal"><span data-zh="关于我。" data-en="A LITTLE ABOUT ME.">关于我。</span></h2>
 <p><span data-zh="你好，我是 Ethan。&lt;br&gt;一名大学生，也是一名旅行者和探索者。&lt;br&gt;我喜欢摄影、音乐、科技，和发现新的地方。&lt;br&gt;这是我在互联网上的小小角落。" data-en="Hello, I&#x27;m Ethan.&lt;br&gt;A university student, a traveler and an explorer.&lt;br&gt;I love photography, music, technology and discovering new places.&lt;br&gt;This is my little corner of the internet.">你好，我是 Ethan。<br>一名大学生，也是一名旅行者和探索者。<br>我喜欢摄影、音乐、科技，和发现新的地方。<br>这是我在互联网上的小小角落。</span></p>
 </section>
 
+<section id="works">
+<div class="tag"><span data-zh="02 / 代表作品" data-en="02 / SELECTED WORKS">02 / 代表作品</span></div>
+<h2 class="reveal"><span data-zh="我做过的东西。" data-en="THINGS I HAVE MADE.">我做过的东西。</span></h2>
+<p><span data-zh="每一件都是真实完成的作品，从网站、短片到内容创作。" data-en="Every piece here is real, finished work — websites, films and content.">每一件都是真实完成的作品，从网站、短片到内容创作。</span></p>
+<div class="works">
+<article class="work reveal">
+<div class="cover cov-solar"><span class="cap">SOLAR SYSTEM · MUSIC PLAYER</span></div>
+<div class="body"><h4><span data-zh="个人宇宙网站" data-en="Personal Universe Website">个人宇宙网站</span></h4>
+<p><span data-zh="就是你正在看的这个站：可拖动的太阳系、3D 封面转盘、站内试听播放器、中英双语。" data-en="The site you are on: a draggable solar system, 3D cover carousel, in-site music player, bilingual UI.">就是你正在看的这个站：可拖动的太阳系、3D 封面转盘、站内试听播放器、中英双语。</span></p>
+<div class="meta"><span class="chip" data-zh="网站制作" data-en="WEBSITE">网站制作</span></div></div>
+</article>
+<article class="work reveal">
+<div class="cover"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg" alt="喜爱歌曲卡片转盘短片封面" loading="lazy"><span class="cap">15s · 3D CARD CAROUSEL</span></div>
+<div class="body"><h4><span data-zh="喜爱歌曲卡片转盘短片" data-en="Favorite Songs Card-Carousel Film">喜爱歌曲卡片转盘短片</span></h4>
+<p><span data-zh="把 25 首喜爱歌曲做成 15 秒三维卡片宣传片，主角歌曲居中展开，适合社团与商家宣传。" data-en="25 favorite songs turned into a 15-second 3D card promo film, hero track center stage.">把 25 首喜爱歌曲做成 15 秒三维卡片宣传片，主角歌曲居中展开，适合社团与商家宣传。</span></p>
+<div class="meta"><span class="chip" data-zh="短视频" data-en="SHORT VIDEO">短视频</span></div></div>
+</article>
+<article class="work reveal">
+<div class="cover cov-poster"><span class="big">¥15<span style="font-size:20px"> 起</span></span><span class="cap">POSTER · PRICE LIST</span></div>
+<div class="body"><h4><span data-zh="宣传图三件套" data-en="Promo Poster Trio">宣传图三件套</span></h4>
+<p><span data-zh="价目图、服务图、作品集二维码图，一套发朋友圈信息一眼看清。" data-en="Price list, services and portfolio QR posters in one clean set.">价目图、服务图、作品集二维码图，一套发朋友圈信息一眼看清。</span></p>
+<div class="meta"><span class="chip" data-zh="海报设计" data-en="POSTER DESIGN">海报设计</span></div></div>
+</article>
+<article class="work reveal">
+<div class="cover cov-douyin"><span class="big">1241<span style="font-size:20px"> 赞</span></span><span class="cap">DOUYIN · 青春回忆</span></div>
+<div class="body"><h4><span data-zh="抖音青春回忆作品" data-en="Douyin Youth-Memory Video">抖音青春回忆作品</span></h4>
+<p><span data-zh="「我知道那些夏天就像青春一样回不去」单条 1241 赞，懂大学生情绪，也懂内容节奏。" data-en="A youth-nostalgia video with 1,241 likes — I know student emotions and content rhythm.">「我知道那些夏天就像青春一样回不去」单条 1241 赞，懂大学生情绪，也懂内容节奏。</span></p>
+<div class="meta"><span class="chip" data-zh="内容创作" data-en="CONTENT">内容创作</span></div></div>
+</article>
+</div>
+</section>
+
 <section id="journey">
-<div class="tag"><span data-zh="02 / 旅程" data-en="02 / JOURNEY">02 / 旅程</span></div>
-<h2><span data-zh="收集瞬间。" data-en="COLLECTING MOMENTS.">收集瞬间。</span></h2>
+<div class="tag"><span data-zh="03 / 旅程" data-en="03 / JOURNEY">03 / 旅程</span></div>
+<h2 class="reveal"><span data-zh="收集瞬间。" data-en="COLLECTING MOMENTS.">收集瞬间。</span></h2>
 <p><span data-zh="每一次旅程都有一个故事。照片可以左右滑动。" data-en="Every journey tells a story. Swipe the photos sideways.">每一次旅程都有一个故事。照片可以左右滑动。</span></p>
 <div class="marquee"><div class="marquee-track">
 <div class="photo"><img src="IMG_2506.jpeg" alt="Ethan 的照片" loading="lazy"></div>
@@ -130,15 +222,15 @@ footer{padding:40px 8%;color:#666;font-size:12px}
 </section>
 
 <section id="earth">
-<div class="tag"><span data-zh="03 / 太阳系" data-en="03 / THE SOLAR SYSTEM">03 / 太阳系</span></div>
-<h2><span data-zh="一个星系。&lt;br&gt;无尽的故事。" data-en="ONE SYSTEM.&lt;br&gt;ENDLESS STORIES.">一个星系。<br>无尽的故事。</span></h2>
+<div class="tag"><span data-zh="04 / 太阳系" data-en="04 / THE SOLAR SYSTEM">04 / 太阳系</span></div>
+<h2 class="reveal"><span data-zh="一个星系。&lt;br&gt;无尽的故事。" data-en="ONE SYSTEM.&lt;br&gt;ENDLESS STORIES.">一个星系。<br>无尽的故事。</span></h2>
 <p>拖动可以手动转动整个太阳系，双指或滚轮缩放。点击太阳或任意行星，可以近距离查看它。</p>
 <div class="solar-wrap"><canvas id="solar"></canvas><div id="solar-info"><h4 id="solar-name"></h4><p id="solar-desc"></p><button id="solar-back">← 返回全景</button></div></div>
 </section>
 
 <section id="music">
-<div class="tag"><span data-zh="04 / 音乐" data-en="04 / SOUNDTRACK">04 / 音乐</span></div>
-<h2><span data-zh="我的歌单。" data-en="MY SOUNDTRACK.">我的歌单。</span></h2>
+<div class="tag"><span data-zh="05 / 音乐" data-en="05 / SOUNDTRACK">05 / 音乐</span></div>
+<h2 class="reveal"><span data-zh="我的歌单。" data-en="MY SOUNDTRACK.">我的歌单。</span></h2>
 <p><span data-zh="暗黑 R&amp;amp;B / 说唱，深夜氛围。以 The Weeknd 与 Kanye West 为双核，延伸到 Frank Ocean、Drake、Travis Scott 与 Daniel Caesar。" data-en="Dark R&amp;amp;B / hip-hop, late-night atmosphere, centered on The Weeknd and Kanye West, extending to Frank Ocean, Drake, Travis Scott and Daniel Caesar.">暗黑 R&amp;B / 说唱，深夜氛围。以 The Weeknd 与 Kanye West 为双核，延伸到 Frank Ocean、Drake、Travis Scott 与 Daniel Caesar。</span></p>
 
 <div class="ring-wrap" id="ring-wrap"><div class="ring" id="ring">
@@ -212,6 +304,7 @@ footer{padding:40px 8%;color:#666;font-size:12px}
 </ol>
 </div>
 </section>
+
 
 <footer>
 W. — WANGETHAN477<br><br>
@@ -394,6 +487,25 @@ document.documentElement.lang=lang==='zh'?'zh-CN':'en';
 document.getElementById('lang-toggle').textContent=lang==='zh'?'EN':'中文';}
 document.getElementById('lang-toggle').addEventListener('click',e=>{e.preventDefault();lang=lang==='zh'?'en':'zh';localStorage.setItem('site-lang',lang);apply();});
 apply();})();
+</script>
+
+<script>
+(function(){
+var cv=document.getElementById('stars'),ctx=cv.getContext('2d'),W,H,stars=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+ var n=Math.min(160,Math.floor(W*H/9000));stars=[];
+ for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,s:Math.random()*.25+.05,tw:Math.random()*6.28});}
+resize();addEventListener('resize',resize);
+var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(tick);});
+function tick(t){if(!run)return;ctx.clearRect(0,0,W,H);
+ for(var i=0;i<stars.length;i++){var st=stars[i];st.y-=st.s;if(st.y<-2){st.y=H+2;st.x=Math.random()*W;}
+  var a=.35+.55*Math.abs(Math.sin(t/900+st.tw));
+  ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,6.29);ctx.fillStyle='rgba(210,220,255,'+a.toFixed(2)+')';ctx.fill();}
+ requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
 </script>
 </body>
 </html>
