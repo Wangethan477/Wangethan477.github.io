@@ -42,6 +42,12 @@ p{color:#999;line-height:1.9}
 .ring img{width:100%;height:100%;object-fit:cover;display:block}
 .ring figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:12px;line-height:1.35}
 .ring figcaption small{color:#bbb;display:block}
+#song-sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#song-sheet .box{background:#14161f;width:min(480px,100%);border-radius:16px 16px 0 0;padding:22px 20px 30px}
+#song-sheet h4{font-size:18px}#song-sheet p{font-size:13px;margin:4px 0 14px}
+#song-sheet a{display:flex;justify-content:space-between;padding:14px 6px;border-bottom:1px solid #262a38;color:#fff;text-decoration:none;font-size:15px}
+#song-sheet button{width:100%;margin-top:16px;background:none;border:1px solid #444;color:#ccc;padding:12px;border-radius:8px;cursor:pointer}
+.track,.playlist li{cursor:pointer}
 .track img.thumb{width:44px;height:44px;border-radius:5px;object-fit:cover;flex:none}
 .playlist li{display:flex;align-items:center;gap:12px;margin:7px 0;list-style:none}
 .playlist ol{margin-left:0}
@@ -136,7 +142,7 @@ This is my little corner of the internet.</p>
 <a href="https://music.apple.com/us/album/the-way-i-still-love-you/1773692671?i=1773692737&uo=4" target="_blank" style="transform:rotateY(288deg) translateZ(330px)"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/d8/9b/edd89b34-8d6a-3395-7b2b-aea4b3b717ae/859793925645_cover.jpg/600x600bb.jpg" alt="The Way I Still Love You 封面" loading="lazy"><figcaption>The Way I Still Love You<small>Reynard Silva</small></figcaption></a>
 <a href="https://music.apple.com/us/album/dusk-till-dawn/1305180336?i=1305180495&uo=4" target="_blank" style="transform:rotateY(324deg) translateZ(330px)"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/14/50/06/1450065d-8686-c76e-c32e-4e856c99a9f8/5052917026555.jpg/600x600bb.jpg" alt="Dusk Till Dawn 封面" loading="lazy"><figcaption>Dusk Till Dawn<small>ZAYN ft. Sia</small></figcaption></a>
 </div></div>
-<p style="text-align:center;font-size:12px">喜爱歌曲封面 · 拖动旋转 · 点击封面在 Apple Music 打开</p>
+<p style="text-align:center;font-size:12px">喜爱歌曲封面 · 拖动旋转 · 点击任意歌曲，可选 Apple Music / Spotify / QQ音乐 / 网易云 等打开</p>
 <h3>喜爱歌曲 · TOP 10</h3>
 <div class="track"><span class="n">01</span><img class="thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/05/1e/30051e57-a63a-3acc-4b30-42568293f5f7/15UMGIM36514.rgb.jpg/600x600bb.jpg" alt="" loading="lazy"><span class="t">The Hills</span><span class="a">The Weeknd · 23 次</span></div>
 <div class="track"><span class="n">02</span><img class="thumb" src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/92/14/e3/9214e352-3322-3708-4903-cf5059c4985f/21UM1IM58861.rgb.jpg/600x600bb.jpg" alt="" loading="lazy"><span class="t">Is There Someone Else?</span><span class="a">The Weeknd · 20 次</span></div>
@@ -296,6 +302,39 @@ addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-lx;lx=e.cli
 addEventListener('pointerup',()=>drag=false);
 wrap.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation();}},true);
 (function loop(){if(!drag)ang+=0.14;ring.style.transform=`rotateY(${ang}deg)`;requestAnimationFrame(loop);})();
+})();
+</script>
+<div id="song-sheet"><div class="box"><h4 id="ss-title"></h4><p id="ss-artist"></p><div id="ss-links"></div><button id="ss-close">取消</button></div></div>
+<script>
+(function(){
+const sheet=document.getElementById('song-sheet');
+function openSong(title,artist,appleUrl){
+ const q=encodeURIComponent(title+' '+artist);
+ const services=[
+  ['Apple Music',appleUrl||('https://music.apple.com/cn/search?term='+q)],
+  ['Spotify','https://open.spotify.com/search/'+q],
+  ['QQ音乐','https://y.qq.com/n/ryqq/search?w='+q],
+  ['网易云音乐','https://music.163.com/#/search/m/?s='+q],
+  ['酷狗音乐','https://www.kugou.com/yy/html/search.html#searchType=song&searchKeyWord='+q],
+  ['YouTube Music','https://music.youtube.com/search?q='+q]];
+ document.getElementById('ss-title').textContent=title;
+ document.getElementById('ss-artist').textContent=artist+' · 选择打开的音乐软件';
+ document.getElementById('ss-links').innerHTML=services.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener"><span>${x[0]}</span><span>↗</span></a>`).join('');
+ sheet.style.display='flex';
+}
+document.getElementById('ss-close').onclick=()=>sheet.style.display='none';
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.style.display='none';});
+document.querySelectorAll('.ring a').forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ const cap=a.querySelector('figcaption');
+ openSong(cap.childNodes[0].textContent.trim(),cap.querySelector('small').textContent.trim(),a.href);
+}));
+document.querySelectorAll('.track').forEach(r=>r.addEventListener('click',()=>{
+ openSong(r.querySelector('.t').textContent.trim(),r.querySelector('.a').textContent.replace(/·.*$/,'').trim());
+}));
+document.querySelectorAll('.playlist li').forEach(li=>li.addEventListener('click',()=>{
+ const parts=li.textContent.split('—');openSong(parts[0].trim(),(parts[1]||'').trim());
+}));
 })();
 </script>
 </body>
