@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.telegra.ph; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src blob:; connect-src https://api.telegra.ph https://cdn.jsdelivr.net https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>圣诞粒子树 · 星云版 Merry Christmas</title><!-- nebula-v2 -->
+<title>圣诞粒子树 · 星云版 Merry Christmas</title><!-- nebula-v3-gesture -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#04081f;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -53,6 +53,11 @@ textarea{resize:none;height:84px}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .frame span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:#ffe9b0;text-shadow:0 0 12px #ffd873}
 @media(max-width:640px){.frame{width:56px;height:70px}}
+#camBox{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 118px);width:118px;height:152px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,216,115,.75);box-shadow:0 8px 32px rgba(0,0,0,.55),0 0 22px rgba(255,205,100,.35);z-index:8;display:none;background:#0a1338}
+#camBox.show{display:block}
+#camVideo,#camCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#camStatus{position:absolute;left:0;right:0;bottom:0;padding:5px 6px;font-size:11px;text-align:center;color:#ffe9b0;background:linear-gradient(transparent,rgba(3,6,24,.88));z-index:2}
+#gestureBtn.on{background:linear-gradient(180deg,#7CFFB2,#18b96b);color:#04331b;border-color:#a7ffd0;font-weight:800}
 #toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translateX(-50%) translateY(-80px);background:rgba(20,31,77,.92);border:1px solid rgba(255,216,115,.5);color:#ffe9b0;padding:10px 20px;border-radius:999px;font-size:14px;z-index:20;transition:transform .35s;white-space:nowrap}
 #toast.show{transform:translateX(-50%) translateY(0)}
 </style>
@@ -76,9 +81,9 @@ textarea{resize:none;height:84px}
   <div class="actions">
     <button id="explode">✨ 炸开星云</button><button id="hang">🎁 挂一颗回忆</button>
     <button id="wallBtn">🖼 回忆墙</button>
-    <button id="musicBtn">🎵 音乐开</button>
+    <button id="musicBtn">🎵 音乐开</button><button id="gestureBtn">✋ 开启手势</button>
   </div>
-  <div class="hint">拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆</div>
+  <div class="hint" id="hint">拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆</div>
 </div>
 
 <div class="modal" id="hangModal"><div class="sheet">
@@ -107,6 +112,7 @@ textarea{resize:none;height:84px}
 </div></div>
 
 <div id="frames"></div><div id="toast"></div>
+<div id="camBox"><video id="camVideo" playsinline muted></video><canvas id="camCanvas" width="236" height="304"></canvas><div id="camStatus">把手放进画面</div></div>
 
 <script>
 "use strict";
@@ -306,7 +312,8 @@ loadShared();
 /* ---------- nebula explode / camera ---------- */
 let explode=0,explodeTarget=0,yawOff=0,pitch=0,zoom=1,autoYaw=0;
 const explodeBtn=document.getElementById('explode');
-function toggleExplode(){explodeTarget=explodeTarget?0:1;explodeBtn.textContent=explodeTarget?'🎄 聚合圣诞树':'✨ 炸开星云';}
+function setExplode(v){explodeTarget=v?1:0;explodeBtn.textContent=explodeTarget?'🎄 聚合圣诞树':'✨ 炸开星云';}
+function toggleExplode(){setExplode(!explodeTarget);}
 explodeBtn.onclick=e=>{e.stopPropagation();toggleExplode();};
 function drawAurora(t){
   ctx.save();ctx.globalCompositeOperation='lighter';
@@ -608,6 +615,107 @@ canvas.addEventListener('click',e=>{
     else openModal('hangModal');
   }
 });
+
+/* ---------- gesture control: MediaPipe Hands (open palm = explode, fist = gather) ---------- */
+let gestureOn=false,gestureStream=null,mpHands=null,gestureBusy=false,gestureTimer=null;
+let lastGesture='',gestureStreak=0,gestureCooldown=0;
+const camBox=$('camBox'),camVideo=$('camVideo'),camCanvas=$('camCanvas'),camStatus=$('camStatus'),gestureBtn=$('gestureBtn');
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});}
+async function loadMediaPipe(){
+  if(window.Hands)return 'https://cdn.jsdelivr.net/npm/@mediapipe/hands';
+  const bases=['https://cdn.jsdelivr.net/npm/@mediapipe/hands','https://unpkg.com/@mediapipe/hands'];
+  for(const b of bases){try{await loadScript(b+'/hands.js');if(window.Hands)return b;}catch(e){}}
+  throw new Error('mediapipe load failed');
+}
+function fingerExtended(lm,tip,pip){
+  const w=lm[0];
+  const dTip=Math.hypot(lm[tip].x-w.x,lm[tip].y-w.y);
+  const dPip=Math.hypot(lm[pip].x-w.x,lm[pip].y-w.y);
+  return dTip>dPip*1.12;
+}
+function classifyGesture(lm){
+  let open=0;
+  if(fingerExtended(lm,8,6))open++;
+  if(fingerExtended(lm,12,10))open++;
+  if(fingerExtended(lm,16,14))open++;
+  if(fingerExtended(lm,20,18))open++;
+  // thumb: tip far from pinky base
+  if(Math.hypot(lm[4].x-lm[17].x,lm[4].y-lm[17].y)>Math.hypot(lm[3].x-lm[17].x,lm[3].y-lm[17].y)*1.15)open++;
+  if(open>=4)return 'open';
+  if(open<=1)return 'fist';
+  return 'mid';
+}
+const HAND_CONNECTIONS=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+function drawHand(lm){
+  const g=camCanvas.getContext('2d'),w=camCanvas.width,h=camCanvas.height;
+  g.clearRect(0,0,w,h);
+  g.strokeStyle='rgba(124,255,178,.9)';g.lineWidth=3;g.lineCap='round';
+  HAND_CONNECTIONS.forEach(([a,b])=>{g.beginPath();g.moveTo(lm[a].x*w,lm[a].y*h);g.lineTo(lm[b].x*w,lm[b].y*h);g.stroke();});
+  g.fillStyle='#ffd873';
+  lm.forEach(p=>{g.beginPath();g.arc(p.x*w,p.y*h,4,0,6.29);g.fill();});
+}
+function onHandResults(res){
+  const g=camCanvas.getContext('2d');
+  if(!res.multiHandLandmarks||!res.multiHandLandmarks.length){
+    g.clearRect(0,0,camCanvas.width,camCanvas.height);
+    camStatus.textContent='把手放进画面 ✋';lastGesture='';gestureStreak=0;return;
+  }
+  const lm=res.multiHandLandmarks[0];
+  drawHand(lm);
+  // hand position drives view (mirrored preview: moving hand right rotates tree right)
+  const hx=1-lm[0].x, hy=lm[0].y;
+  yawOff+=(((hx-.5)*2.4)-yawOff)*.12;
+  pitch+=(((hy-.5)*1.2)-pitch)*.08;
+  const gesture=classifyGesture(lm);
+  if(gesture==='open')camStatus.textContent='✋ 张开 → 炸开星云';
+  else if(gesture==='fist')camStatus.textContent='✊ 握拳 → 聚合圣诞树';
+  else camStatus.textContent='张开手掌炸开 · 握拳聚合';
+  if(gesture===lastGesture)gestureStreak++;else{lastGesture=gesture;gestureStreak=1;}
+  const now=Date.now();
+  if(gestureStreak>=3&&now>gestureCooldown){
+    if(gesture==='open'&&!explodeTarget){setExplode(1);gestureCooldown=now+900;toast('✋ 炸开星云');}
+    if(gesture==='fist'&&explodeTarget){setExplode(0);gestureCooldown=now+900;toast('✊ 聚合圣诞树');}
+  }
+}
+async function gestureLoop(){
+  if(!gestureOn)return;
+  if(mpHands&&camVideo.readyState>=2&&!gestureBusy){
+    gestureBusy=true;
+    try{await mpHands.send({image:camVideo});}catch(e){}
+    gestureBusy=false;
+  }
+  gestureTimer=setTimeout(gestureLoop,innerWidth<640?80:50); // ~12-20fps, saves battery
+}
+function stopGesture(){
+  gestureOn=false;clearTimeout(gestureTimer);
+  if(gestureStream){gestureStream.getTracks().forEach(t=>t.stop());gestureStream=null;}
+  camBox.classList.remove('show');gestureBtn.classList.remove('on');gestureBtn.textContent='✋ 开启手势';
+  $('hint').textContent='拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆';
+}
+async function startGesture(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('这个浏览器不支持摄像头，手势用不了');return;}
+  gestureBtn.textContent='✋ 正在开启…';
+  try{
+    gestureStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:320},height:{ideal:240}},audio:false});
+    camVideo.srcObject=gestureStream;
+    await camVideo.play();
+    const base=await loadMediaPipe();
+    if(!mpHands){
+      mpHands=new Hands({locateFile:f=>base+'/'+f});
+      mpHands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.5});
+      mpHands.onResults(onHandResults);
+    }
+    gestureOn=true;
+    camBox.classList.add('show');gestureBtn.classList.add('on');gestureBtn.textContent='✋ 手势开';
+    $('hint').textContent='✋ 张开手掌炸开星云 · ✊ 握拳聚合 · 移动手旋转视角';
+    toast('手势已开启：张开手掌试试 ✋');
+    gestureLoop();
+  }catch(e){
+    stopGesture();
+    toast('摄像头没开成，按钮控制照常能用');
+  }
+}
+gestureBtn.onclick=e=>{e.stopPropagation();gestureOn?stopGesture():startGesture();};
 </script>
 </body>
 </html>
