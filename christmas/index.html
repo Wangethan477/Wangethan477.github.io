@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https: data:; worker-src blob:; connect-src https://api.telegra.ph https://cdn.jsdelivr.net https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>圣诞粒子树 · 星云版 Merry Christmas</title><!-- nebula-v8-gift-nebula -->
+<title>圣诞粒子树 · 星云版 Merry Christmas</title><!-- nebula-v9-no-music -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#120a26;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -87,7 +87,7 @@ textarea{resize:none;height:84px}
   <div class="actions">
     <button id="explode">✨ 炸开星云</button><button id="hang" data-i18n="hang">🎁 挂一颗回忆</button>
     <button id="wallBtn" data-i18n="wall">🖼 回忆墙</button>
-    <button id="musicBtn">🎵 我的音乐</button><button id="gestureBtn">✋ 开启手势</button>
+    <button id="gestureBtn">✋ 开启手势</button>
   </div>
   <div class="hint" id="hint" data-i18n="hint">拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆</div>
 </div>
@@ -118,23 +118,6 @@ textarea{resize:none;height:84px}
 </div></div>
 
 
-<div class="modal" id="musicModal"><div class="sheet">
-  <h2 data-i18n="myMusic">🎵 我的音乐</h2>
-  <button id="audioPick" style="width:100%;padding:14px;border:1.5px dashed rgba(249,168,212,.6);border-radius:14px;background:rgba(236,72,153,.08);color:#ffd1e8;font-size:15px" data-i18n="uploadMusic">📁 上传本地音乐（mp3 / m4a / wav）</button>
-  <input type="file" id="audioFile" accept="audio/*,.mp3,.m4a,.wav" hidden>
-  <label data-i18n="pasteUrl">或粘贴音频直链 URL</label>
-  <input type="text" id="audioUrl" placeholder="https://example.com/song.mp3" inputmode="url">
-  <div class="row"><button id="audioUrlPlay" data-i18n="playUrl">▶ 播放链接</button></div>
-  <div id="audioName" style="margin-top:14px;font-size:13px;color:#ffd1e8;word-break:break-all" data-i18n="noMusic">还没有选择音乐</div>
-  <label data-i18n="progress">进度</label>
-  <input type="range" id="audioSeek" min="0" max="1000" value="0" style="width:100%">
-  <label data-i18n="volume">音量</label>
-  <input type="range" id="audioVol" min="0" max="100" value="80" style="width:100%">
-  <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="audioLoop" checked> <span data-i18n="loop">循环播放</span></label>
-  <div class="row"><button id="audioToggle">▶ 播放</button><button class="primary" id="closeMusic" data-i18n="done">完成</button></div>
-  <p data-i18n="musicNote" style="margin-top:14px;font-size:12px;line-height:1.7;color:#c9b8e8">网易云 / QQ音乐 / Apple Music 的分享链接因版权和跨域限制，不能直接在网页里播放；请上传本地音频文件，或粘贴可直接打开的音频直链。</p>
-</div></div>
-<audio id="userAudio" preload="metadata" loop></audio>
 <div id="frames"></div><div id="toast"></div>
 <div id="gestureStatus"><i></i><span id="gestureStatusText" data-i18n="gestureDetecting">手势识别中</span></div>
 <div id="camBox"><video id="camVideo" playsinline muted></video><canvas id="camCanvas" width="236" height="304"></canvas><div id="camStatus">把手放进画面</div></div>
@@ -144,8 +127,8 @@ textarea{resize:none;height:84px}
 
 /* ---------- i18n zh/en ---------- */
 const I18N={
-zh:{title:'圣诞粒子树 · 星云版 Merry Christmas',sub:'圣 诞 快 乐',tree:'🎄 圣诞树',apple:'🍎 平安果',deer:'🦌 小鹿',star:'⭐ 星星',snowman:'⛄ 雪人',explode:'✨ 炸开星云',gather:'🎄 聚合圣诞树',hang:'🎁 挂一颗回忆',wall:'🖼 回忆墙',myMusic:'🎵 我的音乐',playing:'🎵 播放中',gestureOn:'✋ 开启手势',gestureActive:'✋ 手势开',gestureStarting:'✋ 正在开启…',hint:'拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆',hintGesture:'✋ 张开手掌炸开星云 · ✊ 握拳聚合 · 移动手旋转视角',photoPick:'📷 上传照片（可选）',writeMsg:'写一段话',msgPh:'比如：今年圣诞，和你一起过。',nick:'你的昵称',nickPh:'比如：Ethan',cancel:'取消',submitHang:'挂上去 ✨',hanging:'正在挂…',close:'关闭',remove:'摘下这颗',uploadMusic:'📁 上传本地音乐（mp3 / m4a / wav）',pasteUrl:'或粘贴音频直链 URL',playUrl:'▶ 播放链接',noMusic:'还没有选择音乐',progress:'进度',volume:'音量',loop:'循环播放',done:'完成',play:'▶ 播放',pause:'⏸ 暂停',musicNote:'网易云 / QQ音乐 / Apple Music 的分享链接因版权和跨域限制，不能直接在网页里播放；请上传本地音频文件，或粘贴可直接打开的音频直链。',gestureDetecting:'手势识别中',friend:'一位朋友',countdown:(d,h,m)=>'距离圣诞还有 <b>'+d+'</b> 天 <b>'+h+'</b> 小时 <b>'+m+'</b> 分',pickImage:'请选择图片文件',photoBig:'照片太大了，换一张小一点的',needPhotoMsg:'上传一张照片，或者写一段话吧',hung:'挂上去了 ✨ 所有人都能看到',netSaved:'网络有点问题，先存在这台手机上',wallEmpty:'还没有回忆挂上来<br>点「挂一颗回忆」，做第一个吧 🎄',photoOnly:'（一张照片）',removed:'已摘下',pickMusicFirst:'先上传音乐或粘贴音频直链',playFail:'播放失败，检查文件或链接',pickAudio:'请选择 mp3 / m4a / wav 音频',fileBig:'文件太大了，换一个小一点的',badUrl:'请输入 http/https 音频直链',audioLoadFail:'音频加载失败，换文件或直链试试',handInFrame:'把手举到镜头前 ✋',openSeen:'✋ 已识别张开',fistSeen:'✊ 已识别握拳',openFist:'张开炸开 · 握拳聚合',noCamera:'这个浏览器不支持摄像头，手势用不了',gestureReady:'手势已开启：张开手掌试试 ✋',cameraFail:'摄像头没开成，按钮控制照常能用'},
-en:{title:'Christmas Particle Tree · Nebula',sub:'MERRY CHRISTMAS',tree:'🎄 Tree',apple:'🍎 Apple',deer:'🦌 Deer',star:'⭐ Star',snowman:'⛄ Snowman',explode:'✨ Explode',gather:'🎄 Gather Tree',hang:'🎁 Hang a Memory',wall:'🖼 Memory Wall',myMusic:'🎵 My Music',playing:'🎵 Playing',gestureOn:'✋ Gestures',gestureActive:'✋ Gestures On',gestureStarting:'✋ Starting…',hint:'Drag to rotate · Pinch to zoom · Double-tap to explode · Tap a particle',hintGesture:'✋ Open hand to explode · ✊ Fist to gather · Move hand to rotate',photoPick:'📷 Upload Photo (optional)',writeMsg:'Write a message',msgPh:'e.g. This Christmas, with you.',nick:'Your nickname',nickPh:'e.g. Ethan',cancel:'Cancel',submitHang:'Hang It ✨',hanging:'Hanging…',close:'Close',remove:'Remove',uploadMusic:'📁 Upload Music (mp3 / m4a / wav)',pasteUrl:'Or paste a direct audio URL',playUrl:'▶ Play Link',noMusic:'No music selected yet',progress:'Progress',volume:'Volume',loop:'Loop',done:'Done',play:'▶ Play',pause:'⏸ Pause',musicNote:'Share links from NetEase / QQ Music / Apple Music cannot play directly in a web page due to copyright and cross-origin limits. Upload a local audio file, or paste a direct audio link.',gestureDetecting:'Detecting gestures',friend:'A friend',countdown:(d,h,m)=>'<b>'+d+'</b> days <b>'+h+'</b> hrs <b>'+m+'</b> min to Christmas',pickImage:'Please choose an image file',photoBig:'Photo is too large, try a smaller one',needPhotoMsg:'Upload a photo, or write a message',hung:'Hung ✨ Everyone can see it',netSaved:'Network issue — saved on this phone for now',wallEmpty:'No memories yet<br>Tap “Hang a Memory” to be the first 🎄',photoOnly:'(a photo)',removed:'Removed',pickMusicFirst:'Upload music or paste a direct audio link first',playFail:'Playback failed — check the file or link',pickAudio:'Please choose an mp3 / m4a / wav file',fileBig:'File is too large, try a smaller one',badUrl:'Enter an http/https direct audio link',audioLoadFail:'Audio failed to load — try another file or link',handInFrame:'Hold your hand up to the camera ✋',openSeen:'✋ Open hand detected',fistSeen:'✊ Fist detected',openFist:'Open to explode · Fist to gather',noCamera:'This browser has no camera support for gestures',gestureReady:'Gestures on: open your hand ✋',cameraFail:'Camera failed — buttons still work'}
+zh:{title:'圣诞粒子树 · 星云版 Merry Christmas',sub:'圣 诞 快 乐',tree:'🎄 圣诞树',apple:'🍎 平安果',deer:'🦌 小鹿',star:'⭐ 星星',snowman:'⛄ 雪人',explode:'✨ 炸开星云',gather:'🎄 聚合圣诞树',hang:'🎁 挂一颗回忆',wall:'🖼 回忆墙',gestureOn:'✋ 开启手势',gestureActive:'✋ 手势开',gestureStarting:'✋ 正在开启…',hint:'拖动旋转 · 双指缩放 · 双击炸开星云 · 点粒子挂回忆',hintGesture:'✋ 张开手掌炸开星云 · ✊ 握拳聚合 · 移动手旋转视角',photoPick:'📷 上传照片（可选）',writeMsg:'写一段话',msgPh:'比如：今年圣诞，和你一起过。',nick:'你的昵称',nickPh:'比如：Ethan',cancel:'取消',submitHang:'挂上去 ✨',hanging:'正在挂…',close:'关闭',remove:'摘下这颗',gestureDetecting:'手势识别中',friend:'一位朋友',countdown:(d,h,m)=>'距离圣诞还有 <b>'+d+'</b> 天 <b>'+h+'</b> 小时 <b>'+m+'</b> 分',pickImage:'请选择图片文件',photoBig:'照片太大了，换一张小一点的',needPhotoMsg:'上传一张照片，或者写一段话吧',hung:'挂上去了 ✨ 所有人都能看到',netSaved:'网络有点问题，先存在这台手机上',wallEmpty:'还没有回忆挂上来<br>点「挂一颗回忆」，做第一个吧 🎄',photoOnly:'（一张照片）',removed:'已摘下',handInFrame:'把手举到镜头前 ✋',openSeen:'✋ 已识别张开',fistSeen:'✊ 已识别握拳',openFist:'张开炸开 · 握拳聚合',noCamera:'这个浏览器不支持摄像头，手势用不了',gestureReady:'手势已开启：张开手掌试试 ✋',cameraFail:'摄像头没开成，按钮控制照常能用'},
+en:{title:'Christmas Particle Tree · Nebula',sub:'MERRY CHRISTMAS',tree:'🎄 Tree',apple:'🍎 Apple',deer:'🦌 Deer',star:'⭐ Star',snowman:'⛄ Snowman',explode:'✨ Explode',gather:'🎄 Gather Tree',hang:'🎁 Hang a Memory',wall:'🖼 Memory Wall',gestureOn:'✋ Gestures',gestureActive:'✋ Gestures On',gestureStarting:'✋ Starting…',hint:'Drag to rotate · Pinch to zoom · Double-tap to explode · Tap a particle',hintGesture:'✋ Open hand to explode · ✊ Fist to gather · Move hand to rotate',photoPick:'📷 Upload Photo (optional)',writeMsg:'Write a message',msgPh:'e.g. This Christmas, with you.',nick:'Your nickname',nickPh:'e.g. Ethan',cancel:'Cancel',submitHang:'Hang It ✨',hanging:'Hanging…',close:'Close',remove:'Remove',gestureDetecting:'Detecting gestures',friend:'A friend',countdown:(d,h,m)=>'<b>'+d+'</b> days <b>'+h+'</b> hrs <b>'+m+'</b> min to Christmas',pickImage:'Please choose an image file',photoBig:'Photo is too large, try a smaller one',needPhotoMsg:'Upload a photo, or write a message',hung:'Hung ✨ Everyone can see it',netSaved:'Network issue — saved on this phone for now',wallEmpty:'No memories yet<br>Tap “Hang a Memory” to be the first 🎄',photoOnly:'(a photo)',removed:'Removed',handInFrame:'Hold your hand up to the camera ✋',openSeen:'✋ Open hand detected',fistSeen:'✊ Fist detected',openFist:'Open to explode · Fist to gather',noCamera:'This browser has no camera support for gestures',gestureReady:'Gestures on: open your hand ✋',cameraFail:'Camera failed — buttons still work'}
 };
 let lang=localStorage.getItem('christmas-lang')==='en'?'en':'zh';
 function t(k){return I18N[lang][k]||I18N.zh[k]||k;}
@@ -157,7 +140,6 @@ function applyLang(){
   document.getElementById('langBtn').textContent=lang==='en'?'中文':'EN';
   if(typeof explodeTarget!=='undefined')document.getElementById('explode').textContent=explodeTarget?t('gather'):t('explode');
   if(typeof tickCountdown==='function')tickCountdown();
-  if(typeof syncAudioBtn==='function')syncAudioBtn();
   const gb=document.getElementById('gestureBtn');
   if(gb)gb.textContent=(typeof gestureOn!=='undefined'&&gestureOn)?t('gestureActive'):t('gestureOn');
   const hint=document.getElementById('hint');
@@ -693,51 +675,6 @@ $('delMem').onclick=async()=>{
 };
 
 
-/* ---------- my music: user upload / direct audio URL, no default BGM ---------- */
-const userAudio=$('userAudio');let audioObjectUrl='';
-function audioLabel(txt){$('audioName').textContent=txt;}
-function syncAudioBtn(){
-  $('audioToggle').textContent=userAudio.paused?t('play'):t('pause');
-  $('musicBtn').textContent=userAudio.paused?t('myMusic'):t('playing');
-}
-async function playUserAudio(){
-  if(!userAudio.src){toast(t('pickMusicFirst'));return;}
-  try{await userAudio.play();}catch(e){toast(t('playFail'));}
-  syncAudioBtn();
-}
-function setAudioSource(src,name){
-  if(audioObjectUrl&&src!==audioObjectUrl){URL.revokeObjectURL(audioObjectUrl);audioObjectUrl='';}
-  userAudio.src=src;userAudio.loop=$('audioLoop').checked;userAudio.volume=$('audioVol').value/100;
-  audioLabel(name);playUserAudio();
-}
-$('musicBtn').onclick=e=>{e.stopPropagation();openModal('musicModal');syncAudioBtn();};
-$('closeMusic').onclick=()=>closeModal('musicModal');
-$('audioPick').onclick=()=>$('audioFile').click();
-$('audioFile').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  if(!/\.(mp3|m4a|wav)$/i.test(f.name)&&!f.type.startsWith('audio/')){toast(t('pickAudio'));return;}
-  if(f.size>60*1024*1024){toast(t('fileBig'));return;}
-  audioObjectUrl=URL.createObjectURL(f);
-  setAudioSource(audioObjectUrl,'🎧 '+f.name);
-};
-$('audioUrlPlay').onclick=()=>{
-  const url=$('audioUrl').value.trim();
-  if(!/^https?:\/\//i.test(url)){toast(t('badUrl'));return;}
-  setAudioSource(url,'🔗 '+url);
-};
-$('audioToggle').onclick=()=>{userAudio.paused?playUserAudio():(userAudio.pause(),syncAudioBtn());};
-$('audioVol').oninput=e=>{userAudio.volume=e.target.value/100;};
-$('audioLoop').onchange=e=>{userAudio.loop=e.target.checked;};
-$('audioSeek').oninput=e=>{
-  if(userAudio.duration&&isFinite(userAudio.duration))userAudio.currentTime=userAudio.duration*e.target.value/1000;
-};
-userAudio.addEventListener('timeupdate',()=>{
-  if(userAudio.duration&&isFinite(userAudio.duration))$('audioSeek').value=Math.round(userAudio.currentTime/userAudio.duration*1000);
-});
-userAudio.addEventListener('play',syncAudioBtn);
-userAudio.addEventListener('pause',syncAudioBtn);
-userAudio.addEventListener('error',()=>{if(userAudio.src)toast(t('audioLoadFail'));syncAudioBtn();});
-userAudio.volume=.8;
 
 /* click particle: memory particle -> view; any particle -> hang */
 let dragMoved=0,lastPX=0,lastPY=0,pinchD=0;const pointers=new Map();
