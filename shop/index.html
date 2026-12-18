@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>青禾茶事 · 样品页</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f3ec;color:#2b2118;padding-bottom:86px}
+.hero{position:relative;padding:52px 22px 30px;background:linear-gradient(160deg,#1e3a2f,#2f5d46 55%,#c9a86a 130%);color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.35),transparent 65%);top:-120px;right:-90px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:12px;letter-spacing:2px}
+h1{font-size:42px;letter-spacing:6px;margin:16px 0 6px;font-weight:800}
+.sub{opacity:.88;font-size:15px;letter-spacing:1px}
+.meta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.meta span{background:rgba(0,0,0,.22);padding:7px 12px;border-radius:10px;font-size:13px}
+.sec{padding:22px 18px 4px}
+.sec h2{font-size:19px;letter-spacing:2px;margin-bottom:14px}
+.sec h2 i{font-style:normal;color:#b98a3e}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid #e2d5bd;background:#fff;padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+.tab.on{background:#2f5d46;color:#fff;border-color:#2f5d46}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:15px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(60,40,10,.05)}
+.item b{font-size:16px}.item p{font-size:12.5px;color:#97866e;margin-top:3px}
+.price{color:#b98a3e;font-weight:800;font-size:17px;white-space:nowrap}
+.add{margin-left:12px;width:32px;height:32px;border:none;border-radius:50%;background:#2f5d46;color:#fff;font-size:19px;cursor:pointer}
+.right{display:flex;align-items:center}
+.info{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(60,40,10,.05);font-size:14.5px;line-height:2}
+.info b{color:#2f5d46}
+.note{text-align:center;color:#b3a284;font-size:12px;padding:22px 30px 6px;line-height:1.7}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid #eadfc8;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar a,.bar button{flex:1;text-align:center;text-decoration:none;border:none;border-radius:14px;padding:14px 0;font-size:15px;font-weight:700;cursor:pointer}
+.nav{background:#f1e7d2;color:#6b5426}.order{background:#2f5d46;color:#fff}
+.mask{display:none;position:fixed;inset:0;background:rgba(30,20,10,.5);z-index:9}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));z-index:10;display:none}
+.sheet h3{font-size:18px;margin-bottom:6px}.sheet p{color:#97866e;font-size:13.5px;line-height:1.7}
+.sheet input,.sheet select{width:100%;padding:13px;border:1px solid #e2d5bd;border-radius:12px;margin-top:12px;font-size:15px;background:#fbf8f1}
+.sheet button{width:100%;margin-top:16px;background:#2f5d46;color:#fff;border:none;padding:15px;border-radius:14px;font-size:16px;font-weight:700}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#2b2118;color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;display:none;z-index:20}
+</style></head><body>
+<div class="hero">
+<span class="badge">样 品 页 · SAMPLE</span>
+<h1>青禾茶事</h1>
+<div class="sub">现萃茶 · 手作奶茶 · 学校东门店</div>
+<div class="meta"><span>★ 4.9 · 月售 2000+</span><span>🕙 10:00–22:30</span><span>📍 东门小吃街 12 号</span></div>
+</div>
+
+<div class="sec"><h2>招牌菜单 <i>MENU</i></h2>
+<div class="tabs" id="tabs"></div><div id="list"></div></div>
+
+<div class="sec"><h2>到店信息 <i>INFO</i></h2>
+<div class="info">
+<div><b>营业时间</b>　周一至周日 10:00 – 22:30</div>
+<div><b>店铺地址</b>　学校东门小吃街 12 号（样品地址）</div>
+<div><b>预订电话</b>　138-0000-0000（样品）</div>
+<div><b>到店福利</b>　学生证 9 折 · 周三第二杯半价</div>
+</div></div>
+<p class="note">这是给本地商家看的样品页，店名、菜单、价格均为虚构示例。<br>换成你的店：菜单、照片、电话、定位，当天上线。</p>
+
+<div class="bar">
+<a class="nav" href="https://uri.amap.com/search?keyword=%E5%AD%A6%E6%A0%A1%E4%B8%9C%E9%97%A8%E5%B0%8F%E5%90%83%E8%A1%97" target="_blank" rel="noopener noreferrer">📍 导航到店</a>
+<button class="order" onclick="openSheet()">预约 / 点单</button>
+</div>
+<div class="mask" id="mask" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+<h3>预约点单</h3><p id="cartTxt">还没选饮品，先在菜单点 + 加入。</p>
+<input id="nm" placeholder="称呼，如：小王">
+<select id="tm"><option>尽快取餐（约10分钟）</option><option>30分钟后</option><option>1小时后</option></select>
+<button onclick="submitOrder()">提交预约</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var MENU={
+"招牌":["青禾奶绿|茉莉绿茶+鲜牛乳，清爽不腻|13","黑糖珍珠鲜奶|现熬黑糖，珍珠软糯|15","杨枝甘露|芒果+西柚+椰奶|16","芝士葡萄|手剥葡萄，咸芝士盖|17"],
+"果茶":["百香果双响炮|百香果+珍珠+椰果|12","柠檬四季春|现捣香水柠檬|11","西瓜啵啵|当季西瓜，脆啵啵|14"],
+"纯茶":["茉莉绿茶|冷萃8小时|9","鸭屎香单丛|潮州单丛，兰香|12","大红袍奶茶|岩茶底，醇厚|14"]};
+var cart={},cur="招牌";
+function renderTabs(){var t=document.getElementById('tabs');t.innerHTML='';
+Object.keys(MENU).forEach(function(k){var b=document.createElement('button');b.className='tab'+(k===cur?' on':'');b.textContent=k;
+b.onclick=function(){cur=k;renderTabs();renderList()};t.appendChild(b)})}
+function renderList(){var l=document.getElementById('list');l.innerHTML='';
+MENU[cur].forEach(function(s){var a=s.split('|');var d=document.createElement('div');d.className='item';
+d.innerHTML='<div><b>'+a[0]+'</b><p>'+a[1]+'</p></div><div class="right"><span class="price">¥'+a[2]+'</span></div>';
+var btn=document.createElement('button');btn.className='add';btn.textContent='+';
+btn.onclick=function(){cart[a[0]]=(cart[a[0]]||0)+1;toast('已加入 '+a[0])};
+d.querySelector('.right').appendChild(btn);l.appendChild(d)})}
+function openSheet(){var ks=Object.keys(cart);
+document.getElementById('cartTxt').textContent=ks.length?('已选：'+ks.map(function(k){return k+' ×'+cart[k]}).join('、')):'还没选饮品，先在菜单点 + 加入。';
+document.getElementById('mask').style.display='block';document.getElementById('sheet').style.display='block'}
+function closeSheet(){document.getElementById('mask').style.display='none';document.getElementById('sheet').style.display='none'}
+function submitOrder(){closeSheet();toast('预约已提交（样品演示）');cart={}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';
+setTimeout(function(){t.style.display='none'},1800)}
+renderTabs();renderList();
+</script></body></html>
