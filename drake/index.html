@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v8-auditfix -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v11-exact -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -23,12 +23,12 @@ button{font-family:inherit;cursor:pointer;border:none}
 .wrow.rev{animation-direction:reverse}
 .wrow img{height:100%;width:33.333vw;object-fit:cover;flex:none}
 @keyframes flow{to{transform:translateX(-50%)}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.88));pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.55) 45%,rgba(0,0,0,.92));pointer-events:none}
 .cover-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 .cover-in h1{font-size:42px;font-weight:900;line-height:1.3;text-shadow:0 6px 34px rgba(0,0,0,.95)}
 .cover-in p{margin:14px 0 30px;color:rgba(255,255,255,.85);letter-spacing:.3em;font-size:12px}
 #enter{padding:16px 62px;border-radius:999px;background:#f5f2ec;color:#111;font-size:17px;font-weight:800;letter-spacing:.3em;text-indent:.3em}
-#tour{margin-top:14px;padding:11px 34px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.5);letter-spacing:.2em;text-indent:.2em}
+#tour{background:rgba(0,0,0,.72)!important;margin-top:14px;padding:11px 34px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.5);letter-spacing:.2em;text-indent:.2em}
 /* records coverflow */
 #records{background:radial-gradient(120% 60% at 50% 0%,#5a0a0a,#0a0506 65%)}
 #stack{position:relative;flex:1;perspective:1100px}
@@ -79,6 +79,28 @@ button{font-family:inherit;cursor:pointer;border:none}
 .stem label{width:44px;font-weight:700}.stem input{flex:1;accent-color:#ff5a1f}
 .solo{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
 .solo.on{background:#ff5a1f;font-weight:800}
+.stem .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.stem .pct{width:42px;text-align:right;color:#e8c9c9;font-size:13px}
+#stemTitle{font-size:34px;font-weight:900;text-align:center;letter-spacing:.04em;margin-top:6px}
+#stemSub{text-align:center;color:#cbb6b6;font-size:13px;margin-top:4px;background:none;width:100%}
+.pad{position:relative}
+.pad .arm-dots{position:absolute;display:flex;gap:5px}
+.pad .arm-dots i{width:9px;height:9px;border-radius:50%;background:#111;opacity:.15}
+.pad .arm-dots.up{top:16px;left:50%;transform:translateX(-50%);flex-direction:column-reverse}
+.pad .arm-dots.down{bottom:16px;left:50%;transform:translateX(-50%);flex-direction:column}
+.pad .arm-dots.right{right:16px;top:50%;transform:translateY(-50%)}
+.pad .arm-dots.left{left:16px;top:50%;transform:translateY(-50%);flex-direction:row-reverse}
+#padPlay{width:74px;height:74px;border-radius:50%;background:#111;color:#fff;font-size:26px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pad .pad-center{display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.pad b{font-size:24px}
+.stage-bottom{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:7;transition:opacity .6s}
+body.watch .stage-bottom{opacity:0;pointer-events:none}
+#stagePanel{display:none;background:rgba(12,6,8,.82);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:12px;margin-bottom:8px}
+#stagePanel h3{font-size:13px;color:#ffd9c9;margin-bottom:10px;letter-spacing:.14em}
+.panel-row{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.panel-row .chip{flex:none}
+.scene-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:rgba(12,6,8,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px}
+.scene-bar .chip{flex:none}
 /* stage */
 #stage{background:#000}.live{background:#000}
 .live{position:absolute;inset:0;width:100%;height:100%;border:none;opacity:0;transition:opacity .9s;pointer-events:none}
@@ -124,8 +146,10 @@ body.watch #watchPill{display:block}
 <div id="mlist"></div></section>
 
 <section class="screen" id="stems">
-<div class="topbar"><button class="back" data-go="album">‹</button><div class="tabs"><b>⊕ 分轨试听</b></div><span style="width:40px"></span></div>
-<div class="pad"><div style="text-align:center"><b id="padWord">STEMS</b><div id="padSub" style="margin-top:6px;font-size:13px">四轨合起来</div></div></div>
+<div class="topbar"><button class="back" data-go="album">‹</button><div class="tabs"><b>⊕ 分轨试听</b></div><button class="chip" id="stemReset">还原</button></div>
+<div id="stemTitle">God's Plan</div><button id="stemSub">试听片段 · 从这里听原曲 →</button>
+<div class="pad" id="pad"><div class="pad-center"><button id="padPlay">▶</button><div style="text-align:center"><b id="padWord">STEMS</b><div id="padSub" style="margin-top:2px;font-size:13px">四轨合起来</div></div></div></div>
+<div style="text-align:center;color:#cbb6b6;font-size:12.5px">按中间播放，沿灯带向外滑动增大音量</div>
 <div id="stemRows"></div></section>
 
 <section class="screen" id="stage">
@@ -136,11 +160,19 @@ body.watch #watchPill{display:block}
 <button class="chip" data-go="album">‹ 返回</button>
 <button class="chip" id="ticket">🎫 我的票根</button>
 <button class="chip" id="share">↗ 分享这场</button>
-<button class="chip" id="seatT">♟ 观众席 · 换座</button><button class="chip" id="lightT">舞台灯光</button><span id="lights" style="display:none;gap:8px;flex-wrap:wrap"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip scene sel">OVO LIVE</button><button class="chip scene">多伦多</button><button class="chip scene">迈阿密</button><button class="chip scene">伦敦</button></span>
-<span id="seats" style="display:none;gap:8px;flex-wrap:wrap"></span>
+<button class="chip" id="seatT">♟ 观众席 · 换座</button><button class="chip" id="lightT">舞台灯光</button>
 </div>
+<div class="stage-bottom"><div id="stagePanel"><h3 id="panelTitle">观众席</h3><div class="panel-row" id="seats"></div><div class="panel-row" id="lights"></div></div>
+<div class="scene-bar"><button class="chip scene sel">OVO LIVE</button><button class="chip scene">多伦多</button><button class="chip scene">迈阿密</button><button class="chip scene">伦敦</button></div></div>
 <button id="watchPill">◉</button></section>
 
+
+<section class="screen" id="poster" style="background:#000;align-items:center;justify-content:center;text-align:center;padding:28px">
+<div style="font-size:44px;font-weight:900">DRAKE 现场</div>
+<div style="letter-spacing:.35em;color:#cbb6b6;margin:10px 0 34px;font-size:12px">DRAKE · LIVE ARCHIVE</div>
+<div id="posterPhones" style="display:flex;gap:12px"></div>
+<div style="font-size:26px;font-weight:900;margin-top:38px">这场演唱会，<span style="color:#ff5a1f">你来控场</span></div>
+<button class="pill solid" data-go="cover" style="margin-top:26px">再看一遍</button></section>
 <div id="player"><img id="pArt"><div class="pi"><b id="pTitle"></b><span>Drake</span></div>
 <span id="wave" style="display:flex;align-items:center;gap:2px;height:22px"></span><button id="pPlay">▶</button><button id="pNext">⏭</button></div>
 <div id="toast"></div>
@@ -200,16 +232,16 @@ function openAlbum(i){loadSong(i,false);go("album")}
 function loadSong(i,play){cur=i;const s=SONGS[i];
  $("aCover").src=s.art;$("aYear").textContent="● "+s.year+" / "+s.album;
  $("aTitle").textContent=s.album.toUpperCase();
- $("pArt").src=s.art;$("pTitle").textContent=s.t;
+ $("pArt").src=s.art;$("pTitle").textContent=s.t;$("stemTitle").textContent=s.t;
  $("thumbs").querySelectorAll("img").forEach((im,j)=>im.classList.toggle("sel",j===i));
  $("tracks").querySelectorAll(".track").forEach((t,j)=>t.classList.toggle("cur",j===i));
  if(audio.src!==s.preview)audio.src=s.preview;
  if(play)playAudio();
  if(document.querySelector("#stage.on"))loadLive()}
 function playAudio(){audio.play().catch(()=>{});$("deck").classList.add("playing");
- $("needle").textContent="❚❚ 抬针";$("pPlay").textContent="❚❚"}
+ $("needle").textContent="❚❚ 抬针";$("pPlay").textContent="❚❚";$("padPlay").textContent="❚❚"}
 function pauseAudio(){audio.pause();$("deck").classList.remove("playing");
- $("needle").textContent="▶ 落针";$("pPlay").textContent="▶"}
+ $("needle").textContent="▶ 落针";$("pPlay").textContent="▶";$("padPlay").textContent="▶"}
 $("needle").onclick=()=>audio.paused?playAudio():pauseAudio();
 $("pPlay").onclick=()=>audio.paused?playAudio():pauseAudio();
 $("pNext").onclick=()=>loadSong((cur+1)%10,true);
@@ -228,14 +260,28 @@ $("mlist").innerHTML=SONGS.map((s,i)=>'<div class="mcard" data-i="'+i+'"><img sr
  '</b><span>'+s.t+" · "+s.concert.date+" · "+s.concert.venue+"</span></div></div>").join("");
 $("mlist").querySelectorAll(".mcard").forEach(c=>c.onclick=()=>{loadSong(+c.dataset.i,false);go("stage")});
 /* stems */
-const STEMS=[["人声","VOCALS","只听人声"],["鼓","DRUMS","只听鼓点"],["贝斯","BASS","只听贝斯"],["旋律","MELODY","只听旋律"]];
-$("stemRows").innerHTML=STEMS.map((s,i)=>'<div class="stem"><label>'+s[0]+'</label><input type="range" min="0" max="100" value="100"><button class="solo" data-i="'+i+'">独听</button></div>').join("");
+const STEMS=[["人声","VOCALS","只听人声","#ff7a1a","up"],["鼓","DRUMS","只听鼓点","#ffd21a","right"],["贝斯","BASS","只听贝斯","#2f7bff","down"],["旋律","MELODY","只听旋律","#a855f7","left"]];
+$("pad").insertAdjacentHTML("afterbegin",STEMS.map(x=>'<div class="arm-dots '+x[4]+'">'+Array.from({length:8},()=>'<i style="background:'+x[3]+'"></i>').join("")+"</div>").join(""));
+$("stemRows").innerHTML=STEMS.map((s,i)=>'<div class="stem"><span class="dot" style="background:'+s[3]+'"></span><label>'+s[0]+'</label><input type="range" min="0" max="100" value="100" data-i="'+i+'"><span class="pct">100%</span><button class="solo" data-i="'+i+'">独听</button></div>').join("");
+let soloI=-1;
+function updatePad(){document.querySelectorAll(".arm-dots").forEach((arm,i)=>{
+ const v=soloI<0?+$("stemRows").querySelectorAll("input")[i].value:(i===soloI?100:0);
+ [...arm.children].forEach((d,j)=>d.style.opacity=j<Math.round(v/100*8)?1:.15)})}
+$("stemRows").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{
+ inp.parentElement.querySelector(".pct").textContent=inp.value+"%";updatePad()});
 $("stemRows").querySelectorAll(".solo").forEach(b=>b.onclick=()=>{
- const on=b.classList.contains("on");
- $("stemRows").querySelectorAll(".solo").forEach(x=>x.classList.remove("on"));
+ const i=+b.dataset.i,on=soloI===i;soloI=on?-1:i;
+ $("stemRows").querySelectorAll(".solo").forEach(x=>x.classList.toggle("on",+x.dataset.i===soloI));
  if(on){$("padWord").textContent="STEMS";$("padSub").textContent="四轨合起来"}
- else{b.classList.add("on");$("padWord").textContent=STEMS[+b.dataset.i][1];$("padSub").textContent=STEMS[+b.dataset.i][2]}
- playAudio()});
+ else{$("padWord").textContent=STEMS[i][1];$("padSub").textContent=STEMS[i][2]}
+ updatePad();playAudio()});
+$("stemReset").onclick=()=>{soloI=-1;
+ $("stemRows").querySelectorAll("input").forEach(inp=>{inp.value=100;inp.parentElement.querySelector(".pct").textContent="100%"});
+ $("stemRows").querySelectorAll(".solo").forEach(x=>x.classList.remove("on"));
+ $("padWord").textContent="STEMS";$("padSub").textContent="四轨合起来";updatePad();toast("已还原")};
+$("padPlay").onclick=()=>audio.paused?playAudio():pauseAudio();
+$("stemSub").onclick=()=>go("album");
+updatePad();
 /* stage */
 function loadLive(){const url="https://player.bilibili.com/player.html?bvid="+BILI[cur]+"&autoplay=1&danmaku=0";
  const f=$(front),b=$(front==="live1"?"live2":"live1");
@@ -254,7 +300,8 @@ $("share").onclick=()=>{const url=location.origin+location.pathname+"?song="+cur
  if(navigator.share)navigator.share({title:"Drake · "+SONGS[cur].t,text:"我把 Drake 的演唱会放进了网站",url}).catch(()=>{});
  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast("链接已复制"))};
 $("seats").innerHTML=SEATS.map((s,i)=>'<button class="chip" data-i="'+i+'">'+s[0]+"</button>").join("");
-$("seatT").onclick=()=>{const e=$("seats");e.style.display=e.style.display==="none"?"flex":"none"};
+function showPanel(which){const p=$("stagePanel"),open=p.style.display==="block"&&p.dataset.which===which;p.style.display=open?"none":"block";p.dataset.which=which;$("panelTitle").textContent=which==="seats"?"观众席 · 模拟票价，免费换座":"舞台灯光";$("seats").style.display=which==="seats"?"flex":"none";$("lights").style.display=which==="lights"?"flex":"none"}
+$("seatT").onclick=()=>showPanel("seats");
 $("seats").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
  $("seats").querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
  const z=SEATS[+c.dataset.i][1];
@@ -263,7 +310,7 @@ $("seats").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
 
 const LIGHTS=["深蓝","金环","红雾","紫霞","追光"];
 $("lights").innerHTML=LIGHTS.map((s,i)=>'<button class="chip" data-i="'+i+'">'+s+"</button>").join("")+'<button class="chip" id="seaT">观众灯海 · 随歌</button>';
-$("lightT").onclick=()=>{const e=$("lights");e.style.display=e.style.display==="none"?"flex":"none"};
+$("lightT").onclick=()=>showPanel("lights");
 $("lights").querySelectorAll(".chip").forEach(c=>c.onclick=()=>toast(c.textContent));
 document.querySelectorAll(".scene").forEach(c=>c.onclick=()=>{
  document.querySelectorAll(".scene").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
@@ -272,12 +319,14 @@ document.querySelectorAll(".scene").forEach(c=>c.onclick=()=>{
 $("enter").onclick=()=>{go("records");renderStack()};
 $("tour").onclick=()=>{let i=0;loadSong(0,false);go("stage");toast("沉浸导览 · 10 场连看");
  clearInterval(tourTimer);tourTimer=setInterval(()=>{i++;
-  if(i>=10){clearInterval(tourTimer);toast("这场演唱会，你来控场");return}
+  if(i>=10){clearInterval(tourTimer);go("poster");return}
   loadSong(i,false);loadLive()},6000)};
 const qs=new URLSearchParams(location.search);
 if(qs.has("song")){const i=+qs.get("song");if(i>=0&&i<10){loadSong(i,false);setTimeout(()=>go("stage"),350)}}
 $("wave").innerHTML=Array.from({length:10},(_,i)=>'<i style="display:block;width:3px;border-radius:2px;background:#c33;height:'+(6+Math.abs(Math.sin(i*1.7))*15)+'px"></i>').join("");
 $("enBtn").onclick=()=>toast("EN / 中文");
 $("eyeBtn").onclick=()=>{document.body.classList.toggle("watch");toast("沉浸模式")};
+$("posterPhones").innerHTML=[0,1,2].map(i=>'<img src="'+SONGS[i*3].art+'" style="width:29vw;max-width:130px;aspect-ratio:.52;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.35)">').join("");
+document.querySelectorAll("#poster [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 loadSong(0,false);renderStack();
 </script></body></html>
