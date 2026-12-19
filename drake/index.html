@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v7-auto-tilt -->
+<!-- drake-live-v8-immersive -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -208,6 +208,11 @@ body.playing .p-vinyl{animation:spin 3.6s linear infinite}
 .album-actions{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;overflow-x:auto;padding:4px 14px;scrollbar-width:none}
 .album-actions::-webkit-scrollbar{display:none}
 .album-actions .pill{padding:11px 13px;font-size:13.5px;white-space:nowrap;flex:none}
+
+/* v8 immersive stage: UI fades, only concert remains */
+#stage .topbar,#stage #concertCard,#stage .stage-ui{transition:opacity .6s}
+body.immersive #stage .topbar,body.immersive #stage #concertCard,body.immersive #stage .stage-ui{opacity:0;pointer-events:none}
+body.immersive .player{opacity:.25}
 </style>
 </head>
 <body>
@@ -752,6 +757,12 @@ $("queueBtn").onclick=()=>{document.querySelector(".tracks-wrap,.tracks")?.scrol
 const _sync=syncPlayUI;syncPlayUI=function(){_sync();document.body.classList.toggle("playing",playing)};
 const _load=loadSong;loadSong=function(i,a){_load(i,a);$("vinylArt").src=SONGS[cur].art};
 $("vinylArt").src=SONGS[cur].art;
+
+let immTimer=null;
+function armImmersive(){clearTimeout(immTimer);document.body.classList.remove("immersive");
+  if(screen==="stage")immTimer=setTimeout(()=>document.body.classList.add("immersive"),4200)}
+const _go=go;go=function(id){_go(id);armImmersive()};
+document.addEventListener("touchstart",()=>{if(screen==="stage")armImmersive()},{passive:true});
 loadSong(0,false);renderStack();startCover();syncSceneChips();
 if(location.hash){const h=location.hash.slice(1);
   if(["records","album","stems","stage"].includes(h)){go(h);if(h==="stems")applyStems()}}
