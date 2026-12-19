@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v3 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v4 -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -241,7 +241,7 @@ function loadSong(i,play){cur=i;const s=SONGS[i];
  $("pArt").src=s.art;$("pTitle").textContent=s.t;$("stemTitle").textContent=s.t;
  $("thumbs").querySelectorAll("img").forEach((im,j)=>im.classList.toggle("sel",j===i));
  $("tracks").querySelectorAll(".track").forEach((t,j)=>t.classList.toggle("cur",j===i));
- if(audio.src!==s.preview)audio.src=s.preview;
+ if(audio.src!==s.pre)audio.src=s.pre;
  if(play)playAudio();
  if(document.querySelector("#stage.on"))loadLive()}
 function playAudio(){audio.play().catch(()=>{});$("deck").classList.add("playing");
