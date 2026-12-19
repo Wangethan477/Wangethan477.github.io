@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v38-clean-buttons -->
+<!-- drake-live-v39-all-buttons -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -439,6 +439,21 @@ body{touch-action:manipulation}
 .album-actions .pill{justify-content:center;padding:0 6px;font-size:14.5px;white-space:nowrap}
 .mini-btn{width:auto;height:52px;justify-content:center}
 .album-meta{padding:10px 18px 0}
+
+/* v39 every button allocated evenly */
+.topbar{padding:14px 16px 8px!important;align-items:center}
+.thumbs{padding:8px 16px!important;gap:8px!important}
+.thumbs img{width:52px;height:52px;border-radius:10px;flex:none}
+.deck{margin:8px 16px 0!important}
+.album-actions{padding:12px 16px 6px!important}
+.album-meta{padding:8px 16px 0!important;align-items:center}
+.album-title{padding:2px 16px 6px!important}
+.tracks{padding-left:16px!important;padding-right:16px!important}
+.chip-row,.stage-top,.stage-bar{padding-left:16px!important;padding-right:16px!important;gap:8px!important}
+.pill,.chip{min-height:44px}
+.mini-btn{height:52px}
+.player{left:14px!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+#watchPill{right:16px!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
