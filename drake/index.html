@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v15-moments -->
+<!-- drake-live-v17-3d-stage -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -295,6 +295,51 @@ body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
 #needleBtn,#enterBtn,#openRec,.chip.on,.solo.on{
  background:#f4f1ec!important;color:#111!important;border-color:transparent!important}
 .tabs{background:none!important;border:none!important;box-shadow:none}
+
+/* v16 Apple Music mini player */
+.player{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));border-radius:999px;
+ padding:9px 18px 9px 10px;background:linear-gradient(120deg,rgba(210,232,248,.88),rgba(245,245,247,.82))!important;
+ backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+ border:1px solid rgba(255,255,255,.65)!important;color:#111;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 16px 42px rgba(0,0,0,.45)}
+.player .p-vinyl{display:none}
+#pArt{display:block!important;width:52px;height:52px;border-radius:13px;object-fit:cover;flex:none;
+ box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.p-info b{color:#111;font-size:16.5px;text-transform:none;letter-spacing:0}
+.p-info span{color:#555;font-size:13.5px}
+.player .p-play,.player .p-btn{background:none!important;border:none!important;box-shadow:none;
+ color:#111!important;font-size:24px;backdrop-filter:none}
+.player .p-play{width:auto;height:auto;font-size:27px}
+#pPrev{display:none}
+.player .wave,.player .p-time,#vinylColors{display:none}
+.player.expanded{border-radius:28px;padding:16px 18px 12px}
+.player.expanded .wave{display:flex}.player.expanded .p-time{display:flex}
+.player.expanded #vinylColors{display:flex}.player.expanded #pPrev{display:block}
+.player.expanded .p-vinyl{display:block}
+.player.min{width:auto;left:14px;right:14px}
+#pToggle{display:none}
+/* smooth screen transitions */
+.screen{transition:opacity .38s ease,transform .38s cubic-bezier(.3,.9,.3,1)}
+.screen:not(.active){opacity:0;transform:translateY(14px) scale(.995);pointer-events:none}
+.screen.active{opacity:1;transform:none}
+.p-info b,.p-info span{transition:opacity .25s}
+
+/* v17 rotatable 3D concert */
+#stage{perspective:900px}
+#liveWrap{transform-style:preserve-3d;transition:transform .12s linear;will-change:transform}
+#liveVideo{box-shadow:0 40px 90px rgba(0,0,0,.8)}
+#seatRow,#seatToggle{display:none!important}
+.stage-floor{position:absolute;left:-20%;right:-20%;bottom:-12%;height:34%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,90,60,.35),transparent 62%),
+ linear-gradient(180deg,rgba(20,8,12,.0),#050203 78%);transform:rotateX(58deg);transform-origin:top}
+.stage-crowd{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 8% 108%,#000 34px,transparent 35px),
+ radial-gradient(circle at 22% 112%,#000 40px,transparent 41px),
+ radial-gradient(circle at 38% 106%,#000 32px,transparent 33px),
+ radial-gradient(circle at 55% 114%,#000 44px,transparent 45px),
+ radial-gradient(circle at 72% 107%,#000 34px,transparent 35px),
+ radial-gradient(circle at 88% 112%,#000 42px,transparent 43px),
+ linear-gradient(180deg,transparent,#000 72%)}
 </style>
 </head>
 <body>
@@ -375,7 +420,7 @@ body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
 
   <!-- STAGE -->
   <section class="screen" id="stage">
-    <canvas id="stageCanvas"></canvas><div id="liveWrap"><iframe id="liveVideo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <canvas id="stageCanvas"></canvas><div class="stage-floor"></div><div id="liveWrap"><iframe id="liveVideo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="stage-crowd"></div>
     <div class="topbar" style="position:relative;z-index:4"><button class="back" data-go="album">‹</button>
       <div class="tabs"><span class="on" id="stageSceneName">OVO LIVE</span></div>
       <button class="pill" id="lightBtn" style="padding:8px 14px">☀ 灯光</button></div>
@@ -829,8 +874,43 @@ SONGS.forEach((s,i)=>{const d=document.createElement("button");
 document.querySelectorAll(".tabs span").forEach(sp=>{
   if(sp.textContent.trim()==="经典瞬间"){sp.style.cursor="pointer";sp.onclick=()=>go("moments")}
   if(sp.dataset.go){sp.style.cursor="pointer";sp.onclick=()=>go(sp.dataset.go)}});
+
+/* concert follows song + smooth */
+const _load2=loadSong;loadSong=function(i,a){_load2(i,a);
+  $("pArt").src=SONGS[cur].art;$("pSub").textContent="Drake";
+  if(screen==="stage")loadLiveVideo()};
+$("pArt").src=SONGS[cur].art;$("pSub").textContent="Drake";
+$("player").addEventListener("click",e=>{
+  if(e.target.closest("button")||e.target.closest("#vinylColors"))return;
+  $("player").classList.toggle("expanded")});
+
+/* drag to rotate 3D concert, pinch to zoom */
+(function(){let rx=0,ry=0,zoom=1,last=null,pinchD=0,velY=0;
+  const apply=()=>{$("liveWrap").style.transform=
+    `rotateX(${rx}deg) rotateY(${ry}deg) scale(${zoom})`};
+  const el=$("stage");
+  el.addEventListener("touchstart",e=>{
+    if(e.touches.length===2)pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+      e.touches[0].clientY-e.touches[1].clientY);
+    last={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+  el.addEventListener("touchmove",e=>{
+    if(e.target.closest("button")||e.target.closest(".chip-row"))return;
+    if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+      e.touches[0].clientY-e.touches[1].clientY);
+      zoom=Math.max(.8,Math.min(2.4,zoom*d/pinchD));pinchD=d;apply();return}
+    if(!last)return;const dx=e.touches[0].clientX-last.x,dy=e.touches[0].clientY-last.y;
+    last={x:e.touches[0].clientX,y:e.touches[0].clientY};
+    ry=Math.max(-38,Math.min(38,ry+dx*.14));velY=dx*.14;
+    rx=Math.max(-14,Math.min(16,rx-dy*.08));apply()},{passive:true});
+  el.addEventListener("touchend",()=>{last=null;
+    const glide=setInterval(()=>{velY*=.92;ry=Math.max(-38,Math.min(38,ry+velY));apply();
+      if(Math.abs(velY)<.05)clearInterval(glide)},16)},{passive:true});
+  el.addEventListener("pointermove",e=>{if(e.buttons&&e.pointerType==="mouse"){
+    ry=Math.max(-38,Math.min(38,(e.clientX/innerWidth-.5)*56));
+    rx=Math.max(-14,Math.min(16,(0.5-e.clientY/innerHeight)*24));apply()}});
+})();
 /* collapsible player */
-$("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
+$("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
 $("player").addEventListener("touchstart",e=>pTouchY=e.touches[0].clientY,{passive:true});
 $("player").addEventListener("touchend",e=>{if(pTouchY===null)return;
