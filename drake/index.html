@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v25-red-player -->
+<!-- drake-live-v26-scroll-fix -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -388,6 +388,11 @@ body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
  conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.20) 24deg,transparent 58deg,transparent 180deg,rgba(255,255,255,.13) 206deg,transparent 242deg),
  repeating-radial-gradient(circle,#8f0f16 0 1.6px,#6d0a10 1.6px 3.4px)!important;
  box-shadow:0 26px 54px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 42px rgba(0,0,0,.55)}
+
+/* v26 tracklist scroll fix */
+#album.active{overflow-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+#album .tracks{padding-bottom:40px}
+body{touch-action:manipulation}
 </style>
 </head>
 <body>
