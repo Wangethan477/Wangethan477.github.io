@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v2-exact -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v3-fix -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -21,7 +21,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 #wall{position:absolute;inset:0;display:flex;flex-direction:column;gap:3px;pointer-events:none}
 .wrow{flex:0 0 33.333%;display:flex;gap:3px;animation:flow 12s linear infinite}
 .wrow.rev{animation-direction:reverse}
-.wrow img{height:100%;aspect-ratio:1;object-fit:cover;flex:none}
+.wrow img{height:100%;width:calc(100dvh/3);object-fit:cover;flex:none}
 @keyframes flow{to{transform:translateX(-50%)}}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.88));pointer-events:none}
 .cover-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
@@ -52,6 +52,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .arm{position:absolute;right:6px;top:0;width:5px;height:62%;background:linear-gradient(#ddd,#888);border-radius:3px;transform-origin:top center;transform:rotate(24deg);transition:transform .8s;z-index:3}
 .deck.playing .arm{transform:rotate(38deg)}
+.actions .pill{white-space:nowrap;padding:12px 6px;font-size:14px}
 .actions{display:grid;grid-template-columns:1fr 1.4fr 52px 52px 52px;gap:8px;padding:12px 16px 6px}
 .mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:10.5px}
 .mini span{font-size:17px}
@@ -192,7 +193,7 @@ stack.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouc
 $("thumbs").innerHTML=SONGS.map((s,i)=>'<img src="'+s.art+'" data-i="'+i+'">').join("");
 $("thumbs").querySelectorAll("img").forEach(im=>im.onclick=()=>loadSong(+im.dataset.i,false));
 $("tracks").innerHTML=SONGS.map((s,i)=>'<div class="track" data-i="'+i+'"><span class="no">'+String(i+1).padStart(2,"0")+
- '</span><div class="tt"><b>'+s.t+'</b><span>🎤 '+s.concert.date+" · "+s.concert.city+" · "+s.concert.venue+
+ '</span><div class="tt"><b>'+s.t+'</b><span>🎤 '+s.concert.date+" · "+s.concert.venue+
  '</span></div><span class="dur">'+s.dur+'</span><span>♡</span></div>').join("");
 $("tracks").querySelectorAll(".track").forEach(t=>t.onclick=()=>loadSong(+t.dataset.i,true));
 function openAlbum(i){loadSong(i,false);go("album")}
