@@ -2,10 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v26-scroll-fix -->
+<!-- drake-live-v27-feedback -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -393,6 +393,12 @@ body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
 #album.active{overflow-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
 #album .tracks{padding-bottom:40px}
 body{touch-action:manipulation}
+
+/* v27 Shane feedback: scroll, simplify, first paint */
+#album{overflow:hidden!important;padding-bottom:0!important}
+#album .tracks{flex:1 1 auto;min-height:0;overflow-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:150px}
+.album-meta span:nth-child(2){display:none}
+.thumbs{opacity:.92}
 </style>
 </head>
 <body>
