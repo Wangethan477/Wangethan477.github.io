@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v21-story -->
+<!-- drake-live-v23-coverflow -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -351,6 +351,18 @@ body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
  text-shadow:0 6px 34px rgba(0,0,0,.85);opacity:0;transition:opacity .7s ease}
 #stageSplash.show{opacity:1}
 #stageSplash small{display:block;font-size:14px;font-weight:600;color:#ffd9c9;margin-top:10px;letter-spacing:.18em}
+
+/* v22 user-perspective smoothness */
+body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
+.screen{will-change:opacity,transform}
+.moment-card,.pill,.chip{will-change:transform}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* v23 Cover Flow */
+#stack{perspective:1100px}
+.stack-card{transition:transform .55s cubic-bezier(.25,.9,.3,1),opacity .4s,filter .4s;
+ box-shadow:0 30px 60px rgba(0,0,0,.75),inset 4px 0 8px rgba(255,255,255,.18),inset -4px 0 8px rgba(0,0,0,.45);
+ border-radius:6px}
 </style>
 </head>
 <body>
@@ -575,9 +587,10 @@ SONGS.forEach((s,i)=>{const d=document.createElement("div");d.className="stack-c
   d.onclick=()=>{if(i===recIdx)openAlbum(i);else{recIdx=i;renderStack()}};
   stack.appendChild(d)});
 function renderStack(){[...stack.children].forEach((el,i)=>{const off=i-recIdx;
-    const y=off*48,sc=1-Math.min(Math.abs(off),4)*.055;
-    el.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${sc}) rotate(${off*1.6}deg)`;
-    el.style.zIndex=20-Math.abs(off);el.style.opacity=Math.abs(off)>3?0:1-off*.16});
+    const x=off*118,ry=off===0?0:(off<0?52:-52),sc=off===0?1:.86;
+    el.style.transform=`translate(-50%,-50%) translateX(${x}px) rotateY(${ry}deg) scale(${sc})`;
+    el.style.zIndex=20-Math.abs(off);el.style.opacity=Math.abs(off)>2?0:1;
+    el.style.filter=off===0?"none":"brightness(.72)"});
   const s=SONGS[recIdx];
   $("stackCnt").textContent=String(recIdx+1).padStart(2,"0")+" / 10";
   $("stackName").textContent=s.t;
@@ -585,8 +598,8 @@ function renderStack(){[...stack.children].forEach((el,i)=>{const off=i-recIdx;
 $("prevRec").onclick=()=>{recIdx=(recIdx+9)%10;renderStack()};
 $("nextRec").onclick=()=>{recIdx=(recIdx+1)%10;renderStack()};
 let touchX=null;
-stack.addEventListener("touchstart",e=>touchX=e.touches[0].clientY,{passive:true});
-stack.addEventListener("touchend",e=>{if(touchX===null)return;const dy=e.changedTouches[0].clientY-touchX;
+stack.addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+stack.addEventListener("touchend",e=>{if(touchX===null)return;const dy=e.changedTouches[0].clientX-touchX;
   if(dy<-36)recIdx=Math.min(9,recIdx+1); if(dy>36)recIdx=Math.max(0,recIdx-1);
   touchX=null;renderStack()},{passive:true});
 $("openRec").onclick=()=>openAlbum(recIdx);
