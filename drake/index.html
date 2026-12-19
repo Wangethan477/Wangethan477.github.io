@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v41-buttons-toast -->
+<!-- drake-live-v42-bilibili -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -965,8 +965,9 @@ window.addEventListener("resize",()=>{if(screen==="cover")startCover();if(screen
 
 
 let liveFront="liveVideo";
+const LIVE_BILI={0:"BV1PS421N7nc",1:"BV1cV411Y7x8",2:"BV1sia3zgE1P"};
 function loadLiveVideo(){const id=LIVE_VIDEOS[cur];
-  const url="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1";
+  const url=LIVE_BILI[cur]?"https://player.bilibili.com/player.html?bvid="+LIVE_BILI[cur]+"&autoplay=1&danmaku=0":"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1";
   const front=$(liveFront), back=$(liveFront==="liveVideo"?"liveVideo2":"liveVideo");
   if(front.src.includes(id)&&front.src.includes("autoplay=1"))return;
   back.src=url;
