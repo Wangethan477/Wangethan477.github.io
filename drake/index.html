@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v18-smooth-switch -->
+<!-- drake-live-v19-preload -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -922,6 +922,13 @@ $("player").addEventListener("click",e=>{
     ry=Math.max(-38,Math.min(38,(e.clientX/innerWidth-.5)*56));
     rx=Math.max(-14,Math.min(16,(0.5-e.clientY/innerHeight)*24));apply()}});
 })();
+
+/* preload next concert in background buffer */
+function preloadNext(){const back=$(liveFront==="liveVideo"?"liveVideo2":"liveVideo");
+  const id=LIVE_VIDEOS[(cur+1)%LIVE_VIDEOS.length];
+  if(!back.src.includes(id))back.src="https://www.youtube-nocookie.com/embed/"+id+
+    "?autoplay=0&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1"}
+setInterval(()=>{if(screen==="stage")preloadNext()},6000);
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
