@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v2-real-concerts -->
+<!-- drake-live-v3-player-fix -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -147,6 +147,19 @@ background:repeating-radial-gradient(circle,#c40000 0 2px,#a30000 2px 4px);box-s
 .toast{position:absolute;left:50%;top:70px;transform:translateX(-50%) translateY(-8px);background:rgba(20,12,14,.92);border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(min-width:481px){#app{box-shadow:0 0 80px rgba(225,6,0,.25)}}
+
+/* v3: player must never cover controls */
+body[data-screen="stems"] .player{padding:8px 14px}
+body[data-screen="stems"] .player .wave,body[data-screen="stems"] .player .p-time{display:none}
+body[data-screen="stems"] .player .play{width:46px;height:46px;font-size:17px}
+body[data-screen="stems"] #pArt{width:38px!important;height:38px!important}
+#stems{overflow-y:auto;padding-bottom:120px}
+#stems .pad{width:min(52vw,232px)}
+#stems .stem-title{font-size:40px}
+#stems .stem-cn{font-size:26px;margin-top:10px}
+#stems .stem-hint{margin:4px 0 8px}
+#stems .stem-row{padding:5px 0}
+#album{padding-bottom:170px}
 </style>
 </head>
 <body>
@@ -274,7 +287,7 @@ const $=id=>document.getElementById(id);
 const audio=$("audio");
 let cur=0, playing=false, screen="cover";
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
-function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));screen=id;
+function go(id){document.body.dataset.screen=id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));screen=id;
   $("player").style.display=(id==="cover"||id==="records")?"none":"block";
   if(id==="stage")startStage(); if(id==="cover")startCover();}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
