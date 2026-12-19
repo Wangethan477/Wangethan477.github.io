@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v23-coverflow -->
+<!-- drake-live-v24-simple-cover -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -363,25 +363,33 @@ body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
 .stack-card{transition:transform .55s cubic-bezier(.25,.9,.3,1),opacity .4s,filter .4s;
  box-shadow:0 30px 60px rgba(0,0,0,.75),inset 4px 0 8px rgba(255,255,255,.18),inset -4px 0 8px rgba(0,0,0,.45);
  border-radius:6px}
+
+/* v24 simple premium cover */
+#coverPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+ filter:grayscale(.25) contrast(1.05)}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%,transparent 52%,rgba(0,0,0,.88) 92%)}
+.cover-simple{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 64px;text-align:center}
+.cover-name{font-family:Georgia,serif;font-size:54px;font-weight:700;letter-spacing:.22em;color:#fff;text-indent:.22em}
+.cover-sub{margin-top:10px;font-size:11.5px;letter-spacing:.34em;color:rgba(255,255,255,.72);text-indent:.34em}
+#enterBtn{margin-top:34px;padding:15px 58px;border-radius:999px;border:none;background:#f5f2ec;color:#111;
+ font-size:16.5px;font-weight:800;letter-spacing:.28em;text-indent:.28em;cursor:pointer;
+ box-shadow:0 18px 44px rgba(0,0,0,.55)}
+#enterBtn:active{transform:scale(.96)}
 </style>
 </head>
 <body>
 <div id="app">
   <!-- COVER -->
   <section class="screen active" id="cover">
-    <canvas id="coverCanvas"></canvas><div class="cover-frame"></div>
-    <div class="cover-in">
-      <div class="archive">DRAKE LIVE ARCHIVE</div>
-      <div class="cover-title">GOD'S<br>PLAN</div>
-      <div class="cover-sub">Drake · 最火 10 首 · 一场你来控场的演唱会</div>
-      <div class="cover-cn">我把 Drake 的演唱会<br><b>放进了<span class="accent">网站</span></b></div>
-      <button class="enter" id="enterBtn">进场 ▶</button>
+    <img id="coverPhoto" alt="Drake">
+    <div class="cover-shade"></div>
+    <div class="cover-simple">
+      <div class="cover-name">DRAKE</div>
+      <div class="cover-sub">LIVE ARCHIVE · 2011—2018</div>
+      <button id="enterBtn">进场</button>
     </div>
-    <div class="marquee"><div>10 首歌 · 10 场真实演唱会 · 2011—2018 · 多伦多 / 迈阿密 / 伦敦 / 墨尔本 / 布鲁克林 / 洛杉矶 / 堪萨斯城 ·&nbsp;10 首歌 · 10 场真实演唱会 · 2011—2018 · 多伦多 / 迈阿密 / 伦敦 / 墨尔本 / 布鲁克林 / 洛杉矶 / 堪萨斯城 ·&nbsp;</div></div>
-    <div class="cover-foot">每首歌都回到它真实唱过的那一晚 · 官方 30 秒试听</div>
   </section>
 
-  <!-- RECORDS -->
   <section class="screen" id="records">
     <div class="topbar"><button class="back" data-go="cover">‹</button>
       <div class="tabs"><span>经典瞬间</span><span class="on">唱片室</span></div><span style="width:34px"></span></div>
@@ -964,6 +972,7 @@ const _loadLive=loadLiveVideo;loadLiveVideo=function(){_loadLive();
   const sp=$("stageSplash");
   sp.innerHTML=`<div>这一晚，${STORIES[cur]}<small>${SONGS[cur].t.toUpperCase()} · ${SONGS[cur].concert.date}</small></div>`;
   sp.classList.add("show");setTimeout(()=>sp.classList.remove("show"),2100)};
+$("coverPhoto").src=SONGS[0].art;
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
