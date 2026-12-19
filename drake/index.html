@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v44-best -->
+<!-- drake-live-v45-ye-archive -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -468,7 +468,7 @@ body{touch-action:manipulation}
     <div class="cover-simple">
       
       
-      <button id="enterBtn">进场</button>
+      <button id="enterBtn">进场</button><button id="tourBtn" style="margin-top:14px;padding:11px 34px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font-size:14px;letter-spacing:.2em;text-indent:.2em;cursor:pointer">沉浸导览</button>
     </div>
   </section>
 
@@ -1065,6 +1065,13 @@ async function keepAwake(on){try{if(on&&navigator.wakeLock)wakeLock=await naviga
 const _go2=go;go=function(s){keepAwake(s==="stage");_go2(s)};
 document.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();toggle()}
   if(e.key==="ArrowRight")loadSong((cur+1)%10,true);if(e.key==="ArrowLeft")loadSong((cur+9)%10,true)});
+
+/* v45 learned from YE archive: immersive tour */
+let tourTimer=null;
+function startTour(){let i=0;loadSong(0,true);go("stage");toast("沉浸导览开始 · 10 场连看");
+  clearInterval(tourTimer);tourTimer=setInterval(()=>{i++;if(i>=10){clearInterval(tourTimer);toast("这场演唱会，你来控场");return}
+    loadSong(i,true);loadLiveVideo()},6000)}
+$("tourBtn").onclick=startTour;
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
