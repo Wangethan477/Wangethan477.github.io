@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v24-simple-cover -->
+<!-- drake-live-v25-red-player -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -375,6 +375,19 @@ body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
  font-size:16.5px;font-weight:800;letter-spacing:.28em;text-indent:.28em;cursor:pointer;
  box-shadow:0 18px 44px rgba(0,0,0,.55)}
 #enterBtn:active{transform:scale(.96)}
+
+/* v25 red player + scrollable tracks + labeled buttons */
+#album{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:190px}
+.tracks{overflow:visible}
+.mini-btn{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none;width:52px;padding:8px 0 6px;
+ border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;
+ font-size:10.5px;cursor:pointer}
+.mini-btn span{font-size:17px;line-height:1}
+.mini-btn:active{transform:scale(.93)}
+.vinyl{background:
+ conic-gradient(from 210deg,transparent 0deg,rgba(255,255,255,.20) 24deg,transparent 58deg,transparent 180deg,rgba(255,255,255,.13) 206deg,transparent 242deg),
+ repeating-radial-gradient(circle,#8f0f16 0 1.6px,#6d0a10 1.6px 3.4px)!important;
+ box-shadow:0 26px 54px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 42px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -414,9 +427,9 @@ body.immersive .player{opacity:.92;pointer-events:auto;transform:none}
     <div class="album-actions">
       <button class="pill solid" id="needleBtn">▶ 落针</button>
       <button class="pill" id="toStage">▦ 随歌看舞台</button>
-      <button class="pill" id="toStems">⊕ 分轨试听</button><button class="circle-btn" id="discBtn" title="唱片颜色">◉</button><button class="circle-btn" id="fsBtn" title="全屏">⛶</button><button class="circle-btn" id="queueBtn" title="歌单">☰</button>
+      <button class="mini-btn" id="discBtn"><span>◉</span>颜色</button><button class="mini-btn" id="fsBtn"><span>⛶</span>全屏</button><button class="mini-btn" id="queueBtn"><span>☰</span>歌单</button>
     </div>
-    <div class="album-meta"><span id="albumYear"></span><span>专辑内页 · 最火 10 首</span></div>
+    <div class="album-meta"><span id="albumYear"></span><span>专辑内页 · 最火 10 首</span><button class="pill" id="toStems" style="margin-left:auto;padding:7px 13px;font-size:12.5px">⊕ 分轨试听</button></div>
     <div class="album-title" id="albumTitle"></div>
     <div class="tracks" id="tracks"></div>
   </section>
