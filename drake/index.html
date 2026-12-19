@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v12-real-video -->
+<!-- drake-live-v13-watch-mode -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -241,7 +241,16 @@ body.immersive .player{opacity:.25}
 #stageCanvas{display:none}
 #stage .topbar,#stage .stage-ui{position:relative;z-index:5}
 .album-actions{justify-content:flex-start}
-#toStems{position:absolute;right:16px;margin-top:-34px;background:none;border:none;color:#ffb37a;font-weight:800;font-size:13.5px;padding:6px 2px}
+#toStems{background:none;border:none;color:#ffb37a;font-weight:800;font-size:13.5px;padding:6px 2px;white-space:nowrap}
+
+/* v13 watch mode: all buttons shrink into one pill */
+#watchPill{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;
+ width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+ background:rgba(10,5,8,.55);backdrop-filter:blur(10px);color:#fff;font-size:15px;letter-spacing:2px;
+ opacity:0;pointer-events:none;transform:scale(.6);transition:all .45s cubic-bezier(.3,.9,.3,1)}
+body.immersive #watchPill{opacity:1;pointer-events:auto;transform:scale(1)}
+body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
+.player{transition:opacity .45s,transform .45s}
 </style>
 </head>
 <body>
@@ -350,7 +359,7 @@ body.immersive .player{opacity:.25}
     <div class="wave" id="wave"></div>
     <div class="p-time"><span id="pCur">0:00</span><span id="pDur">0:30</span></div>
   </div>
-  <div class="toast" id="toast"></div>
+  <button id="watchPill" aria-label="展开按钮">•••</button><div class="toast" id="toast"></div>
 </div>
 <audio id="audio" crossorigin="anonymous" preload="auto"></audio>
 <script>
@@ -753,6 +762,9 @@ const _go2=go;go=function(id){_go2(id);if(id==="stage")loadLiveVideo();
   if(id!=="stage")$("liveVideo").src=""};
 const _applySeat=applySeat;applySeat=function(){_applySeat();
   document.documentElement.style.setProperty("--seatZoom",[0.92,1.05,1.22,1.45,1.75][seat])};
+document.querySelector(".album-meta").appendChild($("toStems"));
+
+$("watchPill").onclick=()=>armImmersive();
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
 let pTouchY=null;
@@ -781,7 +793,7 @@ $("vinylArt").src=SONGS[cur].art;
 
 let immTimer=null;
 function armImmersive(){clearTimeout(immTimer);document.body.classList.remove("immersive");
-  if(screen==="stage")immTimer=setTimeout(()=>document.body.classList.add("immersive"),4200)}
+  if(screen==="stage")immTimer=setTimeout(()=>document.body.classList.add("immersive"),2600)}
 const _go=go;go=function(id){_go(id);armImmersive()};
 document.addEventListener("touchstart",()=>{if(screen==="stage")armImmersive()},{passive:true});
 loadSong(0,false);renderStack();startCover();syncSceneChips();
