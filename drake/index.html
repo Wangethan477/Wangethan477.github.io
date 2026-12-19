@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v6-live-arena -->
+<!-- drake-live-v7-auto-tilt -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -231,7 +231,7 @@ body.playing .p-vinyl{animation:spin 3.6s linear infinite}
     <div class="topbar"><button class="back" data-go="cover">‹</button>
       <div class="tabs"><span>经典瞬间</span><span class="on">唱片室</span></div><span style="width:34px"></span></div>
     <div class="stack" id="stack"></div>
-    <div style="text-align:center;z-index:3"><button class="pill" id="tiltBtn">📱 开启晃动 · 唱片跟手机动</button></div>
+    
     <div class="stack-meta"><div class="cnt" id="stackCnt">01 / 10</div><h2 id="stackName"></h2><p id="stackSub"></p></div>
     <div class="stack-nav"><button class="arrow" id="prevRec">←</button>
       <button class="open-btn" id="openRec">打开唱片 ↗</button>
@@ -422,7 +422,7 @@ SONGS.forEach((s,i)=>{const d=document.createElement("div");d.className="stack-c
   d.onclick=()=>{if(i===recIdx)openAlbum(i);else{recIdx=i;renderStack()}};
   stack.appendChild(d)});
 function renderStack(){[...stack.children].forEach((el,i)=>{const off=i-recIdx;
-    const y=off*34,sc=1-Math.min(Math.abs(off),4)*.07;
+    const y=off*48,sc=1-Math.min(Math.abs(off),4)*.055;
     el.style.transform=`translate(-50%,-50%) translateY(${y}px) scale(${sc}) rotate(${off*1.6}deg)`;
     el.style.zIndex=20-Math.abs(off);el.style.opacity=Math.abs(off)>3?0:1-off*.16});
   const s=SONGS[recIdx];
@@ -717,12 +717,14 @@ function applyTilt(){stack.style.transform=`rotateX(${(-tiltY*9).toFixed(2)}deg)
 function onOrient(e){if(e.gamma===null)return;
   tiltX=Math.max(-1,Math.min(1,e.gamma/28));
   tiltY=Math.max(-1,Math.min(1,(e.beta-42)/28));applyTilt()}
-$("tiltBtn").onclick=async()=>{try{
+let tiltOn=false;
+async function enableTilt(){if(tiltOn)return;tiltOn=true;try{
   if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
     const r=await DeviceOrientationEvent.requestPermission();
-    if(r!=="granted"){toast("没拿到晃动权限，拖动唱片也能动");return}}
-  window.addEventListener("deviceorientation",onOrient);
-  $("tiltBtn").textContent="📱 晃动已开 · 摇摇手机";toast("晃动已开，摇摇手机看唱片") }catch(e){toast("这台设备不支持晃动感应")}};
+    if(r!=="granted"){tiltOn=false;return}}
+  window.addEventListener("deviceorientation",onOrient)}catch(e){}}
+$("enterBtn").addEventListener("click",enableTilt);
+document.addEventListener("touchend",enableTilt,{once:true});
 stack.addEventListener("pointermove",e=>{const r=stack.getBoundingClientRect();
   tiltX=((e.clientX-r.left)/r.width-.5)*2;tiltY=((e.clientY-r.top)/r.height-.5)*2;applyTilt()});
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
