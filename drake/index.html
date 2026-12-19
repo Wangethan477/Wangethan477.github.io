@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v40-audited -->
+<!-- drake-live-v41-buttons-toast -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -1068,7 +1068,7 @@ function setVinyl(c,name){document.documentElement.style.setProperty("--vinyl",c
 VINYL_COLORS.forEach(([c,n])=>{const i=document.createElement("i");i.style.background=c;i.dataset.c=c;i.title=n;
   i.onclick=()=>setVinyl(c,n);$("vinylColors").appendChild(i)});
 setVinyl(localStorage.getItem("drake-vinyl")||"#d90416");
-let vcIdx=0;$("discBtn").onclick=()=>{vcIdx=(vcIdx+1)%VINYL_COLORS.length;setVinyl(...VINYL_COLORS[vcIdx])};
+let vcIdx=0;$("discBtn").onclick=()=>{vcIdx=(vcIdx+1)%VINYL_COLORS.length;setVinyl(...VINYL_COLORS[vcIdx]);toast("唱片颜色已换")};
 $("fsBtn").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();
   else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
 $("queueBtn").onclick=()=>{document.querySelector(".tracks-wrap,.tracks")?.scrollIntoView({behavior:"smooth"});
