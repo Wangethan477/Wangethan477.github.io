@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v50-exact-fourth -->
+<!-- drake-live-v51-syntax-fix -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -1068,7 +1068,7 @@ document.addEventListener("click",e=>{if(e.target.closest("button,.track,.moment
 let wakeLock=null;
 async function keepAwake(on){try{if(on&&navigator.wakeLock)wakeLock=await navigator.wakeLock.request("screen");
   else if(wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
-const _go2=go;go=function(s){keepAwake(s==="stage");_go2(s)};
+const _go3=go;go=function(s){keepAwake(s==="stage");_go3(s)};
 document.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();toggle()}
   if(e.key==="ArrowRight")loadSong((cur+1)%10,true);if(e.key==="ArrowLeft")loadSong((cur+9)%10,true)});
 
