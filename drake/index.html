@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v5-all-videos -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v6-details -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -142,7 +142,7 @@ body.watch #watchPill{display:block}
 <button id="watchPill">◉</button></section>
 
 <div id="player"><img id="pArt"><div class="pi"><b id="pTitle"></b><span>Drake</span></div>
-<button id="pPlay">▶</button><button id="pNext">⏭</button></div>
+<span id="wave" style="display:flex;align-items:center;gap:2px;height:22px"></span><button id="pPlay">▶</button><button id="pNext">⏭</button></div>
 <div id="toast"></div>
 </div>
 <audio id="audio" preload="auto"></audio>
@@ -276,5 +276,6 @@ $("tour").onclick=()=>{let i=0;loadSong(0,false);go("stage");toast("沉浸导览
   loadSong(i,false);loadLive()},6000)};
 const qs=new URLSearchParams(location.search);
 if(qs.has("song")){const i=+qs.get("song");if(i>=0&&i<10){loadSong(i,false);setTimeout(()=>go("stage"),350)}}
+$("wave").innerHTML=Array.from({length:18},(_,i)=>'<i style="display:block;width:3px;border-radius:2px;background:#c33;height:'+(6+Math.abs(Math.sin(i*1.7))*15)+'px"></i>').join("");
 loadSong(0,false);renderStack();
 </script></body></html>
