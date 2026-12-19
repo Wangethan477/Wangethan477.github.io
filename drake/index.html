@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v10-video-audit -->
+<!-- drake-live-v11-selftested -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -325,7 +325,7 @@ body.immersive .player{opacity:.25}
         <button class="chip" id="seatToggle">♟ 观众席 · 换座</button>
         <button class="chip on" id="camToggle">🎬 随歌运镜 · 开</button>
       </div>
-      <div class="chip-row" id="seatRow" style="display:none"></div>
+      <div class="chip-row" id="seatRow" style="display:flex"></div>
       <div class="chip-row" id="sceneRow"></div>
     </div>
   </section>
@@ -734,6 +734,15 @@ function drawPerformer(ctx,x,baseY,h,t,pulse,screen){
 })();
 
 window.addEventListener("resize",()=>{if(screen==="cover")startCover();if(screen==="stage")startStage()});
+
+/* collapsible player */
+$("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
+let pTouchY=null;
+$("player").addEventListener("touchstart",e=>pTouchY=e.touches[0].clientY,{passive:true});
+$("player").addEventListener("touchend",e=>{if(pTouchY===null)return;
+  const dy=e.changedTouches[0].clientY-pTouchY;pTouchY=null;
+  if(dy>34)$("player").classList.add("min");
+  if(dy<-34)$("player").classList.remove("min")},{passive:true});
 /* vinyl color choice */
 const VINYL_COLORS=[["#d90416","红胶"],["#f5b301","金胶"],["#2563eb","蓝胶"],["#9333ea","紫胶"],["#f4f1ec","白胶"],["#171717","黑胶"],["#ff7ab6","粉胶"]];
 function setVinyl(c,name){document.documentElement.style.setProperty("--vinyl",c);
