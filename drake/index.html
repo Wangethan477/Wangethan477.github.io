@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v33-flowing-wall -->
+<!-- drake-live-v34-horizontal-wall -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -423,6 +423,12 @@ body{touch-action:manipulation}
 .wall-col.rev{animation-direction:reverse}
 .wall-col img{width:100%;aspect-ratio:1;object-fit:cover;flex:none}
 @keyframes wallFlow{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+/* v34 horizontal flowing wall */
+#coverWall{flex-direction:column}
+.wall-col{flex-direction:row;animation-name:wallFlowX}
+.wall-col img{width:33.4vw;height:100%}
+@keyframes wallFlowX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
