@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v1 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v2-exact -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -135,7 +135,7 @@ body.watch #watchPill{display:block}
 <button class="chip" data-go="album">‹ 返回</button>
 <button class="chip" id="ticket">🎫 我的票根</button>
 <button class="chip" id="share">↗ 分享这场</button>
-<button class="chip" id="seatT">♟ 观众席 · 换座</button>
+<button class="chip" id="seatT">♟ 观众席 · 换座</button><button class="chip" id="lightT">舞台灯光</button><span id="lights" style="display:none;gap:8px;flex-wrap:wrap"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip scene sel">OVO LIVE</button><button class="chip scene">多伦多</button><button class="chip scene">迈阿密</button><button class="chip scene">伦敦</button></span>
 <span id="seats" style="display:none;gap:8px;flex-wrap:wrap"></span>
 </div>
 <button id="watchPill">◉</button></section>
@@ -259,6 +259,14 @@ $("seats").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
  const z=SEATS[+c.dataset.i][1];
  document.querySelectorAll(".live").forEach(f=>f.style.transform="scale("+z+")");
  toast(SEATS[+c.dataset.i][0]+" · 声场已切换")});
+
+const LIGHTS=["深蓝","金环","红雾","紫霞","追光"];
+$("lights").innerHTML=LIGHTS.map((s,i)=>'<button class="chip" data-i="'+i+'">'+s+"</button>").join("")+'<button class="chip" id="seaT">观众灯海 · 随歌</button>';
+$("lightT").onclick=()=>{const e=$("lights");e.style.display=e.style.display==="none"?"flex":"none"};
+$("lights").querySelectorAll(".chip").forEach(c=>c.onclick=()=>toast(c.textContent));
+document.querySelectorAll(".scene").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(".scene").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+ toast("下一站，"+c.textContent)});
 /* cover actions */
 $("enter").onclick=()=>{go("records");renderStack()};
 $("tour").onclick=()=>{let i=0;loadSong(0,false);go("stage");toast("沉浸导览 · 10 场连看");
