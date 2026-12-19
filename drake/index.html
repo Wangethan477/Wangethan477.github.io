@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v17-3d-stage -->
+<!-- drake-live-v18-smooth-switch -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -340,6 +340,11 @@ body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
  radial-gradient(circle at 72% 107%,#000 34px,transparent 35px),
  radial-gradient(circle at 88% 112%,#000 42px,transparent 43px),
  linear-gradient(180deg,transparent,#000 72%)}
+
+.live-frame{opacity:0;transition:opacity .9s ease}
+.live-frame.on{opacity:1}
+#liveVideo2{position:absolute;left:50%;top:50%;width:177.78vh;height:100vh;min-width:100vw;min-height:56.25vw;
+ transform:translate(-50%,-50%) scale(var(--seatZoom,1));border:none}
 </style>
 </head>
 <body>
@@ -420,7 +425,7 @@ body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
 
   <!-- STAGE -->
   <section class="screen" id="stage">
-    <canvas id="stageCanvas"></canvas><div class="stage-floor"></div><div id="liveWrap"><iframe id="liveVideo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="stage-crowd"></div>
+    <canvas id="stageCanvas"></canvas><div class="stage-floor"></div><div id="liveWrap"><iframe id="liveVideo" class="live-frame on" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><iframe id="liveVideo2" class="live-frame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="stage-crowd"></div>
     <div class="topbar" style="position:relative;z-index:4"><button class="back" data-go="album">‹</button>
       <div class="tabs"><span class="on" id="stageSceneName">OVO LIVE</span></div>
       <button class="pill" id="lightBtn" style="padding:8px 14px">☀ 灯光</button></div>
@@ -852,8 +857,16 @@ function drawPerformer(ctx,x,baseY,h,t,pulse,screen){
 window.addEventListener("resize",()=>{if(screen==="cover")startCover();if(screen==="stage")startStage()});
 
 
+let liveFront="liveVideo";
 function loadLiveVideo(){const id=LIVE_VIDEOS[cur];
-  $("liveVideo").src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1";
+  const url="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1";
+  const front=$(liveFront), back=$(liveFront==="liveVideo"?"liveVideo2":"liveVideo");
+  if(front.src.includes(id))return;
+  back.src=url;
+  const swap=()=>{back.classList.add("on");front.classList.remove("on");
+    liveFront=back.id;setTimeout(()=>{if(front.id!==liveFront)front.src=""},1000)};
+  back.onload=()=>setTimeout(swap,650);
+  setTimeout(()=>{if(back.src.includes(id)&&!back.classList.contains("on"))swap()},2600);
   if(playing){audio.pause();playing=false;syncPlayUI()}}
 const _go2=go;go=function(id){_go2(id);if(id==="stage")loadLiveVideo();
   if(id!=="stage")$("liveVideo").src=""};
