@@ -861,7 +861,7 @@ let liveFront="liveVideo";
 function loadLiveVideo(){const id=LIVE_VIDEOS[cur];
   const url="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1";
   const front=$(liveFront), back=$(liveFront==="liveVideo"?"liveVideo2":"liveVideo");
-  if(front.src.includes(id))return;
+  if(front.src.includes(id)&&front.src.includes("autoplay=1"))return;
   back.src=url;
   const swap=()=>{back.classList.add("on");front.classList.remove("on");
     liveFront=back.id;setTimeout(()=>{if(front.id!==liveFront)front.src=""},1000)};
