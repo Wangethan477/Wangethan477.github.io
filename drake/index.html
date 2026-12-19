@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v39-all-buttons -->
+<!-- drake-live-v40-audited -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -646,7 +646,7 @@ $("pNext").onclick=()=>loadSong(cur+1,true); $("pPrev").onclick=()=>loadSong(cur
   w.onclick=e=>{const r=w.getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*(audio.duration||30)}})();
 /* ---------- cover canvas ---------- */
 let coverRAF=null;
-function startCover(){const cv=$("coverCanvas"),ctx=cv.getContext("2d");
+function startCover(){const cv=$("coverCanvas");if(!cv)return;const ctx=cv.getContext("2d");
   const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;
   const stars=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28}));
   cancelAnimationFrame(coverRAF);const t0=performance.now();
@@ -770,7 +770,7 @@ $("seaSwitch").onclick=e=>{seaOn=!seaOn;e.target.classList.toggle("on",seaOn);
   if(seaOn)toast("点亮全场灯海")};
 $("pulseSwitch").onclick=e=>{pulseOn=!pulseOn;e.target.classList.toggle("on",pulseOn)};
 let stageRAF=null,panX=0,panTarget=0;
-function startStage(){const cv=$("stageCanvas"),ctx=cv.getContext("2d");
+function startStage(){const cv=$("stageCanvas");if(!cv)return;const ctx=cv.getContext("2d");
   const DPR=Math.min(devicePixelRatio||1,2);
   const W=cv.width=cv.clientWidth*DPR,H=cv.height=cv.clientHeight*DPR;
   const crowd=Array.from({length:900},(_,i)=>({x:Math.random(),y:Math.random(),p:Math.random()*6.28,s:Math.random()}));
