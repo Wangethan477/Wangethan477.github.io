@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://audio-ssl.itunes.apple.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v46-all-bilibili -->
+<!-- drake-live-v47-app-upgrade -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -536,7 +536,7 @@ body{touch-action:manipulation}
     <canvas id="stageCanvas"></canvas><div class="stage-floor"></div><div id="liveWrap"><iframe id="liveVideo" class="live-frame on" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><iframe id="liveVideo2" class="live-frame" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="stage-crowd"></div><div id="stageSplash"></div>
     <div class="topbar" style="position:relative;z-index:4"><button class="back" data-go="album">‹</button>
       <div class="tabs"><span class="on" id="stageSceneName">OVO LIVE</span></div>
-      <button class="pill" id="shareBtn" style="padding:8px 14px">↗ 分享这场</button><button class="pill" id="lightBtn" style="padding:8px 14px">☀ 灯光</button></div>
+      <button class="pill" id="ticketBtn" style="padding:8px 14px">🎫 我的票根</button><button class="pill" id="shareBtn" style="padding:8px 14px">↗ 分享这场</button><button class="pill" id="lightBtn" style="padding:8px 14px">☀ 灯光</button></div>
     <div id="concertCard" style="position:relative;z-index:4;margin:6px 14px 0;background:rgba(10,4,8,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 13px">
       <div style="font-size:10px;letter-spacing:.3em;color:#e8b98a">这首歌真实唱过的那一晚</div>
       <div id="ccMain" style="font-size:17px;font-weight:800;margin-top:4px"></div>
@@ -1072,6 +1072,11 @@ function startTour(){let i=0;loadSong(0,true);go("stage");toast("沉浸导览开
   clearInterval(tourTimer);tourTimer=setInterval(()=>{i++;if(i>=10){clearInterval(tourTimer);toast("这场演唱会，你来控场");return}
     loadSong(i,true);loadLiveVideo()},6000)}
 $("tourBtn").onclick=startTour;
+
+/* v47 from APP upgrade video: ticket stub */
+function ticketStub(){const s=SONGS[cur];
+  toast("我的票根 · "+s.concert.venue+" · "+s.concert.date+" · "+s.t)}
+$("ticketBtn").onclick=ticketStub;
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
