@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v8-immersive -->
+<!-- drake-live-v9-layout -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -213,6 +213,14 @@ body.playing .p-vinyl{animation:spin 3.6s linear infinite}
 #stage .topbar,#stage #concertCard,#stage .stage-ui{transition:opacity .6s}
 body.immersive #stage .topbar,body.immersive #stage #concertCard,body.immersive #stage .stage-ui{opacity:0;pointer-events:none}
 body.immersive .player{opacity:.25}
+
+/* v9 layout allocation: deck, buttons, title, tracks never overlap */
+#album .deck{height:min(46vw,240px);margin:6px 18px 0;flex:none}
+#album .cover-img{width:min(44vw,228px)}
+#album .deck .vinyl{width:min(42vw,218px);left:min(38vw,196px)}
+#album .deck.playing .vinyl{left:min(43vw,222px)}
+#album .album-actions{position:relative;z-index:6;margin-top:12px}
+#album .album-meta{margin-top:12px}
 </style>
 </head>
 <body>
