@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v1 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v2 -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -159,7 +159,7 @@ body.watch #watchPill{display:block}
 <div id="stemRows"></div></section>
 
 <section class="screen" id="stage">
-<iframe class="live on" id="live1" allow="autoplay;fullscreen" allowfullscreen></iframe>
+<canvas id="sceneCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas><iframe class="live on" id="live1" allow="autoplay;fullscreen" allowfullscreen></iframe>
 <iframe class="live" id="live2" allow="autoplay;fullscreen" allowfullscreen></iframe>
 <div id="splash"></div>
 <div class="stage-ui">
@@ -320,7 +320,7 @@ $("lightT").onclick=()=>showPanel("lights");
 $("lights").querySelectorAll(".chip").forEach(c=>c.onclick=()=>toast(c.textContent));
 document.querySelectorAll(".scene").forEach(c=>c.onclick=()=>{
  document.querySelectorAll(".scene").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
- toast("下一站，"+c.textContent)});
+ toast("下一站，"+c.textContent);drawScene(c.textContent)});
 /* cover actions */
 $("enter").onclick=()=>{go("records");renderStack()};
 $("tour").onclick=()=>{let i=0;loadSong(0,false);go("stage");toast("沉浸导览 · 10 场连看");
@@ -334,5 +334,18 @@ $("enBtn").onclick=()=>toast("EN / 中文");
 $("eyeBtn").onclick=()=>{document.body.classList.toggle("watch");toast("沉浸模式")};
 $("posterPhones").innerHTML=[0,1,2].map(i=>'<img src="'+SONGS[i*3].art+'" style="width:29vw;max-width:130px;aspect-ratio:.52;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.35)">').join("");
 document.querySelectorAll("#poster [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+window.drawScene=function(name){const cv=$("sceneCanvas");cv.style.display="block";
+ document.querySelectorAll(".live").forEach(f=>f.style.opacity=.25);
+ const x=cv.getContext("2d");cv.width=390;cv.height=844;
+ const g=x.createLinearGradient(0,0,0,844);
+ if(name.includes("多伦多")){g.addColorStop(0,"#02122e");g.addColorStop(1,"#000")}
+ else if(name.includes("迈阿密")){g.addColorStop(0,"#1a0505");g.addColorStop(1,"#000")}
+ else{g.addColorStop(0,"#2a0606");g.addColorStop(1,"#000")}
+ x.fillStyle=g;x.fillRect(0,0,390,844);
+ x.beginPath();x.arc(195,360,150,0,7);
+ x.fillStyle=name.includes("多伦多")?"#1d6fe0":name.includes("迈阿密")?"#f5e6c8":"#c1121f";x.fill();
+ x.fillStyle="rgba(0,0,0,.85)";x.fillRect(185,180,20,60);
+ x.fillStyle="#fff";for(let i=0;i<90;i++){x.globalAlpha=Math.random();x.fillRect(Math.random()*390,620+Math.random()*180,2,2)}
+ x.globalAlpha=1};
 loadSong(0,false);renderStack();
 </script></body></html>
