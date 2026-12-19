@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v19-preload -->
+<!-- drake-live-v20-learned -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -929,6 +929,16 @@ function preloadNext(){const back=$(liveFront==="liveVideo"?"liveVideo2":"liveVi
   if(!back.src.includes(id))back.src="https://www.youtube-nocookie.com/embed/"+id+
     "?autoplay=0&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1"}
 setInterval(()=>{if(screen==="stage")preloadNext()},6000);
+
+/* learned from similar sites: shareable song links + phone zoom presets */
+const qs=new URLSearchParams(location.search);
+if(qs.has("song")){const i=+qs.get("song");if(i>=0&&i<10){loadSong(i,false);
+  setTimeout(()=>go("stage"),350)}}
+function shareConcert(){const url=location.origin+location.pathname+"?song="+cur;
+  const data={title:"Drake · "+SONGS[cur].t+" 现场",text:"我把 Drake 的演唱会放进了网站，这首是 "+SONGS[cur].concert.venue+" 那一晚",url};
+  if(navigator.share)navigator.share(data).catch(()=>{});
+  else navigator.clipboard&&navigator.clipboard.writeText(url).then(()=>toast("链接已复制，发给朋友直接进这场"))}
+$("shareBtn").onclick=shareConcert;
 /* collapsible player */
 $("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("expanded")};
 let pTouchY=null;
