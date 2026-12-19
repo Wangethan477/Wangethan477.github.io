@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v13-watch-mode -->
+<!-- drake-live-v14-liquid-glass -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -251,6 +251,27 @@ body.immersive .player{opacity:.25}
 body.immersive #watchPill{opacity:1;pointer-events:auto;transform:scale(1)}
 body.immersive .player{opacity:0;pointer-events:none;transform:translateY(24px)}
 .player{transition:opacity .45s,transform .45s}
+
+/* v14 iOS liquid glass everywhere */
+.pill,.chip,.circle-btn,.back,.solo,#watchPill,#enterBtn,#openRec,.stack-nav button,.p-play,.p-btn,#lightBtn,.tabs{
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 45%,rgba(255,255,255,.13))!important;
+ backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+ border:1px solid rgba(255,255,255,.38)!important;color:#fff!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -8px 16px rgba(255,255,255,.08),
+  inset 1px 0 1px rgba(255,255,255,.35),0 10px 28px rgba(0,0,0,.42);
+ text-shadow:0 1px 6px rgba(0,0,0,.35);
+ transition:transform .18s cubic-bezier(.3,1.4,.4,1),background .25s}
+.pill:active,.chip:active,.circle-btn:active,.back:active,.solo:active,#watchPill:active,
+#enterBtn:active,#openRec:active,.p-play:active{transform:scale(.93)}
+#needleBtn,.chip.on,.solo.on{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.68))!important;color:#111!important}
+.player{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
+ backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);
+ border-top:1px solid rgba(255,255,255,.38)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 -12px 40px rgba(0,0,0,.45)}
+#stage .chip-row{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;
+ backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+ border:1px solid rgba(255,255,255,.32)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 12px 32px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
