@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v9-layout -->
+<!-- drake-live-v10-video-audit -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -221,6 +221,18 @@ body.immersive .player{opacity:.25}
 #album .deck.playing .vinyl{left:min(43vw,222px)}
 #album .album-actions{position:relative;z-index:6;margin-top:12px}
 #album .album-meta{margin-top:12px}
+
+/* v10 stage UI like video: full-screen scene, small bottom bars only */
+#concertCard{display:none!important}
+#stage .stage-ui{padding:0 12px 172px}
+#stage .chip-row{background:rgba(12,6,9,.78);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);
+ border-radius:999px;padding:5px;margin-top:7px;overflow-x:auto;scrollbar-width:none}
+#stage .chip-row::-webkit-scrollbar{display:none}
+#stage .chip{background:transparent;border:none;color:#ddd;padding:7px 12px;font-size:12.5px;white-space:nowrap}
+#stage .chip.on{background:#f4f1ec;color:#111;font-weight:800}
+#stage .chip small{display:inline;margin-left:4px;font-size:10.5px;opacity:.75}
+#stage .stage-btns .pill{background:rgba(12,6,9,.72);border:1px solid rgba(255,255,255,.16);font-size:12.5px;padding:8px 13px}
+#stage .topbar{padding-top:10px}
 </style>
 </head>
 <body>
@@ -722,32 +734,6 @@ function drawPerformer(ctx,x,baseY,h,t,pulse,screen){
 })();
 
 window.addEventListener("resize",()=>{if(screen==="cover")startCover();if(screen==="stage")startStage()});
-/* phone tilt: records + cover parallax */
-let tiltX=0,tiltY=0;
-function applyTilt(){stack.style.transform=`rotateX(${(-tiltY*9).toFixed(2)}deg) rotateY(${(tiltX*11).toFixed(2)}deg)`;
-  stack.style.setProperty("--glare",(0.08+Math.abs(tiltX)*0.22).toFixed(3));
-  document.querySelector(".cover-in").style.transform=`translate(${tiltX*-10}px,${tiltY*-8}px)`}
-function onOrient(e){if(e.gamma===null)return;
-  tiltX=Math.max(-1,Math.min(1,e.gamma/28));
-  tiltY=Math.max(-1,Math.min(1,(e.beta-42)/28));applyTilt()}
-let tiltOn=false;
-async function enableTilt(){if(tiltOn)return;tiltOn=true;try{
-  if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
-    const r=await DeviceOrientationEvent.requestPermission();
-    if(r!=="granted"){tiltOn=false;return}}
-  window.addEventListener("deviceorientation",onOrient)}catch(e){}}
-$("enterBtn").addEventListener("click",enableTilt);
-document.addEventListener("touchend",enableTilt,{once:true});
-stack.addEventListener("pointermove",e=>{const r=stack.getBoundingClientRect();
-  tiltX=((e.clientX-r.left)/r.width-.5)*2;tiltY=((e.clientY-r.top)/r.height-.5)*2;applyTilt()});
-$("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
-let pTouchY=null;
-$("player").addEventListener("touchstart",e=>pTouchY=e.touches[0].clientY,{passive:true});
-$("player").addEventListener("touchend",e=>{if(pTouchY===null)return;
-  const dy=e.changedTouches[0].clientY-pTouchY;pTouchY=null;
-  if(dy>34)$("player").classList.add("min");
-  if(dy<-34)$("player").classList.remove("min")},{passive:true});
-
 /* vinyl color choice */
 const VINYL_COLORS=[["#d90416","红胶"],["#f5b301","金胶"],["#2563eb","蓝胶"],["#9333ea","紫胶"],["#f4f1ec","白胶"],["#171717","黑胶"],["#ff7ab6","粉胶"]];
 function setVinyl(c,name){document.documentElement.style.setProperty("--vinyl",c);
