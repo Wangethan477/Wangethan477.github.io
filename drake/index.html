@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v12-perfect -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-rebuild-v13-perfect -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -204,7 +204,7 @@ let cur=0,rec=0,front="live1",watchTimer=null,tourTimer=null;
 const audio=$("audio");
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
 function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
- $("player").style.display=(id==="cover"||id==="records")?"none":"flex";
+ $("player").style.display=(id==="cover"||id==="records"||id==="poster")?"none":"flex";
  if(id==="stage"){loadLive();armWatch()}else document.body.classList.remove("watch")}
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 /* cover wall */
