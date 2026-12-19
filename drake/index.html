@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DRAKE 现场 · DRAKE LIVE ARCHIVE</title>
 <meta name="description" content="我把 Drake 的演唱会放进了网站">
-<!-- drake-live-v3-player-fix -->
+<!-- drake-live-v4-collapsible-player -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--red:#e10600;--orange:#ff4d00;--bg:#0a0506;--card:#171012;--line:rgba(255,255,255,.14);--mut:#9b8f92}
@@ -160,6 +160,16 @@ body[data-screen="stems"] #pArt{width:38px!important;height:38px!important}
 #stems .stem-hint{margin:4px 0 8px}
 #stems .stem-row{padding:5px 0}
 #album{padding-bottom:170px}
+
+/* v4 collapsible player */
+.player{transition:all .35s cubic-bezier(.3,.9,.3,1)}
+#pToggle{position:absolute;top:6px;right:12px;background:none;border:none;color:#cbb6b6;font-size:15px;padding:4px 6px;cursor:pointer;z-index:2}
+.player.min{left:auto;right:14px;width:158px;border-radius:999px;padding:7px 12px 7px 8px}
+.player.min .wave,.player.min .p-time,.player.min #pPrev,.player.min #pNext,.player.min #pSub{display:none}
+.player.min .play{width:40px;height:40px;font-size:15px}
+.player.min #pArt{width:36px!important;height:36px!important}
+.player.min .p-info b{font-size:13px;max-width:62px}
+.player.min #pToggle{top:-2px;right:8px;transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -598,6 +608,13 @@ $("tiltBtn").onclick=async()=>{try{
   $("tiltBtn").textContent="📱 晃动已开 · 摇摇手机";toast("晃动已开，摇摇手机看唱片") }catch(e){toast("这台设备不支持晃动感应")}};
 stack.addEventListener("pointermove",e=>{const r=stack.getBoundingClientRect();
   tiltX=((e.clientX-r.left)/r.width-.5)*2;tiltY=((e.clientY-r.top)/r.height-.5)*2;applyTilt()});
+$("pToggle").onclick=e=>{e.stopPropagation();$("player").classList.toggle("min")};
+let pTouchY=null;
+$("player").addEventListener("touchstart",e=>pTouchY=e.touches[0].clientY,{passive:true});
+$("player").addEventListener("touchend",e=>{if(pTouchY===null)return;
+  const dy=e.changedTouches[0].clientY-pTouchY;pTouchY=null;
+  if(dy>34)$("player").classList.add("min");
+  if(dy<-34)$("player").classList.remove("min")},{passive:true});
 loadSong(0,false);renderStack();startCover();syncSceneChips();
 if(location.hash){const h=location.hash.slice(1);
   if(["records","album","stems","stage"].includes(h)){go(h);if(h==="stems")applyStems()}}
