@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v171 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v186 -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -3886,7 +3886,7 @@ fix97();setInterval(fix97,120);
 #cover .cover-title{transform:translateY(-34px) scaleX(.94)!important}
 #album #tracks{margin-bottom:96px!important;padding-bottom:22px!important;scroll-padding-bottom:22px!important;-webkit-mask-image:none!important;mask-image:none!important}
 #stems #pad{transform:scale(.94)!important;transform-origin:center top!important;margin-bottom:-10px!important}
-#stage #stageShade{background:linear-gradient(180deg,rgba(0,0,0,.52),transparent 24%,rgba(24,0,0,.62) 50%,rgba(6,0,0,.94) 100%)!important}
+#stage #stageShade{background:linear-gradient(180deg,rgba(0,0,0,.40),transparent 26%,rgba(24,0,0,.14) 58%,rgba(6,0,0,.48) 100%)!important} /* v176d shade lifted: red field + OVO base breathe, no kink line */
 #poster #posterPhones{margin-top:2px!important}
 </style>
 <style>/* v106: cover title up to f01 upper-third, earth disc behind it; album cover shrinks so red vinyl half-exposed + pivot 44px like f04; stage beam softened; records info down closing mid gap; stems rows spaced like f09; poster denser starfield like f41 */
@@ -4866,27 +4866,28 @@ var FS=[
 'vec3 c=col;float a=alpha;',
 'if(mode==0){ /* red planet: fbm rock + glowing fissures + rim */',
 ' vec2 p=vuv*vec2(9.0,5.5);float n=fbm(p);float n2=fbm(p*2.6+4.7);float gr=fbm(vuv*vec2(90.0,55.0));',
-' c=mix(vec3(0.055,0.004,0.007),vec3(0.30,0.022,0.032),smoothstep(0.25,0.82,n));',
+' c=mix(vec3(0.030,0.002,0.004),vec3(0.34,0.030,0.038),smoothstep(0.18,0.86,n));float crater=smoothstep(0.62,0.92,fbm(p*1.9+8.2));c*=1.0-0.42*crater;float ridge=smoothstep(0.035,0.0,abs(n-0.55));c+=vec3(0.42,0.06,0.04)*ridge*0.35; /* v178 rocky planet: craters+ridges, not smooth egg */',
 ' c=mix(c,vec3(0.52,0.085,0.058),smoothstep(0.58,0.95,n2)*0.48);',
-' c*=0.86+0.28*gr;',
+' c*=0.68+0.55*gr;',
 ' float fiss=smoothstep(0.010,0.0,abs(n2-0.60))*smoothstep(0.45,0.8,n);c+=vec3(0.85,0.22,0.07)*fiss*0.13;',
-' c*=0.24+0.78*dif;c+=vec3(0.9,0.20,0.15)*fres*0.38;c+=vec3(1.0,0.45,0.34)*spec*0.07;',
+' c*=0.16+0.92*dif;c+=vec3(1.0,0.24,0.16)*fres*0.55;c+=vec3(0.95,0.30,0.18)*pow(max(dot(N,normalize(vec3(0.0,1.0,0.35))),0.0),3.0)*0.28; /* v178 top rim light like f22 */c+=vec3(1.0,0.45,0.34)*spec*0.07;',
 '}else if(mode==1){ /* volumetric beam cone */',
 ' float vert=smoothstep(0.0,0.30,vuv.y)*(1.0-smoothstep(0.62,1.0,vuv.y)*0.82);',
-' float streak=0.90+0.10*sin(vuv.x*251.0+time*0.7)+0.14*(fbm(vec2(vuv.x*22.0,vuv.y*3.0-time*0.05))-0.5);',
+' float streak=0.72+0.06*sin(vuv.x*251.0+time*0.7)+0.62*(fbm(vec2(vuv.x*9.0,vuv.y*2.2-time*0.07))-0.5)+0.30*(fbm(vec2(vuv.x*26.0,vuv.y*5.0-time*0.12))-0.5); /* v178 beam fog broken, no clean curtain */',
 ' a=alpha*vert*streak*(0.35+0.65*fres);c=col*(0.75+0.45*sin(time*2.1));',
 '}else if(mode==2){ /* toronto fire ground */',
 ' vec2 p=wp.xz;float d=length((p-vec2(0.0,-1.7))*vec2(0.30,0.52));float n=fbm(p*1.7+vec2(0.0,time*0.05));',
 ' float glow=exp(-d*d*2.35); /* v171 fire glow concentrated behind figure, foreground not lit carpet */',
-' c=mix(vec3(0.030,0.006,0.004),vec3(0.30,0.038,0.010),n);',
+' c=mix(vec3(0.030,0.006,0.004),vec3(0.22,0.030,0.009),n); /* v176d far ground deep red, not bright strip */',
 ' float tongue=fbm(vec2(p.x*2.8,p.y*1.4-time*0.30));float tongue2=fbm(vec2(p.x*6.0+3.1,p.y*2.6-time*0.5));',
-' c+=vec3(0.44,0.075,0.010)*glow*(0.30+0.85*tongue);c+=vec3(0.68,0.20,0.045)*pow(glow,3.0)*(0.25+0.95*tongue2); /* v170 foreground glow deeper red, not bright orange carpet */',
+' c+=vec3(0.27,0.045,0.008)*glow*(0.30+0.85*tongue);c+=vec3(0.50,0.15,0.032)*pow(glow,3.0) /* v180 firelight spills into foreground centre, horizon contrast softened */*(0.25+0.95*tongue2); /* v178 ground glow down, flame carries */ /* v173c ground dome down, flame cloud carries */ /* v170 foreground glow deeper red, not bright orange carpet */',
 ' float terr=0.82+0.18*sin(p.y*4.6+fbm(p*0.9)*3.2);c*=terr;',
 ' float ridge=smoothstep(0.86,1.0,sin(p.y*4.6+fbm(p*0.9)*3.2));c+=vec3(0.55,0.17,0.03)*ridge*glow*0.35;',
-' float grass=smoothstep(0.42,0.96,noise(vec2(p.x*150.0,p.y*7.0)));float patch=fbm(p*vec2(0.55,0.9)+4.7);c*=0.34+0.78*grass;c*=0.45+0.85*smoothstep(0.28,0.78,patch); /* v162 dark gaps in wheat */',
+' float grass=smoothstep(0.30,0.95,noise(vec2(p.x*64.0+p.y*22.0,p.y*15.0))*0.34+noise(vec2(p.x*23.0-p.y*9.0,p.y*5.2))*0.36+noise(p*13.0)*0.30); /* v177 sheared coarse grain, vertical streak carpet gone */ /* v176c finer grain, mottled not streaked */float patch=fbm(p*vec2(0.55,0.9)+4.7);float clump=fbm(vec2(p.x*3.3,p.y*2.1)+1.7);float clump2=fbm(vec2(p.x*8.5-p.y*2.0,p.y*5.0)+6.3);float bladeSh=smoothstep(0.48,0.95,noise(vec2(p.x*26.0+p.y*10.0,p.y*3.4)));float bladeLit=smoothstep(0.70,1.0,noise(vec2(p.x*34.0-p.y*8.0,p.y*4.5)));float mottle=fbm(p*vec2(1.15,1.7)+11.3);float mottle2=fbm(vec2(p.x*5.5-p.y*1.4,p.y*3.6)+2.9);c*=0.92+0.14*grass; /* v186 */ /* v185 vertical hair streaks demoted */c*=1.0-0.10*bladeSh*smoothstep(-2.4,0.6,p.y);c+=vec3(0.40,0.070,0.012)*bladeLit /* v186 blade streak terms halved */ /* v185 lit wheat clumps carry horizon band */*smoothstep(-2.6,-0.2,p.y)*(0.20+0.95*clump)*(0.35+0.85*mottle);c*=0.34+1.30*smoothstep(0.16,0.88,mottle);c*=0.46+1.05*smoothstep(0.20,0.86,mottle2);c=mix(c,c*vec3(1.28,0.72,0.55),smoothstep(0.55,0.90,mottle)*0.55); /* v184 wheat mottled clumps carry, vertical hair streaks demoted */ /* v183 foreground grass shadow: dark blade streaks + lit tips, not flat dark carpet */ /* v176c streak contrast down again, clumps carry texture like f36 */c*=0.26+1.15*smoothstep(0.20,0.84,patch);c*=0.24+1.25*smoothstep(0.18,0.86,clump);c*=0.42+0.85*clump2; /* v177 big mottled clumps carry foreground like f36 */ /* v176c clump mottling stronger */ /* v176 sheared two-scale wheat + clumps, vertical stripe carpet gone */',
 ' float ember=smoothstep(0.93,1.0,noise(p*26.0+vec2(0.0,-time*0.35)));c+=vec3(1.0,0.5,0.16)*ember*glow*0.5;',
-' c*=exp(-max(p.y-0.2,0.0)*3.10)*0.92+0.004;c*=1.0-0.94*smoothstep(-1.85,0.15,p.y); /* v171 foreground sinks near-black */c*=0.34+0.66*smoothstep(0.22,0.82,fbm(p*vec2(0.42,0.75)+9.1));c*=0.55+0.45*smoothstep(0.30,0.85,fbm(vec2(p.x*0.85+3.3,p.y*0.5))); /* v170 foreground sinks to dark red shadow, horizontal band broken into patches */ /* v163 foreground dark + patchy, band edge broken */',
-' c*=0.06+0.94*smoothstep(4.2,9.2,dist);c*=0.08+0.92*smoothstep(-4.6,-2.4,p.y);',
+' c*=exp(-max(p.y-0.2,0.0)*0.85)*0.96+0.010;c*=1.0-0.14*smoothstep(-1.85,0.35,p.y); /* v176d foreground no longer stepped dark at figure feet, field continuous */c+=vec3(0.245,0.031,0.008)*smoothstep(-2.2,0.8,p.y) /* v183 red field brighter like f36 */ /* v173 foreground red field brighter */*(0.45+0.55*patch)*(0.55+0.45*grass); /* v172 foreground deep-red field fills to bottom like f36, not dead black */c*=0.34+0.66*smoothstep(0.22,0.82,fbm(p*vec2(0.42,0.75)+9.1));c*=0.55+0.45*smoothstep(0.30,0.85,fbm(vec2(p.x*0.85+3.3,p.y*0.5))); /* v170 foreground sinks to dark red shadow, horizontal band broken into patches */ /* v163 foreground dark + patchy, band edge broken */',
+' float hzN=fbm(vec2(p.x*0.62,3.7));float hzN2=fbm(vec2(p.x*2.3+7.0,1.2));c*=0.30+0.70*smoothstep(-3.6+hzN*2.3+hzN2*0.9,-1.5+hzN*2.3+hzN2*0.9,p.y); /* v175 horizon warp doubled, line dissolves into patches */c+=vec3(0.20,0.028,0.008)*smoothstep(-2.6,-0.4,p.y)*(0.30+0.70*patch)*(0.35+0.65*grass)*(0.45+0.75*clump); /* v176 foreground red wheat lit in clumps like f36 */float hzBand=exp(-pow((p.y+1.92+(hzN-0.5)*4.6+(hzN2-0.5)*2.4)*0.26,2.0));c+=vec3(0.055,0.011,0.002)*hzBand /* v181 horizon glow halved+wider+more warped, line cannot form */ /* v177b rim halved, was drawing the horizon line */ /* v176b wider softer rim, no bright strip edge */*(0.30+0.70*patch)*(0.35+0.65*grass); /* v176 noise-warped glow rim dissolves straight horizon at figure feet */float wheatTip=smoothstep(0.92,1.0,noise(vec2(p.x*70.0+p.y*18.0,p.y*9.0)));c+=vec3(0.18,0.028,0.006)*wheatTip /* v186 wheat tips coarser+dimmer, no hair streaks */*smoothstep(-2.8,-0.6,p.y)*(0.3+0.7*clump); /* v176 lit wheat heads sparkle in red field */c*=0.50+0.50*smoothstep(1.2,6.5,dist); /* v173 near foreground not crushed */ /* v172 near-camera foreground no longer crushed to black */c*=0.22+0.78*smoothstep(-5.2,-2.2,p.y);c=mix(c,vec3(0.24,0.032,0.006) /* v181b far ground closer to field tone */*(0.35+0.85*fbm(vec2(p.x*2.6,p.y*5.5)))*(0.5+0.5*clump),(1.0-smoothstep(-5.4,-1.6,p.y))*0.60); /* v177e far ground mottled, not plain strip */ /* v177c far ground melts into flame color, horizon boundary gone */',
+' float hgt=clamp((wp.y+1.72)*2.0,0.0,1.0);c*=0.80+0.36*hgt;c+=vec3(0.24,0.040,0.006)*hgt*hgt*(0.25+0.75*glow); /* v182b gentler crest light */ /* v182 ridge crests catch firelight, troughs sink: undulation reads in shading too */',
 '}else if(mode==3){ /* lit solid: house / roof / railing */',
 ' float sid=0.985+0.015*sin(wp.y*47.0); /* v166 trim no soft bands */c=col*sid*(0.20+0.85*dif)+vec3(1.0,0.62,0.38)*spec*0.10;',
 ' c+=vec3(1.0,0.5,0.26)*pow(max(dot(N,normalize(vec3(0.8,0.25,0.4))),0.0),2.0)*0.14;',
@@ -4898,7 +4899,7 @@ var FS=[
 ' c+=vec3(1.0,0.38,0.12)*pow(1.0-abs(vuv.y-0.5)*2.0,2.0)*0.10;',
 ' float frame=smoothstep(0.0,0.045,vuv.x)*smoothstep(1.0,0.955,vuv.x)*smoothstep(0.0,0.03,vuv.y)*smoothstep(1.0,0.97,vuv.y);c=mix(vec3(0.03,0.02,0.014),c,frame);',
 '}else if(mode==5){ /* moon */',
-' float n=fbm(vuv*9.0);c=vec3(1.05,1.04,0.98)*(0.82+0.26*n)*(0.62+0.55*dif)+vec3(0.9)*fres*0.35;',
+' float n=fbm(vuv*9.0);c=vec3(1.38,1.35,1.25)*(0.90+0.16*n)*(0.80+0.40*dif)+vec3(0.95)*fres*0.30; /* v173 bright white moon f36 */',
 '}else if(mode==6){ /* textured billboard (person / crowd) */',
 ' vec4 t=texture2D(tex,vuv);c=t.rgb;a=t.a*alpha;if(a<0.02)discard;',
 '}else if(mode==7){ /* soft fog / glow sprite */',
@@ -4921,24 +4922,24 @@ var FS=[
 ' c+=vec3(1.0,0.42,0.16)*(exp(-pow((wp.x-0.68)*2.4,2.0))+exp(-pow((wp.x-1.30)*2.4,2.0)))*exp(-abs(wp.y+0.55)*1.25)*0.32; /* v171 window light spill pools read on wall */',
 ' c+=vec3(0.85,0.55,0.34)*fres*0.05;',
 '}else if(mode==11){ /* v154 billowing flame cloud: domain-warped fbm rising */',
-' vec2 fp=vuv;float warp=fbm(vec2(fp.x*2.6,fp.y*1.8-time*0.22));fp.x+=sin(fp.y*5.2-time*1.35+warp*4.5)*0.05*fp.y;fp.x+=(fbm(vec2(fp.y*3.0-time*0.5,fp.x*2.0))-0.5)*0.10*fp.y; /* v163 curl/roll sideways as it rises */',
-' float roll=fbm(vec2(fp.x*2.2-time*0.16,fp.y*1.4-time*0.30));float body=fbm(vec2(fp.x*2.3+warp*1.9+(roll-0.5)*1.6,fp.y*2.5-time*0.42+warp*1.2)); /* v169 wider bright cloud cores */ /* v163 billow roll */',
-' float body2=fbm(vec2(fp.x*6.5-warp*2.4,fp.y*4.6-time*0.66));',
-' float horiz=pow(1.0-smoothstep(0.05,0.50,abs(fp.x-0.5)),1.35); /* v167 tongues diffuse wide, no plane edge */float tongue=fbm(vec2(fp.x*3.6+warp*2.2,fp.y*2.2-time*0.70)); /* v169 wide billows, no vertical tongue columns */',
-' float topEdge=0.30+0.62*fbm(vec2(fp.x*3.1+warp*2.4,time*0.16)); /* v171 tongue tops stagger high/low, no even fire wall */float vert=smoothstep(0.0,0.34,fp.y)*(1.0-smoothstep(topEdge,topEdge+0.58,fp.y+(body-0.5)*0.80)); /* v167 base+top dissolve long */ /* v163 uneven rolling flame tops, no flat curtain */',
-' float col1=fbm(vec2(fp.x*3.2+warp*2.6,fp.y*2.4-time*0.55));float rollD=fbm(vec2(fp.x*1.7-time*0.10,fp.y*1.25-time*0.20));float gaps=(0.22+0.78*smoothstep(0.32,0.88,col1))*(0.38+0.62*smoothstep(0.30,0.80,rollD)); /* v171 big left/right rolling dark masses cut the flame, not uniform */ /* v169 gaps are soft blobs, never pillar seams */ /* v167 seams shallower, tongues melt together */',
-' float fl=clamp((body*0.62+body2*0.38+tongue*0.40-0.47)*2.35,0.0,1.0)*horiz*vert*gaps; /* v167 softer threshold, diffuse body */ /* v162 */',
-' c=mix(vec3(0.20,0.016,0.004),vec3(0.92,0.23,0.026),smoothstep(0.05,0.55,fl)); /* v162 darker fire base */',
-' c=mix(c,vec3(1.08,0.60,0.17),smoothstep(0.42,0.84,fl)); /* v168 amber core wider, less yellow */',
-' c=mix(c,vec3(1.22,0.74,0.30),smoothstep(0.66,0.98,fl)*0.72); /* v169 amber core, no pale-yellow pillars */ /* v168 broad amber-white core like f33, not narrow yellow column */',
-' c*=0.42+0.58*smoothstep(0.22,0.82,col1);c=mix(c,vec3(0.13,0.010,0.003),max(smoothstep(0.55,0.18,col1),smoothstep(0.52,0.20,rollD))*smoothstep(0.18,0.72,fp.y)*0.68); /* v171 deep smoke shadows roll left+right through flame like f33 */c*=col;a=alpha*fl;',
+' vec2 fp=vuv;float warp=fbm(vec2(fp.x*2.6,fp.y*1.8-time*0.22));fp.x+=sin(fp.y*5.2-time*1.9+warp*5.2)*0.075*fp.y; /* v179 stronger rolling curl */fp.x+=(fbm(vec2(fp.y*3.0-time*0.5,fp.x*2.0))-0.5)*0.10*fp.y; /* v163 curl/roll sideways as it rises */',
+' float roll=fbm(vec2(fp.x*1.9-time*0.24,fp.y*1.2-time*0.42)); /* v183 rolls faster */ /* v179 billow rolls faster */float body=fbm(vec2(fp.x*2.0+warp*1.6+(roll-0.5)*1.3,fp.y*2.1-time*0.30+warp*1.0)); /* v172 slower billow, smoother */ /* v169 wider bright cloud cores */ /* v163 billow roll */',
+' float body2=fbm(vec2(fp.x*4.1-warp*2.0,fp.y*3.0-time*0.44));float grain=fbm(vec2(fp.x*11.0-warp*3.0,fp.y*8.0-time*0.9));float grain2=noise(vec2(fp.x*27.0+warp*5.0,fp.y*19.0-time*1.25));float spark=smoothstep(0.76,0.97,noise(vec2(fp.x*46.0,fp.y*34.0-time*1.7)));float gran=noise(vec2(fp.x*34.0+warp*6.0,fp.y*26.0-time*1.4));float gran2=fbm(vec2(fp.x*12.0-warp*4.0,fp.y*9.0-time*0.8));float fleck=smoothstep(0.80,0.98,noise(vec2(fp.x*30.0-warp*5.0,fp.y*23.0-time*1.1))); /* v185 core granules de-lava: freq halved, soft billow mottle not molten cauliflower */',
+' float horiz=pow(1.0-smoothstep(0.05,0.50,abs(fp.x-0.5)),1.35);float tongue=fbm(vec2(fp.x*6.8+warp*2.8,fp.y*1.9-time*1.30));float tongueB=fbm(vec2(fp.x*11.0-warp*3.6,fp.y*3.0-time*1.80)); /* v185 tongues narrower+faster licking rise */ /* v184 upper tongues: narrower x-freq + fast licking layer, still billow not pillars */',
+' float topEdge=0.14+1.02*fbm(vec2(fp.x*4.2+warp*2.6,time*0.22)); /* v185 tongue tips stagger wider+higher */ /* v184 tongue tops reach higher, stagger wider */ /* v171 tongue tops stagger high/low, no even fire wall */float baseEdge=-0.10+0.42*fbm(vec2(fp.x*3.4+warp*2.6,time*0.13))+0.22*fbm(vec2(fp.x*9.0,7.3)); /* v181 base edge wander doubled */float vert=smoothstep(baseEdge,baseEdge+0.82,fp.y) /* v181 horizon: even longer ragged bottom dissolve, flame melts into field */ /* v177e bottom dissolve ragged but flame still reaches ground, no gap strip */ /* v177 flame bottom edge noise-dissolved, no straight horizon cut */*(1.0-smoothstep(topEdge,topEdge+0.40,fp.y+(body-0.5)*0.80)); /* v184 shorter top dissolve, tongue tips defined */ /* v167 base+top dissolve long */ /* v163 uneven rolling flame tops, no flat curtain */',
+' float col1=fbm(vec2(fp.x*3.2+warp*2.6,fp.y*2.4-time*0.55));float rollD=fbm(vec2(fp.x*1.7-time*0.10,fp.y*1.25-time*0.20));float gaps=(0.08+0.92*smoothstep(0.32,0.88,col1)) /* v178 dark pockets cut flame */*(0.38+0.62*smoothstep(0.30,0.80,rollD)); /* v171 big left/right rolling dark masses cut the flame, not uniform */ /* v169 gaps are soft blobs, never pillar seams */ /* v167 seams shallower, tongues melt together */',
+' float fl=smoothstep(0.16,0.84,body*0.60+body2*0.30+tongue*0.38) /* v178 flame body actually reaches yellow core */*horiz*vert*gaps*(0.76+0.36*grain)*(0.88+0.20*grain2) /* v185 grain contrast down, diffuse cloud not lava rock */*mix(1.0,0.16+1.30*smoothstep(0.26,0.80,tongue*0.60+tongueB*0.58),smoothstep(0.40,0.76,fp.y)) /* v185 upper flame licks in separated tongues, dark gaps between */; /* v184 upper flame split into licking tongues with dark gaps between */ /* v174 grain breaks smooth ellipse into layered particles */ /* v173 carved flame, contrast up */ /* v172 soft smoothstep threshold, no banded flame edge */ /* v167 softer threshold, diffuse body */ /* v162 */',
+' float coreBoost=smoothstep(1.05,1.35,col.g);float coreRag=fbm(vec2(fp.x*3.4-warp*2.2,fp.y*2.9-time*0.40));float coreRag2=fbm(vec2(fp.x*6.5+warp*3.0,fp.y*5.2-time*0.60)); /* v185 core edge raggedness lower freq, no cauliflower rim */vec2 cp=vec2(fp.x-0.5+(coreRag-0.5)*0.17,fp.y-0.45+(body2-0.5)*0.14);float coreOval=pow(max(0.0,1.0-pow(cp.x*(2.05+1.05*(coreRag-0.5)),2.0)-pow(cp.y*(2.75+1.10*(coreRag2-0.5)),2.0)),1.05) /* v186 heart wider+flatter oval like f36, edge more ragged */*(0.42+0.85*coreRag)*(0.80+0.28*grain+0.20*gran2)*(0.90+0.18*gran) /* v185 heart smaller like f36 oval, granules barely modulate */ /* v184 taller heart, granules eat+feed it */*(0.76+0.46*smoothstep(0.25,0.85,tongue)); /* v183 ragged heart: centre wander + radius noise + grain eat the ellipse, no sunrise oval */fl=mix(fl,max(fl,coreOval*1.12),coreBoost); /* v183 smooth horiz*vert oval term removed */ /* v179c core layers (green tint>1) keep stable oval heart, noise gaps cannot extinguish it */c=mix(vec3(0.11,0.004,0.001),vec3(0.74,0.052,0.006),smoothstep(0.04,0.62,fl)); /* v180 deep-red outer/mid flame dominates */ /* v173 deep-red outer flame */ /* v162 darker fire base */',
+' c=mix(c,vec3(1.18,0.42,0.06),smoothstep(0.62,0.90,fl)); /* v181 orange pushed into low core only */ /* v179 orange mid earlier */ /* v173 saturated orange mid */ /* v168 amber core wider, less yellow */',
+' c=mix(c,vec3(1.78,1.02,0.30),smoothstep(0.78,0.99,fl));float coreZone=smoothstep(0.62,0.92,fl)*coreBoost;c*=1.0+coreZone*((gran-0.5)*0.18+(gran2-0.5)*0.22);float coreLayer=fbm(vec2(fp.x*2.6-warp*1.8,fp.y*4.6-time*0.55));float coreLayer2=fbm(vec2(fp.x*5.2+warp*2.4,fp.y*7.5-time*0.85));c=mix(c,vec3(1.05,0.34,0.035),coreZone*smoothstep(0.55,0.92,coreLayer)*0.30 /* v186b layer gentler, heart stays bright */);c=mix(c,vec3(1.95,1.28,0.55),coreZone*smoothstep(0.58,0.95,coreLayer2)*0.45);c*=1.0-coreZone*0.10*smoothstep(0.45,0.05,coreLayer); /* v186 core interior layered billow strata, no flat sun disc */c=mix(c,vec3(0.85,0.30,0.030),coreZone*fleck*0.14);c+=vec3(1.10,0.55,0.14)*coreZone*smoothstep(0.88,0.99,gran)*0.22; /* v185 saturated yellow heart, granule contrast quartered, no lava */ /* v184b granules softened, was lava-crack band */ /* v184 heart interior: bright granules + dark flecks, granular not airbrushed */ /* v179 yellow-white core actually ignites like f36 */ /* v173 yellow-white bright core f36 */ /* v172 bright yellow-white core oval like f36 */ /* v169 amber core, no pale-yellow pillars */ /* v168 broad amber-white core like f33, not narrow yellow column */',
+' float pocket=max(smoothstep(0.55,0.18,col1),smoothstep(0.52,0.20,rollD))*smoothstep(0.18,0.72,fp.y)*(1.0-smoothstep(0.50,0.85,fl)); /* v179 rolling dark pockets roll around core, never eat it */c*=mix(0.42+0.58*smoothstep(0.22,0.82,col1),1.0,smoothstep(0.52,0.88,fl));c=mix(c,vec3(0.13,0.010,0.003),pocket*0.80); /* v173 darker rolling pockets */ /* v171 deep smoke shadows roll left+right through flame like f33 */float upperRed=smoothstep(0.30,0.68,fp.y+(body-0.5)*0.26); /* v184b */ /* v184 red zone starts higher, orange tongues survive mid-flame */c=mix(c,vec3(0.52,0.021,0.003)*(0.07+2.15*pow(rollD,1.7)*(0.42+0.90*body)+0.50*fl)*(0.45+1.15*smoothstep(0.25,0.85,tongue)),upperRed*0.93*(1.0-coreBoost*0.96) /* v184 upper tongues bright/dark by tongue noise, core exempt */ /* v182 core heart exempt from upper-red kill: was strangling yellow core to dim amber */); /* v181 upper flame PURE deep red, orange/brown/yellow cannot survive above core */c+=vec3(1.25,0.62,0.20)*spark*fl*0.45*(1.0-upperRed*0.94);c*=col;a=alpha*pow(fl,1.30)*1.35*mix(1.0,0.20+0.88*rollD,upperRed) /* v183b */; /* v183 upper alpha rolls with the masses */ /* v178 flame contrast, no orange gradient wall */', /* v174 ember sparkles */
 '}else if(mode==12){ /* v162 textured smoke: fbm alpha, true color (peach OVO / dark toronto) */',
 ' vec2 sp=vuv;float sw=fbm(vec2(sp.x*2.2,sp.y*1.7-time*0.06));',
 ' float sb=fbm(vec2(sp.x*3.1+sw*2.2,sp.y*2.6-time*0.10+sw*1.4));',
 ' float sb2=fbm(vec2(sp.x*6.8-sw*2.6,sp.y*5.2-time*0.16));',
-' float topCut=0.46+(sw-0.5)*0.38+(sb2-0.5)*0.22;float leftCut=(fbm(vec2(sp.y*2.6-time*0.05,sw*3.0))-0.5)*0.44;float rightCut=0.98-(fbm(vec2(sp.y*3.1+time*0.04,sw*2.6+5.0))-0.5)*0.52;float edge=smoothstep(leftCut,leftCut+0.68,sp.x)*smoothstep(rightCut,rightCut-0.62,sp.x) /* v171 right smoke edge ragged dissolve, no straight cut */*smoothstep(0.0,0.30,sp.y)*smoothstep(1.0,topCut,sp.y);edge*=edge; /* v169 left edge noise-broken + wide fade, no straight cut over house */ /* v163 smoke top edge noise-broken, no straight clip line */',
-' float dens=smoothstep(0.18,0.92,sb*0.72+sb2*0.42)*edge;dens*=1.0-0.55*smoothstep(0.62,1.0,sp.y); /* v166 soft density, no stepped contour wedge */',
-' c=col*(0.40+0.62*sb+0.22*sb2);c=mix(c,col*vec3(0.42,0.30,0.34),smoothstep(0.62,0.20,sb)*0.55);c+=col*vec3(0.30,0.16,0.06)*smoothstep(0.68,0.95,sb2); /* v170 smoke has lit crests + mauve shadow pockets, not flat peach blob */ /* v167 deeper */a=alpha*dens*0.88; /* v167 peach stays peach, not blown white */ /* v166 luminous haze over lit windows, never darker than window */',
+' float topCut=0.46+(sw-0.5)*0.38+(sb2-0.5)*0.22;float leftCut=(fbm(vec2(sp.y*2.6-time*0.05,sw*3.0))-0.5)*0.88; /* v174 smoke left edge more ragged over side wall */ /* v173 ragged left edge */float rightCut=0.98-(fbm(vec2(sp.y*3.1+time*0.04,sw*2.6+5.0))-0.5)*0.52;float edge=smoothstep(leftCut,leftCut+0.80,sp.x) /* v176 left dissolve narrower, density can actually build */ /* v174 wider dissolve */ /* v173b */ /* v173 smoke left edge wider dissolve */*smoothstep(rightCut,rightCut-0.62,sp.x) /* v171 right smoke edge ragged dissolve, no straight cut */*smoothstep(0.0,0.30,sp.y)*smoothstep(1.0,topCut,sp.y);edge=pow(edge,0.78); /* v176b */ /* v176 edge curve lifted: was edge^2 crushing mid-density to nothing */ /* v169 left edge noise-broken */ /* v163 smoke top edge noise-broken, no straight clip line */',
+' float dens=pow(smoothstep(0.04,0.80,sb*0.74+sb2*0.44),0.60)*edge; /* v176b curve kept, exponent eased after screenshot: was solid peach wall */ /* v176 DENSITY CURVE: sqrt lift, mid-tones finally accumulate instead of washing out */dens*=1.0-0.42*smoothstep(0.66,1.0,sp.y);float lum=max(col.r,col.g);float gain=mix(1.0,1.32,smoothstep(0.08,0.75,lum)); /* v176b gain eased, windows glow through like f38 */ /* v176 bright peach smoke gains density, dark toronto smoke untouched */',
+' c=col*(0.40+0.62*sb+0.22*sb2)*(0.86+0.32*dens*smoothstep(0.08,0.75,lum)); /* v176 dense peach core glows warmer */c=mix(c,col*vec3(0.42,0.30,0.34),smoothstep(0.62,0.20,sb)*0.55);c+=col*vec3(0.30,0.16,0.06)*smoothstep(0.68,0.95,sb2); /* v170 smoke has lit crests + mauve shadow pockets, not flat peach blob */ /* v167 deeper */a=min(alpha*dens*gain,0.96); /* v176 density gain applied, clamped below solid */ /* v167 peach stays peach, not blown white */ /* v166 luminous haze over lit windows, never darker than window */',
 '}else if(mode==8){ /* laser core */',
 ' c=col*1.9;a=alpha;',
 '}',
@@ -5002,6 +5003,27 @@ function box(){var v=[],F=[[[0,0,1],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,
  F.forEach(function(f){quad(v,f[1],f[2],f[3],f[4],f[0])});return mesh(v)}
 function plane(){var v=[];quad(v,[-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0],[0,0,1]);return mesh(v)}
 function ground(){var v=[];quad(v,[-.5,0,.5],[.5,0,.5],[.5,0,-.5],[-.5,0,-.5],[0,1,0]);return mesh(v)}
+function fieldGround(){ /* v182 subdivided field: real geometric undulation breaks the straight horizon (Toronto transform baked: world x=34*u, z=-9+42*v, base y=-1.72) */
+ function sstep(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+ function H(wx,wz){
+  var ridgeEnv=Math.exp(-Math.pow((wz+2.18+0.38*Math.sin(wx*0.79+1.1)+0.16*Math.sin(wx*2.17))/0.88,2)); /* v182b crest depth wanders with x */
+  var ridgeVar=0.52+0.34*Math.sin(wx*1.32+Math.sin(wx*0.47)*2.2)+0.24*Math.sin(wx*3.07+1.7)+0.17*Math.sin(wx*7.9+Math.sin(wx*2.3)*3.0)+0.10*Math.sin(wx*13.7+0.9); /* v182b high-freq crest jaggedness, no smooth dune */
+  var centre=0.36+0.64*sstep(0.35,1.9,Math.abs(wx)); /* dip at figure clearing so core/feet stay readable */
+  var ridge=0.05*ridgeEnv /* v186b crest nearly flat, no silhouette band */ /* v186 ridge lower still */ /* v185 ridge lower, dark horizon band softens */*Math.max(0.06,ridgeVar)*centre; /* v182b amplitude down after screenshot: was desert dune */ /* crest height varies with x: silhouette vs flame is ragged, no ruler line */
+  var farRise=0.20*sstep(-3.0,-7.5,wz)*(0.55+0.45*Math.sin(wx*0.83+1.2)); /* ground rises into flame behind, no flat strip */
+  var roll=0.055*(0.5+0.5*Math.sin(wx*0.62+wz*1.18+Math.sin(wx*0.23)*2.0))*sstep(-3.2,0.5,wz);
+  var mound=0.085*Math.exp(-Math.pow((wz-0.35)/1.7,2))*(0.5+0.5*Math.sin(wx*0.91+2.4+Math.sin(wz*0.8)*1.6));
+  var micro=0.022*Math.sin(wx*4.7+wz*6.1)*Math.sin(wx*2.9-wz*3.7);
+  return Math.max(0,ridge+farRise+roll+mound+micro-0.015)}
+ var NX=120,NZ=84,v=[],e=0.06;
+ function vert(u,w){var wx=u*34,wz=-9+w*42,h=H(wx,wz);
+  var dhx=(H(wx+e,wz)-H(wx-e,wz))/(2*e),dhz=(H(wx,wz+e)-H(wx,wz-e))/(2*e);
+  return[u,h,w,-dhx/34,1,-dhz/42,u+0.5,w+0.5]} /* normal pre-divided by model scale (34,1,42) */
+ for(var j=0;j<NZ;j++)for(var i=0;i<NX;i++){
+  var u0=-0.5+i/NX,u1=-0.5+(i+1)/NX,w0=-0.5+j/NZ,w1=-0.5+(j+1)/NZ;
+  var A=vert(u0,w1),B=vert(u1,w1),C=vert(u1,w0),D=vert(u0,w0);
+  [A,B,C,A,C,D].forEach(function(q){v.push(q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7])})}
+ return mesh(v)}
 function cone(seg){var v=[];for(var j=0;j<seg;j++){var a0=j/seg*Math.PI*2,a1=(j+1)/seg*Math.PI*2;
  var top0=[Math.cos(a0)*.30,.5,Math.sin(a0)*.30],top1=[Math.cos(a1)*.30,.5,Math.sin(a1)*.30];
  var bot0=[Math.cos(a0),-.5,Math.sin(a0)],bot1=[Math.cos(a1),-.5,Math.sin(a1)];
@@ -5014,7 +5036,7 @@ function prism(){var v=[]; // roof: ridge along z
  quad(v,D,A,C,F,norm([-0.7,0.7,0]));quad(v,B,E,F,C,norm([0.7,0.7,0]));
  quad(v,A,D,E,B,[0,-1,0]);return mesh(v)}
 function grassField(){var v=[],sd=11;function R(){sd=(sd*16807)%2147483647;return(sd-1)/2147483646}
- for(var i=0;i<3200;i++){var x=(R()-.5)*15,z=-4.6+Math.pow(R(),1.95)*5.0,h=.10+R()*.20,w=.007+R()*.010,lean=(R()-.5)*.22;
+ for(var i=0;i<5600;i++){var x=(R()-.5)*15,z=-4.6+Math.pow(R(),1.70)*5.0,h=.24+R()*.52 /* v183 taller */,w=.010+R()*.016 /* v183 finer blades */,lean=(R()-.5)*.38; /* v176 wider blades read at 390px */
   var y0=-1.72+Math.max(0,(z+1.6))*.015;
   var a=[x-w,y0,z],b=[x+w,y0,z],c=[x+lean,y0+h,z];
   [[a,0,0],[b,1,0],[c,.5,1]].forEach(function(q){v.push(q[0][0],q[0][1],q[0][2],0,1,0,q[1],q[2])})}
@@ -5024,7 +5046,7 @@ function roofSlopes(){var v=[];
  quad(v,D,A,C,F,norm([-0.7,0.7,0]));quad(v,B,E,F,C,norm([0.7,0.7,0]));return mesh(v)}
 function gable(){var v=[];var A=[-.5,0,.5],B=[.5,0,.5],C=[0,.5,.5];
  [[A,0,0],[B,1,0],[C,.5,1]].forEach(function(q){v.push(q[0][0],q[0][1],q[0][2],0,0,1,q[1],q[2])});return mesh(v)}
-var GEO={sphere:sphere(48,32),box:box(),plane:plane(),ground:ground(),cone:cone(48),prism:prism(),grass:grassField(),roof:roofSlopes(),gable:gable()};
+var GEO={sphere:sphere(48,32),box:box(),plane:plane(),ground:ground(),field:fieldGround(),cone:cone(48),prism:prism(),grass:grassField(),roof:roofSlopes(),gable:gable()};
 /* ---------- textures (person / crowd / soft dot) ---------- */
 function texFrom(c){var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
@@ -5106,10 +5128,10 @@ function points(gen,n){var d=[];for(var i=0;i<n;i++){var p=gen(i);d.push(p[0],p[
 var PTS={
  stars:points(function(){var a=SR()*6.28,e=SR()*1.15,r=26;return[Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r*.62-1,-Math.abs(Math.sin(a))*r*.7-6,.5+SR()]},420),
  seaLive:points(function(){var a=(SR()-.5)*2.5,r=4.6+SR()*3.4;return[Math.sin(a)*r,-2.75+Math.pow(SR(),1.5)*1.15+Math.abs(a)*.35,Math.cos(a)*r-3.4,.55+SR()*1.15]},3400),
- seaTor:points(function(){var cl=SR()<.62?(SR()<.5?-3.6:3.4):0;var x=cl+(SR()-.5)*(cl?6.8:16);return[x,-0.88+Math.pow(SR(),1.65)*(1.28+0.34*Math.sin(x*0.9+1.7)+0.18*Math.sin(x*2.3)),-4.4-SR()*2.6,.45+Math.pow(SR(),2.4)*1.35]},1500),
+ seaTor:points(function(){var cl=SR()<.55?(SR()<.5?-3.4:3.2):0;var x=cl+(SR()-.5)*(cl?7.4:15);return[x,-0.62+Math.pow(SR(),1.25)*(2.05+0.30*Math.sin(x*0.9+1.7)+0.16*Math.sin(x*2.3)),-4.2-SR()*2.4,.55+Math.pow(SR(),2.0)*1.5]},5600) /* v177 dense light sea filling stands like f36 */,
  seaOvo:points(function(){var a=(SR()-.5)*2.3,r=4.2+SR()*2.6;return[Math.sin(a)*r,-2.05+Math.pow(SR(),1.5)*.7+Math.abs(a)*.3,Math.cos(a)*r-5.4,.45+SR()*.8]},3000),
  smoke:points(function(){return[2.1+SR()*1.5,-1.9+SR()*.5,-1.6-SR()*.8,2.6+SR()*3.4]},260),
- embers:points(function(){return[(SR()-.5)*6.5,-1.75+SR()*.3,-2.9+SR()*1.1,.4+SR()*.9]},520),
+ embers:points(function(){return[(SR()-.5)*6.5,-1.75+SR()*.3,-2.9+SR()*1.1,.4+SR()*.9]},920), /* v174 more rising embers */
  dust:points(function(){var y=SR();return[(SR()-.5)*(1.1+y*3.4),2.7-y*3.5,-1+(SR()-.5)*(1+y*2),.4+SR()*.7]},700)
 };
 /* ---------- FBO bloom ---------- */
@@ -5204,15 +5226,15 @@ function sceneLive(t){
  draw(GEO.sphere,mul(tr(0,-2.62,-1.35),sc(2.14,1.34,2.14)),0,[1,1,1],1);
  // beam cone (volumetric)
  gl.disable(gl.CULL_FACE);
- draw(GEO.cone,mul(tr(0,0.72,-1.25),sc(2.02,3.55,2.02)),1,[0.92,0.13,0.13],0.13,null,true);
+ draw(GEO.cone,mul(tr(0,0.72,-1.25),sc(2.02,3.55,2.02)),1,[0.92,0.13,0.13],0.10,null,true);
  draw(GEO.cone,mul(tr(0,0.72,-1.25),sc(1.36,3.55,1.36)),1,[0.98,0.24,0.18],0.11,null,true);
  // laser wings
  [-1,1].forEach(function(s){
   var ang=s*1.18,len=5.6;
   var m=mul(tr(s*2.9,1.55,-1.3),mul(rotZ(ang),sc(0.010,len,0.010)));
   draw(GEO.box,m,8,[1.0,0.12,0.14],0.65,null,true);
-  var m2=mul(tr(s*2.9,1.55,-1.3),mul(rotZ(ang),sc(0.055,len,0.055)));
-  draw(GEO.box,m2,8,[0.85,0.06,0.08],0.09,null,true);
+  var m2=mul(tr(s*2.9,1.55,-1.3),mul(rotZ(ang),sc(0.07,len,0.07)));
+  draw(GEO.box,m2,8,[0.90,0.08,0.10],0.10,null,true); /* v178 laser wings glow */
   var m3=mul(tr(s*2.9,1.30,-1.3),mul(rotZ(ang+0.10*s),sc(0.006,len*0.82,0.006)));
   draw(GEO.box,m3,8,[1.0,0.16,0.16],0.4,null,true);
  });
@@ -5235,8 +5257,9 @@ function sceneToronto(t){
  fogCol=[0.020,0.018,0.030];fogDen=0.030;
  drawPts(PTS.stars,[0.86,0.88,0.92],2.2,.85,0,true);
  // moon + halo
- draw(GEO.sphere,mul(tr(1.95,2.72,-7.5),sc(.185,.185,.185)),5,[1,1,1],1);
- billboard(1.95,2.72,-7.4,1.25,1.25,TEX.soft,.34,true,[0.90,0.92,0.96]);
+ draw(GEO.sphere,mul(tr(1.95,2.72,-7.5),sc(.162,.162,.162)),5,[1,1,1],1); /* v173 smaller moon */
+ billboard(1.95,2.72,-7.4,0.82,0.82,TEX.soft,.46,true,[0.92,0.94,0.98]); /* v173 tight halo */
+ billboard(1.95,2.72,-7.35,0.40,0.40,TEX.soft,.55,true,[1.05,1.04,1.0]); /* v173 moon core glow */
  billboard(0,2.6,-7.6,13,3.2,TEX.soft,.10,true,[0.42,0.48,0.62]);
  // bird crossing moon
  var bt=(t%14)/14;
@@ -5262,42 +5285,45 @@ function sceneToronto(t){
    draw(GEO.box,mul(tr(x+(hr-.5)*.22,y+.20+hr*.14,-5.15-i*1.15-(hr-.5)*.6),sc(.022,.30+hr*.26,.022)),3,[0.010,0.011,0.016],.6); /* v164 */
   }
  });
- drawPts(PTS.seaTor,[0.98,0.92,0.84],2.5,.78,0,true);
+ drawPts(PTS.seaTor,[1.0,0.96,0.90],1.55,.68,0,true); /* v178 sea finer */ /* v177b fine dense sea, not snow */ /* v177 brighter denser sea */
  smokeBillboard(0,0.55,-4.45,17,1.5,.13,[0.030,0.020,0.030]); /* v164 less lid over stand */
- billboard(0,0.72,-4.55,17,1.9,TEX.soft,.10,true,[0.34,0.24,0.26]);
- billboard(0,0.18,-4.35,17,1.3,TEX.soft,.13,true,[0.42,0.20,0.14]);
+ billboard(0,0.72,-4.55,17,1.9,TEX.soft,.055,true,[0.26,0.020,0.012]); /* v181 upper wash pure deep red */
+ billboard(0,0.18,-4.35,17,1.3,TEX.soft,.07,true,[0.34,0.028,0.008]); /* v181 */
  // fire ground + 3D wheat blades (parallax layers)
- draw(GEO.ground,mul(tr(0,-1.72,-1.6),sc(19,1,11)),2,[1,1,1],1);
+ draw(GEO.field,mul(tr(0,-1.72,-9.0),sc(34,1,42)),2,[1,1,1],1); /* v182 undulating field geometry: ridge crest occludes flame base unevenly, horizon line broken by geometry not just shading */ /* v176c far edge z=-30 */
  gl.disable(gl.CULL_FACE);
- draw(GEO.grass,mul(tr(0,0,0),sc(1,1,1)),2,[1,1,1],.15); /* v171 fine dark grass shadow, no orange strip */ /* v163 foreground blades dimmer */ /* v161 foreground less bright carpet */
- billboard(0,-0.85,-3.6,11,1.7,TEX.soft,.15,true,[0.82,0.24,0.07]);
- flameBillboard(0,-0.72,-3.30,10.2,4.4,.34,[0.52,0.10,0.05]); /* v171 less wash */ /* v168 deep-red outer flame halo */
- flameBillboard(0,-0.85,-2.95,8.0,3.6,.48); /* v168 main cloud wider */
- flameBillboard(-2.3,-1.18,-2.55,5.6,2.5,.19); /* v168 side tongues dissolve into cloud, no distinct yellow columns */
- flameBillboard(2.4,-1.22,-2.6,5.4,2.4,.17); /* v168 */
- flameBillboard(0,-1.02,-2.2,6.4,2.4,.68); /* v169 core wider, merges side clouds */ /* v168 wide low core behind figure, f33 oval glow */
- flameBillboard(-1.15,-0.88,-2.75,5.2,2.6,.34); /* v169 was narrow tall pillar */
- flameBillboard(1.25,-0.92,-2.8,5.0,2.5,.32); /* v169 was narrow tall pillar */
- flameBillboard(0,-0.45,-3.15,5.2,3.6,.30);
- flameBillboard(-1.6,0.0,-3.3,5.0,2.2,.13); /* v167 upper haze */ /* v166 upper cloud faint */
- flameBillboard(1.7,-0.05,-3.35,4.8,2.1,.12); /* v167 */
- drawPts(PTS.embers,[1.0,0.55,0.20],2.6,.85,2.6,true);
- smokeTex(-2.9,-0.35,-2.35,6.4,2.4,.82,[0.045,0.010,0.007]); /* v169 deep-red side darkening like f33 */ /* v162 */
- smokeTex(3.0,-0.40,-2.4,6.2,2.3,.80,[0.045,0.010,0.007]); /* v169 */
- smokeTex(-1.2,0.02,-2.5,4.6,1.4,.55,[0.06,0.012,0.008]);
- smokeTex(-1.85,-0.72,-2.15,4.8,2.0,.62,[0.055,0.010,0.006]); /* v170 dark roll over left mid-flame */
- smokeTex(1.95,-0.78,-2.18,4.6,1.9,.60,[0.055,0.010,0.006]); /* v170 dark roll over right mid-flame */
- smokeTex(1.5,-0.05,-2.55,4.2,1.3,.52,[0.06,0.012,0.008]);
- smokeBillboard(-2.6,-1.55,-2.05,7.5,1.3,.34, /* v170b break foreground horizon line */[0.10,0.018,0.008]); /* v167 front dark layer thinned, no straight cut */ /* v166 dark smoke breaks straight flame base */
- smokeBillboard(2.7,-1.58,-2.0,7.0,1.2,.32, /* v170b */[0.10,0.018,0.008]); /* v167 */
- billboard(0,-1.05,-2.35,6.2,3.0,TEX.soft,.26,true,[1.02,0.44,0.10]); /* v171 soft wash down, tongues read */ /* v171 core glow narrower behind figure */ /* v168 core glow enlarged to f33 width */
- smokeBillboard(0,-0.88,-3.3,14,1.9,.38,[0.15,0.028,0.010]);
- smokeBillboard(0,-1.28,-2.9,13,1.1,.30,[0.13,0.024,0.008]);
+ draw(GEO.grass,mul(tr(0,0,0),sc(1,1,1)),2,[1,1,1],.10);draw(GEO.grass,mul(tr(0.35,0.02,-0.95),sc(1.18,1.12,1.18)),2,[1,1,1],.09);draw(GEO.grass,mul(tr(-0.5,-0.03,0.85),sc(0.9,0.82,0.9)),2,[1,1,1],.10);draw(GEO.grass,mul(tr(0.7,-0.06,1.55),sc(1.35,1.05,1.35)),2,[1,1,1],.08); /* v186 foreground blade geometry halved, mottled field carries */ /* v185 foreground blade streaks down, mottled field carries */ /* v184 blade geometry alpha down, mottled ground carries */ /* v183 foreground blade layers denser */draw(GEO.grass,mul(tr(-1.1,0.04,-1.7),sc(1.5,1.25,1.5)),2,[1,1,1],.36) /* v186 */ /* v180 horizon grass wall denser */;draw(GEO.grass,mul(tr(0.9,0.02,-2.3),sc(1.7,1.4,1.7)),2,[1,1,1],.34);draw(GEO.grass,mul(tr(-2.2,0.08,-2.05),sc(1.9,1.9,1.9)),2,[1,1,1],.38);draw(GEO.grass,mul(tr(2.4,0.03,-1.85),sc(1.6,1.6,1.6)),2,[1,1,1],.36);draw(GEO.grass,mul(tr(0.1,0.10,-2.6),sc(2.1,2.0,2.1)),2,[1,1,1],.32); /* v186 horizon grass wall down, no dark band */ /* v185 horizon grass wall alpha down, band melts into fire */ /* v181b grass wall taller/denser */ /* v181 horizon grass wall tripled, staggered x/z/scale, straight edge buried in blades */ /* v175 near+far wheat layers straddle horizon, straight line broken by blades */ /* v174 three wheat depth layers break horizon */ /* v173b grass breaks horizon line */ /* v173 wheat silhouettes in red field */ /* v172 foreground wheat reads in red field */ /* v171 fine dark grass shadow, no orange strip */ /* v163 foreground blades dimmer */ /* v161 foreground less bright carpet */
+ billboard(0,-0.85,-3.6,11,1.7,TEX.soft,.055,true,[0.60,0.035,0.008]); /* v181b */
+ flameBillboard(0,-0.58,-3.30,10.6,4.9,.52,[0.66,0.075,0.028]); /* v173 deep-red outer halo stronger */ /* v171 less wash */ /* v168 deep-red outer flame halo */
+ flameBillboard(0,-0.98,-2.95,8.6,4.0,.60,[0.78,0.048,0.007]); /* v181b main cloud purer deep red, less orange wash */ /* v173b */ /* v173 */ /* v172 fire lower, fills lower half */ /* v168 main cloud wider */
+ flameBillboard(-2.3,-1.18,-2.55,5.6,2.5,.32,[0.88,0.13,0.030]); /* v173 red side tongues */ /* v168 side tongues dissolve into cloud, no distinct yellow columns */
+ flameBillboard(2.4,-1.22,-2.6,5.4,2.4,.30,[0.88,0.13,0.030]); /* v173 */ /* v168 */
+ flameBillboard(0,-1.20,-2.2,7.2,2.7,.70,[0.86,0.095,0.012]); /* v181b core surround lower+redder, orange band above core gone */ /* v178 core taller/brighter */ /* v173b flame core layer up */ /* v172 core oval lower+bigger */ /* v169 core wider, merges side clouds */ /* v168 wide low core behind figure, f33 oval glow */
+ flameBillboard(-0.95,-0.30,-2.62,3.4,4.4,.62,[0.98,0.17,0.02]); /* v185 licking tongues taller */ /* v184 tall tongues higher+stronger */ /* v181 tall tongue tint deep red, top cannot go orange */
+ flameBillboard(1.05,-0.38,-2.68,3.2,4.1,.58,[0.98,0.17,0.02]); /* v185 */ /* v184 */ /* v181 */
+ flameBillboard(-1.15,-0.76,-2.75,5.2,2.85,.34,[0.84,0.09,0.010]); /* v169 was narrow tall pillar */
+ flameBillboard(1.25,-1.02,-2.8,5.0,2.3,.32,[0.84,0.09,0.010]); /* v169 was narrow tall pillar */
+ flameBillboard(0,-0.25,-3.15,5.2,4.0,.50,[0.78,0.055,0.008]); /* v184 upper-mid billow taller */ /* v183 upper-mid billow stronger */ /* v181 upper-mid pure deep red */
+ flameBillboard(-1.6,0.28,-3.3,5.0,2.7,.40,[0.68,0.060,0.010]); /* v184 upper tongues reach into sea lights */ /* v183 */ /* v180 upper haze deep red */ /* v167 upper haze */ /* v166 upper cloud faint */
+ flameBillboard(1.7,0.22,-3.35,4.8,2.6,.38,[0.68,0.060,0.010]); /* v184 */ /* v183 */ /* v180 */ /* v167 */
+ drawPts(PTS.embers,[1.0,0.20,0.045],2.6,.42,2.6,true); /* v181 embers deep red, no orange confetti up top */ /* v174 */
+ smokeTex(-2.9,-0.35,-2.35,6.4,2.4,.58,[0.045,0.010,0.007]); /* v169 deep-red side darkening like f33 */ /* v162 */
+ smokeTex(3.0,-0.40,-2.4,6.2,2.3,.56,[0.045,0.010,0.007]); /* v169 */
+ smokeTex(-2.2,0.02,-2.5,4.2,1.4,.34,[0.06,0.012,0.008]); /* v179 smoke off center, core uncovered */
+ smokeTex(-2.75,-0.72,-2.15,4.4,2.0,.30,[0.055,0.010,0.006]); /* v179 side roll only */ /* v170 dark roll over left mid-flame */
+ smokeTex(2.85,-0.78,-2.18,4.2,1.9,.28,[0.055,0.010,0.006]); /* v179 side roll only */ /* v170 dark roll over right mid-flame */
+ smokeTex(2.4,-0.05,-2.55,3.8,1.3,.32,[0.06,0.012,0.008]); /* v179 smoke off center */
+ smokeTex(-2.2,-1.42,-1.72,6.6,1.9,.50,[0.13,0.020,0.007]);smokeTex(2.35,-1.66,-1.68,6.2,1.5,.48,[0.13,0.020,0.007]);smokeTex(-0.4,-1.86,-1.45,8.2,1.3,.28,[0.11,0.016,0.006]);smokeTex(1.1,-1.30,-1.90,5.4,1.15,.24,[0.12,0.018,0.006]); /* v180 horizon smoke staggered heights, no aligned band edge *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line */ /* v176b glow+ragged smoke across feet line, horizon dissolves into fire */ /* v175 ragged textured smoke eats the straight horizon at figure feet */smokeBillboard(-2.6,-1.38,-2.05,7.5,1.65,.28, /* v170b break foreground horizon line */[0.10,0.018,0.008]); /* v167 front dark layer thinned, no straight cut */ /* v166 dark smoke breaks straight flame base */
+ smokeBillboard(2.7,-1.64,-2.0,7.0,1.25,.26, /* v170b */[0.10,0.018,0.008]); /* v167 */
+ billboard(0,-1.18,-2.35,6.2,2.6,TEX.soft,.028,true,[0.88,0.20,0.04]); /* v181b amber wash down */ /* v173b */ /* v173 less amber wash, red reads */ /* v171 soft wash down, tongues read */ /* v171 core glow narrower behind figure */ /* v168 core glow enlarged to f33 width */
+ smokeBillboard(0,-0.88,-3.3,14,1.9,.16,[0.15,0.028,0.010]); /* v179 backdrop smoke no longer veils core */
+ smokeBillboard(0,-1.28,-2.9,13,1.1,.13,[0.13,0.024,0.008]); /* v179 */
  smokeBillboard(-3.4,-0.55,-3.15,7,1.5,.24,[0.10,0.018,0.008]);
  smokeBillboard(3.4,-0.60,-3.15,7,1.5,.24,[0.10,0.018,0.008]);
  billboard(0,-1.5,-2.05,1.9,1.0,TEX.soft,.26,true,[1.05,0.48,0.14]);
- person3d(0,-1.70,-1.55,0.90,t);
- billboard(0,-2.65,2.7,9.5,1.85,TEX.crowd,.93,false);
+ billboard(0,-1.48,-2.02,6.0,2.4,TEX.soft,.085,true,[1.50,0.88,0.34]);billboard(0,-1.78,-1.45,10.5,2.3,TEX.soft,.38,true,[0.82,0.24,0.045]); /* v186b spill raised over horizon */ /* v181c dome tangent dimmed, spill into field brighter: horizon contrast killed both sides */ /* v180 core glow spills over horizon into field */ /* v178 core glow tighter */ /* v177f core glow lifted+dimmed, no strip */ /* v177c core oval spills over horizon */ /* v176d core oval lower, glow spills over horizon into field like f36 */ /* v175 core oval wider toward f36 */ /* v174 dome wash down, granular flame reads */ /* v173b soft dome down, flame structure reads */ /* v173 concentrated bright core */ /* v172 bright core oval behind figure f36 */
+ /* v177f horizon glow strip removed: sprite ellipse edge was the straight line *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line */ /* v175c warm fog strips dissolve straight horizon at feet */drawPts(PTS.seaTor,[1.0,0.97,0.92],1.5,.34,0,true); /* v177 sea sparkles through flame haze, not buried */smokeTex(-2.6,-1.70,-1.28,6.8,1.15,.28,[0.30,0.055,0.014]);smokeTex(2.7,-1.60,-1.24,6.6,1.05,.26,[0.29,0.050,0.013]);smokeTex(0,-1.86,-1.16,8.5,1.0,.24,[0.27,0.045,0.012]);smokeTex(-1.2,-1.54,-1.05,5.5,.8,.20,[0.28,0.048,0.013]);smokeTex(1.5,-1.66,-1.08,5.2,.75,.18,[0.28,0.048,0.013]); /* v186 horizon smoke halved+warmer, dark band melts */ /* v185 horizon smoke ridge halved+staggered, dark band gone, warm haze only */ /* v181c ragged smoke sits ON horizon line, staggered heights *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line *//* v177f horizon glow strip removed: sprite ellipse edge was the straight line */ /* v177b ragged smoke+glow strips eat straight horizon */flameBillboard(0,-1.10,-2.02,7.5,2.60,1.00, /* v186b */ /* v186 */ /* v185 heart shrunk to f36 oval */ /* v184c core narrower, red surround reads */[1.42,1.22,0.72]) /* v184b core heart raised above ridge, figure stands inside it like f36 */ /* v183 */ /* v182 bright core enlarged: wider+taller oval heart like f36 */ /* v181 low yellow heart wide oval like f36, upper stays pure deep red */; /* v179b core lower oval */ /* v179 CORE LAST: yellow-white oval over smoke, behind figure like f36 */flameBillboard(0,-1.12,-1.96,5.7,2.05,0.96, /* v186b */ /* v186 */ /* v185 */ /* v184c */[1.58,1.38,0.84]); /* v184b */ /* v183 */ /* v182 inner heart enlarged */ /* v181 inner heart wider */ /* v179 inner white-hot heart */billboard(0,-1.12,-1.92,6.4,1.7,TEX.soft,.22,true,[1.55,0.85,0.28]); /* v186 */ /* v185 diffuse amber haze around smaller heart */ /* v184b */ /* v183 bloom ellipse shrunk so ragged core reads */ /* v182 core bloom enlarged */ /* v179b */ /* v179 core bloom */person3d(0,-1.80,-1.55,0.58,t); /* v185 small figure before core like f36 */ /* v172 small figure before core like f36 */
+ /* v177d foreground crowd billboard removed: its straight top edge WAS the horizon line */
  fogSprites(t,[0.62,0.26,0.14]);
 }
 function sceneOvo(t){
@@ -5307,9 +5333,9 @@ function sceneOvo(t){
  drawPts(PTS.seaOvo,[0.95,0.89,0.82],1.7,.42,0,true);
  var hx=0.38,hz=-3.62,base=-2.08;
  // ground
- draw(GEO.ground,mul(tr(0,base,hz),sc(19,1,11)),3,[0.030,0.024,0.020],1);
+ draw(GEO.ground,mul(tr(0,base,hz-6.0),sc(34,1,42)),3,[0.062,0.044,0.032],1); /* v176c OVO ground edge pushed back too */ /* v172 ground to screen bottom */ /* v172 warm foreground ground, not black void */
  // body + roof
- draw(GEO.box,mul(tr(hx,base+1.08,hz),sc(2.72,2.16,2.3)),10,[0.078,0.061,0.052],1); /* v167 wall reads warm grey-brown like f38 */ /* v165 wall base up: siding boards actually read, not smooth */
+ draw(GEO.box,mul(tr(hx,base+1.08,hz),sc(2.72,2.16,2.3)),10,[0.105,0.082,0.068],1); /* v178 house reads through smoke */ /* v167 wall reads warm grey-brown like f38 */ /* v165 wall base up: siding boards actually read, not smooth */
  draw(GEO.roof,mul(tr(hx,base+2.16,hz),sc(3.12,3.76,2.62)),9,[1,1,1],1);
  draw(GEO.gable,mul(tr(hx,base+2.16,hz),sc(2.72,3.76,2.3)),10,[0.070,0.056,0.049],1); /* v167 */ /* v165 */
  // fascia boards along gable roof edges + ridge cap
@@ -5337,6 +5363,13 @@ function sceneOvo(t){
   draw(GEO.plane,mul(tr(hx+w[0],base+w[1],wz),sc(.40,.80,1)),4,[1,1,1],1);
   billboard(hx+w[0],base+w[1],wz+.06,1.05,1.4,TEX.soft,.14,true,[1.0,0.36,0.10]);
  });
+ // v173 side-wall windows (+x face) glowing through smoke: house depth, not flat facade
+ [[0.55,1.48],[-0.45,1.48],[0.55,0.55],[-0.45,0.55]].forEach(function(w){
+  draw(GEO.plane,mul(tr(hx+1.372,base+w[1],hz+w[0]),mul(rotY(1.5708),sc(.40,.80,1))),4,[1,1,1],1)});
+ // v173 window sill shadows + right corner shade strip: facade relief
+ [[.30,1.48],[.92,1.48],[.30,.55],[.92,.55]].forEach(function(w){
+  draw(GEO.box,mul(tr(hx+w[0],base+w[1]-0.47,wz+.01),sc(.52,.05,.06)),3,[0.028,0.022,0.020],1)});
+ draw(GEO.box,mul(tr(hx+1.30,base+1.08,hz+1.17),sc(.10,2.16,.04)),3,[0.030,0.024,0.022],1);
  // porch left: deck, posts, roof, door, stairs, people
  var px=hx-1.74,pz=hz+0.62,deckY=base+0.62; /* v165 porch pulled into frame like f38 */
  draw(GEO.box,mul(tr(px,deckY,pz),sc(2.02,.13,2.05)),3,[0.11,0.094,0.082],1);
@@ -5368,19 +5401,21 @@ function sceneOvo(t){
  [[-.8],[.8]].forEach(function(q){draw(GEO.box,mul(tr(px+q[0],deckY+1.18,pz+.86),mul(rotZ(q[0]>0?.7:-.7),sc(.05,.42,.05))),3,[0.07,0.06,0.052],1)});
  billboard(px,deckY+.95,pz+.55,1.9,1.1,TEX.soft,.20,true,[1.0,0.40,0.14]);
  // smoke right, rising particles + fog sprites
- drawPts(PTS.smoke,[0.96,0.46,0.30],22,.16,3.6,false); /* v167 deeper peach particles */ /* v162 peach */
+ drawPts(PTS.smoke,[0.96,0.46,0.30],30,.22,3.6,false); /* v176 denser rising smoke particles */ /* v175 smoke particles bigger+denser */ /* v167 deeper peach particles */ /* v162 peach */
  billboard(3.55,0.0,-2.2,3.6,4.0,TEX.soft,.03,true,[0.92,0.34,0.13]);
  flameBillboard(2.85,-1.25,-2.2,3.6,2.7,.16); /* v162 less dark-red base */ /* v161 */
- smokeTex(2.45,0.65,-1.7,5.2,3.2,.68, /* v171 */[1.06,0.35,0.17]); /* v169 wider, left edge diffuse */ /* v168 smoke罩右墙: shifted left over right wall, windows glow through */
- smokeTex(2.15,1.62,-1.85,4.0,2.7,.46,[1.06,0.35,0.17]); /* v168 smoke over right roof slope */
- smokeTex(2.95,-0.65,-1.8,3.6,2.9,.64, /* v171 */ /* v170b right column less blown */[1.06,0.35,0.17]); /* v168 lower smoke wraps wall base */
- smokeTex(2.05,1.30,-1.9,3.1,2.4,.52,[1.06,0.35,0.17]); /* v163 */
- smokeTex(3.25,1.10,-2.0,3.3,2.9,.72, /* v171 */[1.06,0.35,0.17]); /* v163 */
+ smokeTex(2.55,0.55,-1.7,6.2,4.0,.42, /* v174 main smoke pulled over side wall, boundary inside wall */ /* v173b main smoke right, left edge off roof */ /* v173 less uniform wash */ /* v172 thick smoke covers right wall */ /* v171 */[1.06,0.35,0.17]); /* v169 wider, left edge diffuse */ /* v168 smoke罩右墙: shifted left over right wall, windows glow through */
+ smokeTex(2.35,1.55,-1.85,5.0,3.5,.40, /* v172 */[1.06,0.35,0.17]); /* v168 smoke over right roof slope */
+ smokeTex(2.95,-0.65,-1.8,4.6,3.8,.62, /* v172 */ /* v171 */ /* v170b right column less blown */[1.06,0.35,0.17]); /* v168 lower smoke wraps wall base */
+ smokeTex(2.15,1.30,-1.9,4.1,3.3,.52, /* v172 */[1.06,0.35,0.17]); /* v163 */
+ smokeTex(3.25,1.10,-2.0,4.3,3.8,.64, /* v172 */ /* v171 */[1.06,0.35,0.17]); /* v163 */
  smokeTex(3.65,-1.70,-1.6,2.7,1.55,.40,[1.06,0.35,0.17]); /* v166 smoke fully right of lower-right window, no dark wedge */
- smokeTex(2.10,-0.05,-1.55,3.8,2.6,.42,[1.06,0.35,0.17]); /* v169 wider licking smoke */
- smokeTex(1.20,0.55,-1.45,6.4,3.9,.20,[1.02,0.36,0.19]); /* v170 wider bridge haze dissolves smoke/house boundary */ /* v169 faint wide haze bridging smoke into house, kills left cut */ /* v168 licking smoke reaches right window column edge */
- billboard(hx+0.4,base+0.12,hz+1.9,4.6,1.1,TEX.soft,.26,true,[1.0,0.36,0.10]);
- billboard(0,-2.6,2.6,9.5,1.9,TEX.crowd,.94,false);
+ smokeTex(2.35,-0.15,-1.55,4.8,3.5,.38, /* v172 */[1.06,0.35,0.17]); /* v169 wider licking smoke */
+ smokeTex(1.25,0.45,-1.45,8.0,4.7,.22, /* v174 bridge haze stronger */ /* v173 bridge haze stronger */ /* v172 */[1.02,0.36,0.19]); /* v170 wider bridge haze dissolves smoke/house boundary */ /* v169 faint wide haze bridging smoke into house, kills left cut */ /* v168 licking smoke reaches right window column edge */
+ smokeTex(2.50,0.05,-1.30,5.2,4.0,.28,[1.04,0.36,0.18]); /* v174 smoke layer in front of side-wall windows, dissolves wall/smoke boundary */
+ smokeTex(3.3,2.05,-1.75,4.6,3.2,.52,[1.05,0.36,0.18]);smokeTex(2.5,-1.55,-1.5,5.4,2.6,.54,[1.03,0.34,0.16]); /* v175 extra smoke crowns roof right + pools at wall base like f38 */billboard(hx+0.4,base+0.12,hz+1.9,4.6,1.1,TEX.soft,.26,true,[1.0,0.36,0.10]);
+ billboard(0,-3.2,2.6,9.5,1.9,TEX.crowd,.55,false); /* v172 */
+ billboard(0,-2.15,0.8,10,1.6,TEX.soft,.16,true,[0.85,0.38,0.16]); /* v172 warm light pool foreground */smokeTex(1.9,-2.05,-1.35,7.2,2.0,.34,[1.0,0.34,0.15]);smokeTex(-1.8,-2.25,-1.2,6.2,1.8,.20,[0.72,0.28,0.14]); /* v176 smoke pools at wall base + foreground haze, dead black bottom gone */
  fogSprites(t,[0.55,0.36,0.28]);
 }
 /* ---------- post: bloom + tonemap ---------- */
@@ -5420,8 +5455,9 @@ function frame(now){
  curT=(now-t0)/1000;
  // auto 运镜 sway when idle
  var idle=now-lastTouch>2600&&!drag;
- var swayYaw=idle?Math.sin(curT*.16)*.20:0,swayPitch=idle?Math.sin(curT*.11)*.045:0;
- yaw+=(tYaw+swayYaw-yaw)*.055;pitch+=(tPitch+swayPitch-pitch)*.055;
+ var swayYaw=idle?Math.sin(curT*.16)*(mode==='ovo'?.07:.20):0, /* v173c ovo sway small, 3/4 holds */swayPitch=idle?Math.sin(curT*.11)*.045:0;
+ var modeYaw=mode==='ovo'?0.34:0; /* v173c */ /* v173b */ /* v173 OVO slight 3/4 view, side wall reads */
+ yaw+=(tYaw+swayYaw+modeYaw-yaw)*.055;pitch+=(tPitch+swayPitch-pitch)*.055;
  var modeRad=mode==='live'?7.0:mode==='toronto'?7.3:7.25; /* v171 planet close-up / fire lower-half / house fills mid-screen */
  if(idle)tRad+=(modeRad-tRad)*.03;radius+=(tRad-radius)*.07;
  var modeLookY=mode==='live'?-0.25:mode==='toronto'?0.22:0.28; /* v171 toronto horizon down, fire fills lower half */lookY+=(modeLookY-lookY)*.04;
@@ -5650,4 +5686,12 @@ body.watch #v171pills,body.watch #stage .scene-bar{opacity:0!important;pointer-e
  window.__v171={closePanel:closePanel,panelOpen:panelOpen};
 })();
 </script>
+<style>/* v181 display-button overlap fix: pill shared the scene-bar slot (y778 vs bar y774)
+   and covered 多伦多/真实视频 during fade. Now it sits UNDER the bottom stack,
+   invisible+non-interactive while UI is up, only rises in watch mode when the
+   scene bar is already hidden; bottom stack never blocks it in watch mode. */
+#stage #watchPill{z-index:8!important;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+body.watch #stage #watchPill{visibility:visible;transition:opacity .4s .55s,visibility 0s .55s}
+body.watch #stage .stage-bottom{pointer-events:none!important}
+</style>
 </body></html>
