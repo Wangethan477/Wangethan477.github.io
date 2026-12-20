@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v170 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v171 -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -4877,7 +4877,7 @@ var FS=[
 ' a=alpha*vert*streak*(0.35+0.65*fres);c=col*(0.75+0.45*sin(time*2.1));',
 '}else if(mode==2){ /* toronto fire ground */',
 ' vec2 p=wp.xz;float d=length((p-vec2(0.0,-1.7))*vec2(0.30,0.52));float n=fbm(p*1.7+vec2(0.0,time*0.05));',
-' float glow=exp(-d*d*1.45);',
+' float glow=exp(-d*d*2.35); /* v171 fire glow concentrated behind figure, foreground not lit carpet */',
 ' c=mix(vec3(0.030,0.006,0.004),vec3(0.30,0.038,0.010),n);',
 ' float tongue=fbm(vec2(p.x*2.8,p.y*1.4-time*0.30));float tongue2=fbm(vec2(p.x*6.0+3.1,p.y*2.6-time*0.5));',
 ' c+=vec3(0.44,0.075,0.010)*glow*(0.30+0.85*tongue);c+=vec3(0.68,0.20,0.045)*pow(glow,3.0)*(0.25+0.95*tongue2); /* v170 foreground glow deeper red, not bright orange carpet */',
@@ -4885,7 +4885,7 @@ var FS=[
 ' float ridge=smoothstep(0.86,1.0,sin(p.y*4.6+fbm(p*0.9)*3.2));c+=vec3(0.55,0.17,0.03)*ridge*glow*0.35;',
 ' float grass=smoothstep(0.42,0.96,noise(vec2(p.x*150.0,p.y*7.0)));float patch=fbm(p*vec2(0.55,0.9)+4.7);c*=0.34+0.78*grass;c*=0.45+0.85*smoothstep(0.28,0.78,patch); /* v162 dark gaps in wheat */',
 ' float ember=smoothstep(0.93,1.0,noise(p*26.0+vec2(0.0,-time*0.35)));c+=vec3(1.0,0.5,0.16)*ember*glow*0.5;',
-' c*=exp(-max(p.y-0.2,0.0)*2.45)*0.92+0.008;c*=1.0-0.965*smoothstep(-1.85,0.15,p.y);c*=0.34+0.66*smoothstep(0.22,0.82,fbm(p*vec2(0.42,0.75)+9.1));c*=0.55+0.45*smoothstep(0.30,0.85,fbm(vec2(p.x*0.85+3.3,p.y*0.5))); /* v170 foreground sinks to dark red shadow, horizontal band broken into patches */ /* v163 foreground dark + patchy, band edge broken */',
+' c*=exp(-max(p.y-0.2,0.0)*3.10)*0.92+0.004;c*=1.0-0.94*smoothstep(-1.85,0.15,p.y); /* v171 foreground sinks near-black */c*=0.34+0.66*smoothstep(0.22,0.82,fbm(p*vec2(0.42,0.75)+9.1));c*=0.55+0.45*smoothstep(0.30,0.85,fbm(vec2(p.x*0.85+3.3,p.y*0.5))); /* v170 foreground sinks to dark red shadow, horizontal band broken into patches */ /* v163 foreground dark + patchy, band edge broken */',
 ' c*=0.06+0.94*smoothstep(4.2,9.2,dist);c*=0.08+0.92*smoothstep(-4.6,-2.4,p.y);',
 '}else if(mode==3){ /* lit solid: house / roof / railing */',
 ' float sid=0.985+0.015*sin(wp.y*47.0); /* v166 trim no soft bands */c=col*sid*(0.20+0.85*dif)+vec3(1.0,0.62,0.38)*spec*0.10;',
@@ -4911,32 +4911,32 @@ var FS=[
 ' c+=vec3(1.0,0.46,0.22)*pow(max(dot(N,normalize(vec3(0.85,0.30,0.35))),0.0),2.5)*0.20;',
 ' c+=vec3(0.55,0.62,0.75)*fres*0.035;',
 '}else if(mode==10){ /* house wall siding */',
-' float bRow=floor(wp.y*8.4+hash(vec2(floor(wp.x*1.7),1.3))*0.6);float bHash=hash(vec2(bRow,3.7));float bFrac=fract(wp.y*8.4+hash(vec2(floor(wp.x*1.7),1.3))*0.6);float board=(0.30+0.70*smoothstep(0.0,0.22,bFrac))*(0.34+1.05*bHash);board*=0.82+0.36*fbm(vec2(wp.x*6.0,bRow*1.7)); /* v166 finer irregular boards, sharp lip, tone varies along length */',,
-' float grime=0.26+1.05*fbm(vec2(wp.x*2.2+wp.z*1.6,wp.y*1.9));float streak=0.70+0.55*fbm(vec2((wp.x+wp.z)*11.0,wp.y*0.55));grime*=streak;grime*=0.32+1.05*smoothstep(0.28,0.80,fbm(vec2(wp.x*0.9+7.3,wp.y*0.8))); /* v164b */ /* v164 large dark/light patches, wall not one flat tone */',,
+' float bRow=floor(wp.y*8.4+hash(vec2(floor(wp.x*1.7),1.3))*0.6);float bHash=hash(vec2(bRow,3.7));float bFrac=fract(wp.y*8.4+hash(vec2(floor(wp.x*1.7),1.3))*0.6);float board=(0.16+0.84*smoothstep(0.0,0.20,bFrac))*(0.30+1.15*bHash); /* v171 siding lip shadow stronger */board*=0.82+0.36*fbm(vec2(wp.x*6.0,bRow*1.7)); /* v166 finer irregular boards, sharp lip, tone varies along length */',,
+' float grime=0.16+1.30*fbm(vec2(wp.x*2.2+wp.z*1.6,wp.y*1.9)); /* v171 wall stains/patches read, not flat */float streak=0.70+0.55*fbm(vec2((wp.x+wp.z)*11.0,wp.y*0.55));grime*=streak;grime*=0.32+1.05*smoothstep(0.28,0.80,fbm(vec2(wp.x*0.9+7.3,wp.y*0.8))); /* v164b */ /* v164 large dark/light patches, wall not one flat tone */',,
 ' float lowDark=mix(0.55,1.0,smoothstep(-2.1,-0.6,wp.y));',
 ' c=col*board*grime*lowDark*(0.18+0.88*dif)+vec3(1.0,0.60,0.36)*spec*0.06;',
 ' c+=vec3(1.0,0.46,0.22)*pow(max(dot(N,normalize(vec3(0.85,0.22,0.4))),0.0),2.0)*0.17; /* v167 smoke-side warm wash stronger */', /* v161 smoke-side warm wash */
 ' c+=vec3(0.95,0.42,0.18)*exp(-abs(wp.y+1.15)*1.15)*0.16;', /* v161 */
 ' float seam=0.78+0.22*pow(0.5+0.5*sin((wp.x+bHash*0.9)*13.0),4.0);c*=seam; /* v166 butt joints offset per row */c*=mix(vec3(0.82,0.88,1.06),vec3(1.10,0.94,0.82),smoothstep(-1.2,1.6,wp.x)); /* v164 vertical plank seams + cool left to warm smoke-side right */',,
-' c+=vec3(1.0,0.42,0.16)*(exp(-pow((wp.x-0.68)*2.4,2.0))+exp(-pow((wp.x-1.30)*2.4,2.0)))*exp(-abs(wp.y+0.55)*1.25)*0.21; /* v167 window spill pools on wall */',
+' c+=vec3(1.0,0.42,0.16)*(exp(-pow((wp.x-0.68)*2.4,2.0))+exp(-pow((wp.x-1.30)*2.4,2.0)))*exp(-abs(wp.y+0.55)*1.25)*0.32; /* v171 window light spill pools read on wall */',
 ' c+=vec3(0.85,0.55,0.34)*fres*0.05;',
 '}else if(mode==11){ /* v154 billowing flame cloud: domain-warped fbm rising */',
 ' vec2 fp=vuv;float warp=fbm(vec2(fp.x*2.6,fp.y*1.8-time*0.22));fp.x+=sin(fp.y*5.2-time*1.35+warp*4.5)*0.05*fp.y;fp.x+=(fbm(vec2(fp.y*3.0-time*0.5,fp.x*2.0))-0.5)*0.10*fp.y; /* v163 curl/roll sideways as it rises */',
 ' float roll=fbm(vec2(fp.x*2.2-time*0.16,fp.y*1.4-time*0.30));float body=fbm(vec2(fp.x*2.3+warp*1.9+(roll-0.5)*1.6,fp.y*2.5-time*0.42+warp*1.2)); /* v169 wider bright cloud cores */ /* v163 billow roll */',
 ' float body2=fbm(vec2(fp.x*6.5-warp*2.4,fp.y*4.6-time*0.66));',
 ' float horiz=pow(1.0-smoothstep(0.05,0.50,abs(fp.x-0.5)),1.35); /* v167 tongues diffuse wide, no plane edge */float tongue=fbm(vec2(fp.x*3.6+warp*2.2,fp.y*2.2-time*0.70)); /* v169 wide billows, no vertical tongue columns */',
-' float topEdge=0.42+0.44*fbm(vec2(fp.x*4.4+warp*2.0,time*0.20)); /* v166 lower, more uneven tops */float vert=smoothstep(0.0,0.34,fp.y)*(1.0-smoothstep(topEdge,topEdge+0.58,fp.y+(body-0.5)*0.80)); /* v167 base+top dissolve long */ /* v163 uneven rolling flame tops, no flat curtain */',
-' float col1=fbm(vec2(fp.x*3.2+warp*2.6,fp.y*2.4-time*0.55));float gaps=0.30+0.70*smoothstep(0.34,0.88,col1); /* v170 rolling dark pockets inside cloud, soft blobs not pillar seams */ /* v169 gaps are soft blobs, never pillar seams */ /* v167 seams shallower, tongues melt together */',
+' float topEdge=0.30+0.62*fbm(vec2(fp.x*3.1+warp*2.4,time*0.16)); /* v171 tongue tops stagger high/low, no even fire wall */float vert=smoothstep(0.0,0.34,fp.y)*(1.0-smoothstep(topEdge,topEdge+0.58,fp.y+(body-0.5)*0.80)); /* v167 base+top dissolve long */ /* v163 uneven rolling flame tops, no flat curtain */',
+' float col1=fbm(vec2(fp.x*3.2+warp*2.6,fp.y*2.4-time*0.55));float rollD=fbm(vec2(fp.x*1.7-time*0.10,fp.y*1.25-time*0.20));float gaps=(0.22+0.78*smoothstep(0.32,0.88,col1))*(0.38+0.62*smoothstep(0.30,0.80,rollD)); /* v171 big left/right rolling dark masses cut the flame, not uniform */ /* v169 gaps are soft blobs, never pillar seams */ /* v167 seams shallower, tongues melt together */',
 ' float fl=clamp((body*0.62+body2*0.38+tongue*0.40-0.47)*2.35,0.0,1.0)*horiz*vert*gaps; /* v167 softer threshold, diffuse body */ /* v162 */',
 ' c=mix(vec3(0.20,0.016,0.004),vec3(0.92,0.23,0.026),smoothstep(0.05,0.55,fl)); /* v162 darker fire base */',
 ' c=mix(c,vec3(1.08,0.60,0.17),smoothstep(0.42,0.84,fl)); /* v168 amber core wider, less yellow */',
 ' c=mix(c,vec3(1.22,0.74,0.30),smoothstep(0.66,0.98,fl)*0.72); /* v169 amber core, no pale-yellow pillars */ /* v168 broad amber-white core like f33, not narrow yellow column */',
-' c*=0.42+0.58*smoothstep(0.22,0.82,col1);c=mix(c,vec3(0.16,0.012,0.003),smoothstep(0.55,0.18,col1)*smoothstep(0.25,0.75,fp.y)*0.55); /* v170 deep-red smoke shadows roll through flame like f33 */c*=col;a=alpha*fl;',
+' c*=0.42+0.58*smoothstep(0.22,0.82,col1);c=mix(c,vec3(0.13,0.010,0.003),max(smoothstep(0.55,0.18,col1),smoothstep(0.52,0.20,rollD))*smoothstep(0.18,0.72,fp.y)*0.68); /* v171 deep smoke shadows roll left+right through flame like f33 */c*=col;a=alpha*fl;',
 '}else if(mode==12){ /* v162 textured smoke: fbm alpha, true color (peach OVO / dark toronto) */',
 ' vec2 sp=vuv;float sw=fbm(vec2(sp.x*2.2,sp.y*1.7-time*0.06));',
 ' float sb=fbm(vec2(sp.x*3.1+sw*2.2,sp.y*2.6-time*0.10+sw*1.4));',
 ' float sb2=fbm(vec2(sp.x*6.8-sw*2.6,sp.y*5.2-time*0.16));',
-' float topCut=0.46+(sw-0.5)*0.38+(sb2-0.5)*0.22;float leftCut=(fbm(vec2(sp.y*2.6-time*0.05,sw*3.0))-0.5)*0.44;float edge=smoothstep(leftCut,leftCut+0.68,sp.x) /* v170 wider noise-broken left fade, no visible boundary line on house */*smoothstep(1.0,0.55,sp.x)*smoothstep(0.0,0.30,sp.y)*smoothstep(1.0,topCut,sp.y);edge*=edge; /* v169 left edge noise-broken + wide fade, no straight cut over house */ /* v163 smoke top edge noise-broken, no straight clip line */',
+' float topCut=0.46+(sw-0.5)*0.38+(sb2-0.5)*0.22;float leftCut=(fbm(vec2(sp.y*2.6-time*0.05,sw*3.0))-0.5)*0.44;float rightCut=0.98-(fbm(vec2(sp.y*3.1+time*0.04,sw*2.6+5.0))-0.5)*0.52;float edge=smoothstep(leftCut,leftCut+0.68,sp.x)*smoothstep(rightCut,rightCut-0.62,sp.x) /* v171 right smoke edge ragged dissolve, no straight cut */*smoothstep(0.0,0.30,sp.y)*smoothstep(1.0,topCut,sp.y);edge*=edge; /* v169 left edge noise-broken + wide fade, no straight cut over house */ /* v163 smoke top edge noise-broken, no straight clip line */',
 ' float dens=smoothstep(0.18,0.92,sb*0.72+sb2*0.42)*edge;dens*=1.0-0.55*smoothstep(0.62,1.0,sp.y); /* v166 soft density, no stepped contour wedge */',
 ' c=col*(0.40+0.62*sb+0.22*sb2);c=mix(c,col*vec3(0.42,0.30,0.34),smoothstep(0.62,0.20,sb)*0.55);c+=col*vec3(0.30,0.16,0.06)*smoothstep(0.68,0.95,sb2); /* v170 smoke has lit crests + mauve shadow pockets, not flat peach blob */ /* v167 deeper */a=alpha*dens*0.88; /* v167 peach stays peach, not blown white */ /* v166 luminous haze over lit windows, never darker than window */',
 '}else if(mode==8){ /* laser core */',
@@ -5138,14 +5138,14 @@ function applySize(){var r=stage.getBoundingClientRect();W=r.width||390;H=r.heig
  window.__v150.pr=pr;window.__v150.pixels=cv.width+'x'+cv.height}
 applySize();addEventListener('resize',applySize);
 /* ---------- camera orbit ---------- */
-var yaw=0,pitch=0.06,radius=9.2,tYaw=0,tPitch=0.06,tRad=9.2,drag=null,lastTouch=0;
+var yaw=0,pitch=0.06,radius=7.4,tYaw=0,tPitch=0.06,tRad=7.4,drag=null,lastTouch=0,lookY=0.05; /* v171 closer cinematic framing */
 cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId);hint.style.opacity='0'});
 cv.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;
  tYaw=Math.max(-.62,Math.min(.62,tYaw-(e.clientX-drag.x)*.0042));
  tPitch=Math.max(-.16,Math.min(.34,tPitch+(e.clientY-drag.y)*.0028));
  drag.x=e.clientX;drag.y=e.clientY;lastTouch=performance.now()});
 ['pointerup','pointercancel'].forEach(function(ev){cv.addEventListener(ev,function(){drag=null;lastTouch=performance.now()})});
-cv.addEventListener('wheel',function(e){e.preventDefault();tRad=Math.max(7.2,Math.min(11.5,tRad+e.deltaY*.006))},{passive:false});
+cv.addEventListener('wheel',function(e){e.preventDefault();tRad=Math.max(6.0,Math.min(11.5,tRad+e.deltaY*.006))},{passive:false});
 /* ---------- draw helpers ---------- */
 var VP=null,camPos=[0,1.4,9.2],fogCol=[0.03,0.008,0.012],fogDen=0.028,curT=0;
 function draw(geo,model,modeI,col,alpha,tex,additive){
@@ -5269,13 +5269,13 @@ function sceneToronto(t){
  // fire ground + 3D wheat blades (parallax layers)
  draw(GEO.ground,mul(tr(0,-1.72,-1.6),sc(19,1,11)),2,[1,1,1],1);
  gl.disable(gl.CULL_FACE);
- draw(GEO.grass,mul(tr(0,0,0),sc(1,1,1)),2,[1,1,1],.16); /* v170 blades dimmer, no lit orange strip */ /* v163 foreground blades dimmer */ /* v161 foreground less bright carpet */
+ draw(GEO.grass,mul(tr(0,0,0),sc(1,1,1)),2,[1,1,1],.15); /* v171 fine dark grass shadow, no orange strip */ /* v163 foreground blades dimmer */ /* v161 foreground less bright carpet */
  billboard(0,-0.85,-3.6,11,1.7,TEX.soft,.15,true,[0.82,0.24,0.07]);
- flameBillboard(0,-0.72,-3.30,10.2,4.4,.50,[0.52,0.10,0.05]); /* v168 deep-red outer flame halo */
- flameBillboard(0,-0.85,-2.95,8.0,3.6,.56); /* v168 main cloud wider */
+ flameBillboard(0,-0.72,-3.30,10.2,4.4,.34,[0.52,0.10,0.05]); /* v171 less wash */ /* v168 deep-red outer flame halo */
+ flameBillboard(0,-0.85,-2.95,8.0,3.6,.48); /* v168 main cloud wider */
  flameBillboard(-2.3,-1.18,-2.55,5.6,2.5,.19); /* v168 side tongues dissolve into cloud, no distinct yellow columns */
  flameBillboard(2.4,-1.22,-2.6,5.4,2.4,.17); /* v168 */
- flameBillboard(0,-1.02,-2.2,6.4,2.4,.78); /* v169 core wider, merges side clouds */ /* v168 wide low core behind figure, f33 oval glow */
+ flameBillboard(0,-1.02,-2.2,6.4,2.4,.68); /* v169 core wider, merges side clouds */ /* v168 wide low core behind figure, f33 oval glow */
  flameBillboard(-1.15,-0.88,-2.75,5.2,2.6,.34); /* v169 was narrow tall pillar */
  flameBillboard(1.25,-0.92,-2.8,5.0,2.5,.32); /* v169 was narrow tall pillar */
  flameBillboard(0,-0.45,-3.15,5.2,3.6,.30);
@@ -5290,7 +5290,7 @@ function sceneToronto(t){
  smokeTex(1.5,-0.05,-2.55,4.2,1.3,.52,[0.06,0.012,0.008]);
  smokeBillboard(-2.6,-1.55,-2.05,7.5,1.3,.34, /* v170b break foreground horizon line */[0.10,0.018,0.008]); /* v167 front dark layer thinned, no straight cut */ /* v166 dark smoke breaks straight flame base */
  smokeBillboard(2.7,-1.58,-2.0,7.0,1.2,.32, /* v170b */[0.10,0.018,0.008]); /* v167 */
- billboard(0,-1.05,-2.35,7.4,3.4,TEX.soft,.58,true,[1.02,0.44,0.10]); /* v170 less uniform orange wash, flame structure reads */ /* v168 core glow enlarged to f33 width */
+ billboard(0,-1.05,-2.35,6.2,3.0,TEX.soft,.26,true,[1.02,0.44,0.10]); /* v171 soft wash down, tongues read */ /* v171 core glow narrower behind figure */ /* v168 core glow enlarged to f33 width */
  smokeBillboard(0,-0.88,-3.3,14,1.9,.38,[0.15,0.028,0.010]);
  smokeBillboard(0,-1.28,-2.9,13,1.1,.30,[0.13,0.024,0.008]);
  smokeBillboard(-3.4,-0.55,-3.15,7,1.5,.24,[0.10,0.018,0.008]);
@@ -5371,11 +5371,11 @@ function sceneOvo(t){
  drawPts(PTS.smoke,[0.96,0.46,0.30],22,.16,3.6,false); /* v167 deeper peach particles */ /* v162 peach */
  billboard(3.55,0.0,-2.2,3.6,4.0,TEX.soft,.03,true,[0.92,0.34,0.13]);
  flameBillboard(2.85,-1.25,-2.2,3.6,2.7,.16); /* v162 less dark-red base */ /* v161 */
- smokeTex(2.45,0.65,-1.7,5.2,3.2,.54,[1.06,0.35,0.17]); /* v169 wider, left edge diffuse */ /* v168 smoke罩右墙: shifted left over right wall, windows glow through */
+ smokeTex(2.45,0.65,-1.7,5.2,3.2,.68, /* v171 */[1.06,0.35,0.17]); /* v169 wider, left edge diffuse */ /* v168 smoke罩右墙: shifted left over right wall, windows glow through */
  smokeTex(2.15,1.62,-1.85,4.0,2.7,.46,[1.06,0.35,0.17]); /* v168 smoke over right roof slope */
- smokeTex(2.95,-0.65,-1.8,3.6,2.9,.50, /* v170b right column less blown */[1.06,0.35,0.17]); /* v168 lower smoke wraps wall base */
+ smokeTex(2.95,-0.65,-1.8,3.6,2.9,.64, /* v171 */ /* v170b right column less blown */[1.06,0.35,0.17]); /* v168 lower smoke wraps wall base */
  smokeTex(2.05,1.30,-1.9,3.1,2.4,.52,[1.06,0.35,0.17]); /* v163 */
- smokeTex(3.25,1.10,-2.0,3.3,2.9,.58,[1.06,0.35,0.17]); /* v163 */
+ smokeTex(3.25,1.10,-2.0,3.3,2.9,.72, /* v171 */[1.06,0.35,0.17]); /* v163 */
  smokeTex(3.65,-1.70,-1.6,2.7,1.55,.40,[1.06,0.35,0.17]); /* v166 smoke fully right of lower-right window, no dark wedge */
  smokeTex(2.10,-0.05,-1.55,3.8,2.6,.42,[1.06,0.35,0.17]); /* v169 wider licking smoke */
  smokeTex(1.20,0.55,-1.45,6.4,3.9,.20,[1.02,0.36,0.19]); /* v170 wider bridge haze dissolves smoke/house boundary */ /* v169 faint wide haze bridging smoke into house, kills left cut */ /* v168 licking smoke reaches right window column edge */
@@ -5421,9 +5421,12 @@ function frame(now){
  // auto 运镜 sway when idle
  var idle=now-lastTouch>2600&&!drag;
  var swayYaw=idle?Math.sin(curT*.16)*.20:0,swayPitch=idle?Math.sin(curT*.11)*.045:0;
- yaw+=(tYaw+swayYaw-yaw)*.055;pitch+=(tPitch+swayPitch-pitch)*.055;radius+=(tRad-radius)*.07;
+ yaw+=(tYaw+swayYaw-yaw)*.055;pitch+=(tPitch+swayPitch-pitch)*.055;
+ var modeRad=mode==='live'?7.0:mode==='toronto'?7.3:7.25; /* v171 planet close-up / fire lower-half / house fills mid-screen */
+ if(idle)tRad+=(modeRad-tRad)*.03;radius+=(tRad-radius)*.07;
+ var modeLookY=mode==='live'?-0.25:mode==='toronto'?0.22:0.28; /* v171 toronto horizon down, fire fills lower half */lookY+=(modeLookY-lookY)*.04;
  camPos=[Math.sin(yaw)*radius,1.05+pitch*radius*.62,Math.cos(yaw)*radius];
- var view=look(camPos,[0,0.05,-1.2],[0,1,0]);
+ var view=look(camPos,[0,lookY,-1.2],[0,1,0]); /* v171 per-scene look height */
  VP=mul(persp(0.92,W/H,0.1,80),view);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,sceneF.f);
  gl.viewport(0,0,cv.width,cv.height);
@@ -5523,4 +5526,128 @@ sync();setInterval(sync,300);addEventListener('resize',sync);
 #v154earth{-webkit-mask-image:radial-gradient(ellipse 98% 60% at 50% 28%,#000 44%,rgba(0,0,0,.42) 60%,transparent 74%); /* v163 pure top arc */
  mask-image:radial-gradient(ellipse 98% 60% at 50% 28%,#000 44%,rgba(0,0,0,.42) 60%,transparent 74%)}
 </style>
+<style>/* v171: stage = full-screen concert (f24/f36/f38). No bottom player in stage,
+   minimal floating pills above scene bar, compact panel with visible close,
+   back button always reachable. Other screens keep the player. */
+body:has(#stage.on) #player{display:none!important}
+#stage .stage-bottom{bottom:calc(12px + env(safe-area-inset-bottom))!important;left:12px;right:12px;z-index:9!important}
+#stage #watchPill{bottom:calc(18px + env(safe-area-inset-bottom))!important;z-index:10!important;display:block!important;opacity:0;pointer-events:none;transition:opacity .4s}
+body.watch #stage #watchPill{opacity:1;pointer-events:auto;transition:opacity .4s .9s}
+#stage .stage-top{position:absolute!important;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:11!important;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#stage .stage-top button{pointer-events:auto;min-height:44px!important;min-width:44px;padding:0 16px!important;border-radius:999px!important;background:rgba(10,9,11,.55)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f2ede4!important;font-size:13.5px!important;backdrop-filter:blur(14px);touch-action:manipulation}
+#stage .stage-title{font-size:12px!important;letter-spacing:.28em!important;color:rgba(242,237,228,.75)!important;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#v171pills{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+#stage #v171pills button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:44px!important;height:44px;padding:0 4px!important;border-radius:999px!important;background:rgba(12,11,13,.62)!important;border:1px solid rgba(255,255,255,.15)!important;color:#f2ede4!important;font-size:13.5px!important;font-weight:600;backdrop-filter:blur(14px);touch-action:manipulation;white-space:nowrap}
+#v171pills button[aria-expanded="true"]{background:#f2ede4!important;color:#141114!important}
+#v171pills button:active{transform:scale(.96)}
+body.watch #v171pills,body.watch #stage .scene-bar{opacity:0!important;pointer-events:none!important}
+#v171pills,#stage .scene-bar{transition:opacity .45s}
+#stage #stagePanel{position:relative;padding:10px 12px 12px!important;margin-bottom:8px!important;border-radius:20px!important;background:rgba(10,9,11,.86)!important}
+#stage #panelTitle{margin:0 52px 8px 2px!important;font-size:13px!important;line-height:44px}
+#v171panelClose{position:absolute;top:6px;right:8px;min-width:44px;min-height:44px;height:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13.5px;font-weight:700;touch-action:manipulation;z-index:2}
+#v171panelClose:active{transform:scale(.95)}
+#stage #seats .chip,#stage #lights .chip{min-height:46px!important;touch-action:manipulation}
+#stage .scene-bar button{min-height:44px!important;touch-action:manipulation}
+#poster #v171posterBack{margin-top:14px;min-height:48px;padding:0 26px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:15px;font-weight:700;touch-action:manipulation}
+</style>
+<script>/* v171 stage interaction fix (Ethan real-device: panel could not be exited).
+   Root cause in v170: panel had NO close button and blank-tap did nothing; the only
+   exit was re-tapping the small top-row toggle, while top buttons + panel + scene
+   bar + player covered half the screen. Fix: pills sit right above the panel,
+   visible 关闭 button, blank tap closes, toggle aria-expanded, back always visible,
+   auto-hide never fires while a panel is open, no player bar inside the stage. */
+(function(){
+ var stage=document.getElementById('stage');if(!stage)return;
+ var panel=document.getElementById('stagePanel');
+ var bottom=stage.querySelector('.stage-bottom');
+ var player=document.getElementById('player');
+ /* move top bar out of .stage-ui so watch-hide can never trap the back button */
+ var top=stage.querySelector('.stage-top');
+ if(top&&top.parentNode!==stage)stage.appendChild(top);
+ /* minimal floating pills (f33/f38: 观众席 / 随歌运镜) above panel + scene bar */
+ var pills=document.createElement('div');pills.id='v171pills';
+ ['seatT','camT','lightT','share'].forEach(function(id){
+   var b=document.getElementById(id);if(b)pills.appendChild(b);});
+ var share=document.getElementById('share');if(share)share.textContent='分享';
+ var light=document.getElementById('lightT');if(light)light.textContent='灯光';
+ if(bottom)bottom.insertBefore(pills,bottom.firstChild);
+ var ui=stage.querySelector('.stage-ui');if(ui)ui.style.display='none';
+ /* visible close button inside panel */
+ var closeBtn=document.createElement('button');
+ closeBtn.id='v171panelClose';closeBtn.type='button';
+ closeBtn.textContent='✕ 关闭';closeBtn.setAttribute('aria-label','关闭面板');
+ if(panel)panel.appendChild(closeBtn);
+ function panelOpen(){return panel&&panel.style.display==='block'}
+ function syncToggles(){
+   var open=panelOpen(),which=panel?panel.dataset.which:'';
+   var s=document.getElementById('seatT'),l=document.getElementById('lightT');
+   if(s)s.setAttribute('aria-expanded',open&&which==='seats'?'true':'false');
+   if(l)l.setAttribute('aria-expanded',open&&which==='lights'?'true':'false');
+ }
+ function closePanel(){
+   if(!panelOpen())return false;
+   panel.style.display='none';syncToggles();arm();return true;
+ }
+ closeBtn.addEventListener('click',function(e){e.stopPropagation();closePanel()});
+ /* keep toggle state truthful however the panel was opened/closed */
+ if(panel)new MutationObserver(syncToggles).observe(panel,{attributes:true,attributeFilter:['style','data-which']});
+ syncToggles();
+ /* auto-hide: 6.5s idle, NEVER while panel open, any stage tap re-arms */
+ function arm(){
+   clearTimeout(watchTimer);document.body.classList.remove('watch');
+   watchTimer=setTimeout(function tick(){
+     if(!stage.classList.contains('on'))return;
+     if(panelOpen()){watchTimer=setTimeout(tick,1500);return}
+     document.body.classList.add('watch');
+   },6500);
+ }
+ window.armWatch=arm;
+ var pill=document.getElementById('watchPill');
+ if(pill)pill.onclick=function(){arm()};
+ /* blank tap (not drag) closes panel; any tap wakes UI */
+ var down=null;
+ stage.addEventListener('pointerdown',function(e){
+   down={x:e.clientX,y:e.clientY,t:Date.now(),btn:!!(e.target.closest&&e.target.closest('button'))};
+   if(document.body.classList.contains('watch'))arm();
+ },true);
+ stage.addEventListener('pointerup',function(e){
+   if(!down)return;
+   var moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);
+   var quick=Date.now()-down.t<500;
+   var blank=!down.btn&&!(e.target.closest&&e.target.closest('button,#stagePanel,.scene-bar,#v171pills,.stage-top'));
+   down=null;
+   if(blank&&moved<12&&quick&&panelOpen()){closePanel();return}
+   arm();
+ },true);
+ /* leaving stage always closes panel so re-entry is clean */
+ new MutationObserver(function(){
+   if(!stage.classList.contains('on')){if(panel)panel.style.display='none';syncToggles()}
+   syncPlayer();
+ }).observe(stage,{attributes:true,attributeFilter:['class']});
+ /* no player bar in stage; restore it on every other screen; audio untouched */
+ function syncPlayer(){
+   if(!player)return;
+   var on=document.querySelector('.screen.on');
+   var id=on?on.id:'';
+   player.style.display=(id==='stage'||id==='cover'||id==='records'||id==='poster')?'none':'flex';
+ }
+ syncPlayer();setInterval(function(){syncPlayer();
+   var sh=document.getElementById('share');if(sh&&sh.textContent!=='分享')sh.textContent='分享';
+   var li=document.getElementById('lightT');if(li&&li.textContent!=='灯光')li.textContent='灯光';
+   var se=document.getElementById('seatT');if(se&&se.textContent!=='观众席')se.textContent='观众席';
+   var ti=stage.querySelector('.stage-title');
+   if(ti&&window.__v150){var m=__v150.mode();var tx=m==='live'?'DRAKE LIVE':m==='toronto'?'多伦多':'OVO LIVE';
+     if(ti.textContent!==tx)ti.textContent=tx;}
+ },400);
+ /* ticket poster gets an explicit way back to the stage */
+ var poster=document.getElementById('poster');
+ if(poster&&!document.getElementById('v171posterBack')){
+   var back=document.createElement('button');
+   back.id='v171posterBack';back.type='button';back.textContent='‹ 回舞台';
+   back.onclick=function(){if(window.go)window.go('stage')};
+   poster.appendChild(back);
+ }
+ window.__v171={closePanel:closePanel,panelOpen:panelOpen};
+})();
+</script>
 </body></html>
