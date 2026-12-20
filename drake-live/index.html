@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v200 -->
+<title>Drake · 我把演唱会放进了网站</title><!-- drake-live-new-v201 -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
@@ -5746,6 +5746,125 @@ body.watch #player{transition:none!important}
  /* audio icon truth: pPlay reflects real paused state */
  setInterval(function(){var a=document.getElementById('audio'),b=document.getElementById('pPlay');
   if(a&&b){var want=a.paused?'▶':'❚❚';if(b.textContent.trim()!==want&&/^[▶❚]/.test(b.textContent.trim()))b.textContent=want;}},400);
+})();
+</script>
+<style>/* v201 lighting fix (Ethan: 灯光转换就跟没转换一样; ref f27 panel).
+   Root cause: old #lightTint was display:none!important (v149 layer) and its
+   background was overridden by later !important rules, so color clicks changed
+   nothing visible; follow-music only pulsed that hidden layer; sea toggle only
+   redrew the hidden #seaDots. Fix: presets now (1) re-grade the actual WebGL
+   canvas (hue/saturation/brightness per color), (2) draw colored volumetric
+   beams + fog on a visible FX canvas above the 3D scene, (3) follow-music
+   drives beam/fog intensity from audio time, (4) sea 随歌/常亮/关闭 draws a
+   real light-sea layer (breathing / steady / off). */
+body #stage #v150gl{transition:filter .65s ease}
+body #stage #v201fx{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen}
+body.v149bili #stage #v201fx{display:none}
+body #stage #v201shade{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(180deg,transparent 44%,rgba(0,0,0,.90) 72%)}
+#stage #lights .chip.sel{border-color:#fff!important;background:rgba(255,255,255,.16)!important}
+#stage #lights .chip.sel .sw{box-shadow:0 0 0 2px #fff,0 0 18px currentColor!important}
+</style>
+<script>/* v201 stage lighting: five presets visibly re-light the 3D concert (f27) */
+(function(){
+ var stage=document.getElementById('stage');if(!stage)return;
+ var shade=document.createElement('div');shade.id='v201shade';stage.appendChild(shade);
+ var fx=document.createElement('canvas');fx.id='v201fx';stage.appendChild(fx);
+ var x=fx.getContext('2d');
+ var PRESETS=[
+  {name:'深蓝',rgb:[45,110,255], filter:'hue-rotate(198deg) saturate(1.75) brightness(.94) contrast(1.10)'},
+  {name:'金环',rgb:[255,196,40], filter:'hue-rotate(54deg) saturate(2.6) brightness(1.22) contrast(1.04)'},
+  {name:'红雾',rgb:[255,36,24],  filter:'saturate(2.15) brightness(1.06) contrast(1.12)'},
+  {name:'紫霞',rgb:[178,72,255], filter:'hue-rotate(256deg) saturate(2.05) brightness(1.04) contrast(1.08)'},
+  {name:'追光',rgb:[255,248,225],filter:'saturate(.12) brightness(1.46) contrast(1.14)'}
+ ];
+ var cur=-1,follow=true,sea=0; /* sea: 0 随歌 1 常亮 2 关闭 */
+ var seaPts=[];for(var i=0;i<520;i++)seaPts.push([Math.random(),Math.pow(Math.random(),1.25),.7+Math.random()*1.7,Math.random()*6.28]);
+ function rgba(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+ function apply(i){
+  cur=i;var p=PRESETS[i],gl=document.getElementById('v150gl');
+  if(gl)gl.style.setProperty('filter',p.filter,'important');
+  document.querySelectorAll('#lights .chip[data-i]').forEach(function(c,j){
+   c.classList.toggle('sel',j===i);c.setAttribute('aria-pressed',j===i?'true':'false');
+   c.style.color='rgb('+PRESETS[j].rgb.join(',')+')';});
+  stage.dataset.v201light=p.name;
+ }
+ document.querySelectorAll('#lights .chip[data-i]').forEach(function(c){
+  c.addEventListener('click',function(){apply(+c.dataset.i);},true);});
+ /* follow-music: real state, drives FX intensity below */
+ var ft=document.getElementById('followT');
+ if(ft){follow=ft.textContent.trim()!=='关';
+  ft.addEventListener('click',function(){setTimeout(function(){follow=ft.textContent.trim()!=='关';},0);});}
+ /* sea segment: capture clicks, own the state */
+ var seg=document.getElementById('seaSeg');
+ if(seg)[].forEach.call(seg.querySelectorAll('button'),function(b,i){
+  b.addEventListener('click',function(){sea=i;stage.dataset.v201sea=['随歌','常亮','关闭'][i];shade.style.opacity=i===2?'1':'0';},true);});
+ function size(){var r=stage.getBoundingClientRect();
+  fx.width=Math.max(2,Math.round(r.width));fx.height=Math.max(2,Math.round(r.height));}
+ size();addEventListener('resize',size);
+ function beam(x0,y0,x1,y1,w,c,a){
+  var dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;
+  var g=x.createLinearGradient(x0,y0,x1,y1);
+  g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));
+  x.fillStyle=g;x.beginPath();
+  x.moveTo(x0+nx*3,y0+ny*3);x.lineTo(x1+nx*w,y1+ny*w);
+  x.lineTo(x1-nx*w,y1-ny*w);x.lineTo(x0-nx*3,y0-ny*3);x.closePath();x.fill();
+ }
+ function fog(cx,cy,rx,ry,c,a){
+  var g=x.createRadialGradient(cx,cy,0,cx,cy,rx);
+  g.addColorStop(0,rgba(c,a));g.addColorStop(1,rgba(c,0));
+  x.save();x.translate(cx,cy);x.scale(1,ry/rx);x.translate(-cx,-cy);
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,rx,0,7);x.fill();x.restore();
+ }
+ var t0=performance.now();
+ function frame(now){
+  requestAnimationFrame(frame);
+  if(!stage.classList.contains('on')||document.body.classList.contains('v149bili'))return;
+  var W=fx.width,H=fx.height;if(W<10)return;
+  x.clearRect(0,0,W,H);
+  var t=(now-t0)/1000,audio=document.getElementById('audio');
+  var beat=1;
+  if(follow){
+   var ph=(audio&&!audio.paused)?audio.currentTime*3.6:t*2.2;
+   beat=.62+.55*Math.abs(Math.sin(ph))+.18*Math.abs(Math.sin(ph*2.7));
+  }
+  if(cur>=0){
+   var c=PRESETS[cur].rgb,sway=Math.sin(t*.55)*W*.06;
+   x.globalCompositeOperation='lighter';
+   /* wash + fog in preset color */
+   fog(W/2,H*.46,W*.78,H*.34,c,.34*beat);
+   fog(W/2,H*.74,W*.85,H*.26,c,.30*beat);
+   fog(W*.12,H*.30,W*.42,H*.30,c,.20*beat);
+   fog(W*.88,H*.30,W*.42,H*.30,c,.20*beat);
+   /* volumetric beams from top corners + centre, sweeping */
+   beam(W*.04,-10,W*.46+sway,H*.66,W*.13,c,.30*beat);
+   beam(W*.96,-10,W*.54-sway,H*.66,W*.13,c,.30*beat);
+   beam(W*.50,-10,W*.50+sway*1.6,H*.70,W*.16,c,.24*beat);
+   if(cur===4){ /* 追光: tight white spot on centre */
+    fog(W/2,H*.52,W*.30,H*.30,c,.55*beat);
+    beam(W/2,-10,W/2,H*.60,W*.07,c,.42*beat);
+   }
+   if(cur===1){ /* 金环: glowing ring over stage */
+    x.strokeStyle='rgba(255,232,165,'+Math.min(1,1.05*beat)+')';x.lineWidth=9;
+    x.shadowColor=rgba(c,.9);x.shadowBlur=26;
+    x.beginPath();x.ellipse(W/2,H*.42,W*.36,H*.085,0,0,7);x.stroke();
+    x.shadowBlur=0;
+   }
+  }
+  /* audience light sea: 随歌 breathing / 常亮 steady / 关闭 off */
+  if(sea!==2){
+   var base=sea===1?.95:(follow?(.35+.65*Math.abs(Math.sin(((audio&&!audio.paused)?audio.currentTime*3.6:t*2.2)))):.75);
+   x.globalCompositeOperation='lighter';
+   for(var i=0;i<seaPts.length;i++){var d=seaPts[i];
+    var tw=sea===1?1:(.45+.55*Math.abs(Math.sin(t*1.7+d[3])));
+    x.globalAlpha=Math.min(1,base*tw);
+    x.fillStyle=i%7?'#fff6e8':'#ffd9a0';
+    x.beginPath();x.arc(d[0]*W,H*.46+d[1]*H*.32,d[2],0,7);x.fill();}
+   x.globalAlpha=1;
+  }
+  x.globalCompositeOperation='source-over';
+ }
+ requestAnimationFrame(frame);
+ window.__v201={apply:apply,state:function(){return{light:cur<0?null:PRESETS[cur].name,follow:follow,sea:sea};}};
 })();
 </script>
 </body></html>
