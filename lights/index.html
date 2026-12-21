@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Name in Lights — Free Neon Name Sign Generator</title>
+<meta name="description" content="Turn any name into a glowing neon sign in 3 seconds. Free, no sign-up. Download as wallpaper or story, share it with a friend.">
+<meta property="og:title" content="Name in Lights ✨ Free Neon Name Generator">
+<meta property="og:description" content="Type a name. Watch it light up. Download & share — free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0616">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0616;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--txt:#f6f2ff;--mut:#a79cc9;--acc:#ff4fd8}
+body{background:radial-gradient(760px 420px at 50% -6%,#33195f 0%,transparent 62%),radial-gradient(520px 360px at 88% 30%,rgba(0,229,255,.13),transparent 65%),var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100svh;padding:16px 14px calc(26px + env(safe-area-inset-bottom))}
+.wrap{max-width:540px;margin:0 auto}
+.badge{display:table;margin:0 auto 8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffd7f4;background:rgba(255,79,216,.14);border:1px solid rgba(255,79,216,.4);padding:6px 12px;border-radius:999px}
+h1{font-size:36px;letter-spacing:-.6px;text-align:center;line-height:1.05}
+h1 .glow{color:var(--acc);text-shadow:0 0 14px var(--acc),0 0 38px var(--acc),0 0 70px rgba(255,79,216,.6);animation:hump 3.2s ease-in-out infinite}
+@keyframes hump{0%,100%{opacity:1}92%{opacity:1}94%{opacity:.55}96%{opacity:1}98%{opacity:.75}}
+.sub{text-align:center;color:var(--mut);margin:8px 0 14px;font-size:14.5px}
+.hero-in{margin:0 0 12px}.hero-in input{min-height:62px;font-size:24px;text-align:center;border-color:rgba(255,79,216,.55);box-shadow:0 0 0 4px rgba(255,79,216,.14),0 12px 36px rgba(255,79,216,.22)}
+.sub b{color:#fff}
+.stage{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;background:#07040f}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.live{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.1em;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:6px 10px;border-radius:999px;color:#fff}
+.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3355;margin-right:6px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;backdrop-filter:blur(10px)}
+label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:block;margin:16px 0 8px}
+label:first-child{margin-top:0}
+input[type=text]{width:100%;min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:21px;font-weight:700;padding:0 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,79,216,.18)}
+input.small{min-height:48px;font-size:16px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt);font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s,border-color .15s}
+.chip:active{transform:scale(.95)}
+.chip.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 0 18px rgba(255,79,216,.35);color:#fff}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;padding:0;transition:transform .15s}
+.sw.on{border-color:#fff;transform:scale(1.14)}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.actions{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:18px}
+.btn{min-height:56px;border-radius:16px;border:0;font-size:16px;font-weight:800;cursor:pointer;transition:transform .12s}
+.btn.main{background:linear-gradient(135deg,#ff4fd8,#8b3dff);color:#fff;box-shadow:0 10px 32px rgba(255,79,216,.45)}
+.btn.ghost{background:rgba(0,0,0,.3);color:var(--txt);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-top:14px;line-height:1.55}
+.note b{color:#ffd7f4}
+.examples{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.examples::-webkit-scrollbar{display:none}
+.ex{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:var(--mut);font-weight:700;cursor:pointer}
+footer{text-align:center;color:#6f639e;font-size:12px;margin-top:20px;line-height:1.65}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:#fff;color:#111;font-weight:800;font-size:14px;padding:13px 20px;border-radius:999px;transition:transform .32s cubic-bezier(.2,.9,.3,1.2);z-index:9;box-shadow:0 12px 34px rgba(0,0,0,.45);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">FREE · NO SIGN-UP · 3 SECONDS</div>
+  <h1>Name in <span class="glow">Lights</span></h1>
+  <p class="sub">Type any name. Watch it <b>light up</b>. Download it as your wallpaper.</p>
+
+  <div class="hero-in"><input id="name" type="text" maxlength="18" value="Emma" autocomplete="off" enterkeyhint="done" placeholder="✨ Type your name…"></div>
+  <div class="stage"><canvas id="cv" width="1080" height="1350" aria-label="Neon name sign preview"></canvas><div class="live"><i></i>LIVE PREVIEW</div></div>
+
+  <div class="examples" id="examples" aria-label="Try a name"></div>
+
+  <div class="panel">
+    <label for="sub2">Tagline <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+    <input id="sub2" class="small" type="text" maxlength="34" autocomplete="off" placeholder="e.g. est. 2026 · good vibes only">
+
+    <label>Neon color</label>
+    <div class="row" id="colors"></div>
+
+    <label>Style</label>
+    <div class="row" id="styles">
+      <button class="chip on" data-style="script">Script</button>
+      <button class="chip" data-style="bold">Bold</button>
+      <button class="chip" data-style="retro">Retro</button>
+      <button class="chip" data-style="minimal">Minimal</button>
+      <button class="chip" data-style="outline">Outline</button>
+    </div>
+
+    <label>Backdrop</label>
+    <div class="row" id="bgs">
+      <button class="chip on" data-bg="brick">Brick wall</button>
+      <button class="chip" data-bg="cafe">Café window</button>
+      <button class="chip" data-bg="night">Night sky</button>
+      <button class="chip" data-bg="plain">Plain dark</button>
+    </div>
+
+    <label>Download size</label>
+    <div class="row" id="sizes">
+      <button class="chip on" data-size="1080x1350">Post 4:5</button>
+      <button class="chip" data-size="1080x1920">Story / Wallpaper</button>
+      <button class="chip" data-size="1080x1080">Square</button>
+    </div>
+
+    <label for="glow">Glow strength</label>
+    <input id="glow" type="range" min="20" max="100" value="72">
+
+    <div class="actions">
+      <button class="btn main" id="download">⬇ Download PNG</button>
+      <button class="btn ghost" id="share">Share sign</button>
+      <button class="btn ghost" id="copyLink">Copy link</button>
+      <button class="btn ghost" id="surprise">🎲 Surprise me</button>
+    </div>
+    <p class="note">💌 <b>Send it to a friend:</b> copy the link — it reopens with <b>their</b> name already glowing.</p>
+  </div>
+  <footer>Free for personal posts, wallpapers &amp; gifts.<br>Want a full custom page for a birthday or your favorite artist? Ask us.</footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const nameEl=document.getElementById('name'),subEl=document.getElementById('sub2'),glowEl=document.getElementById('glow');
+const COLORS=[['#ff4fd8','Pink'],['#00e5ff','Cyan'],['#ffe14f','Yellow'],['#8b5cff','Purple'],['#00ff9d','Mint'],['#ff6b35','Orange'],['#ff3355','Red'],['#4f8cff','Blue'],['#ffffff','White']];
+let color=COLORS[0][0],style='script',bg='brick',bgCache=null,raf=0,flick=1;
+const colorsEl=document.getElementById('colors');
+COLORS.forEach(([hex,label],i)=>{
+  const b=document.createElement('button');b.className='sw'+(i===0?' on':'');
+  b.style.background=`radial-gradient(circle at 35% 32%,#fff 0%,${hex} 42%,${hex} 100%)`;
+  b.style.boxShadow=`0 0 16px ${hex}`;b.title=label;b.setAttribute('aria-label',label+' neon');
+  b.onclick=()=>{color=hex;document.documentElement.style.setProperty('--acc',hex);
+    colorsEl.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');queue();};
+  colorsEl.appendChild(b);
+});
+function bindChips(id,fn){const el=document.getElementById(id);el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');fn(c);queue();});}
+bindChips('styles',c=>style=c.dataset.style);
+bindChips('bgs',c=>{bg=c.dataset.bg;bgCache=null;});
+bindChips('sizes',c=>{const[w,h]=c.dataset.size.split('x').map(Number);cv.width=w;cv.height=h;
+  cv.style.aspectRatio=w+'/'+h;bgCache=null;});
+[nameEl,subEl,glowEl].forEach(el=>el.addEventListener('input',queue));
+const NAMES=['Emma','Liam','Sofia','Noah','Ava','Lucas','Mia','Ethan','Zoe','Leo','Ruby','Jack','Lily','Owen'];
+const exEl=document.getElementById('examples');
+NAMES.slice(0,8).forEach(n=>{const b=document.createElement('button');b.className='ex';b.textContent='✨ '+n;
+  b.onclick=()=>{nameEl.value=n;queue();window.scrollTo({top:0,behavior:'smooth'});};exEl.appendChild(b);});
+
+const FONTS={script:'italic 700 %spx "Snell Roundhand","Brush Script MT","Segoe Script",cursive',
+ bold:'900 %spx -apple-system,"Segoe UI",Roboto,Arial,sans-serif',
+ retro:'700 %spx Georgia,"Times New Roman",serif',
+ minimal:'300 %spx -apple-system,"Segoe UI",Roboto,Arial,sans-serif',
+ outline:'900 %spx -apple-system,"Segoe UI",Roboto,Arial,sans-serif'};
+const hexA=(hex,a)=>{const n=parseInt(hex.slice(1),16);
+  return `rgba(${n>>16&255},${n>>8&255},${n&255},${Math.max(0,Math.min(1,a))})`;};
+let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+
+function paintBg(g,W,H){
+  if(bg==='night'){
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#04060f');gr.addColorStop(.65,'#0c1130');gr.addColorStop(1,'#1c0f38');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);seed=42;
+    for(let i=0;i<260;i++){g.globalAlpha=.2+rnd()*.8;g.fillStyle=rnd()>.85?'#ffe9b8':'#fff';
+      g.beginPath();g.arc(rnd()*W,rnd()*H*.88,rnd()*2.1+.5,0,7);g.fill();}
+    g.globalAlpha=1;g.fillStyle='#f7f1da';g.shadowColor='#fff3c4';g.shadowBlur=70;
+    g.beginPath();g.arc(W*.83,H*.13,52,0,7);g.fill();g.shadowBlur=0;
+    g.fillStyle='rgba(190,180,150,.5)';[[.81,.115,9],[.85,.15,6],[.825,.16,5]].forEach(([x,y,r])=>{
+      g.beginPath();g.arc(W*x,H*y,r,0,7);g.fill();});
+  }else if(bg==='cafe'){
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#120b18');gr.addColorStop(1,'#241126');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);seed=99;
+    for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H,r=14+rnd()*64;
+      const b=g.createRadialGradient(x,y,0,x,y,r);
+      const c=['255,180,90','255,110,170','120,200,255'][i%3];
+      b.addColorStop(0,`rgba(${c},${.10+rnd()*.16})`);b.addColorStop(1,`rgba(${c},0)`);
+      g.fillStyle=b;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+    g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=10;
+    g.strokeRect(46,46,W-92,H-92);g.beginPath();g.moveTo(W/2,46);g.lineTo(W/2,H-46);g.stroke();
+  }else if(bg==='brick'){
+    g.fillStyle='#140d16';g.fillRect(0,0,W,H);seed=5;
+    const bh=62,bw=188;
+    for(let y=0,row=0;y<H;y+=bh,row++)for(let x=-bw;x<W+bw;x+=bw){
+      const ox=row%2?bw/2:0,s=16+rnd()*16;
+      g.fillStyle=`rgb(${s+26|0},${s+9|0},${s+18|0})`;
+      g.beginPath();g.roundRect(x+ox+4,y+4,bw-8,bh-8,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.045)';g.fillRect(x+ox+8,y+6,bw-16,5);
+    }
+  }else{
+    const gr=g.createRadialGradient(W/2,H*.42,60,W/2,H*.42,H*.82);
+    gr.addColorStop(0,'#201439');gr.addColorStop(1,'#060310');
+    g.fillStyle=gr;g.fillRect(0,0,W,H);
+  }
+  // film grain + vignette (pre-rendered once per bg/size)
+  seed=1234;g.globalAlpha=.05;g.fillStyle='#fff';
+  for(let i=0;i<2600;i++)g.fillRect(rnd()*W,rnd()*H,1.4,1.4);
+  g.globalAlpha=1;
+  const v=g.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.88);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.66)');
+  g.fillStyle=v;g.fillRect(0,0,W,H);
+}
+function queue(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();});}
+function draw(){
+  const W=cv.width,H=cv.height,name=(nameEl.value.trim()||'Your Name'),tag=subEl.value.trim();
+  if(!bgCache){bgCache=document.createElement('canvas');bgCache.width=W;bgCache.height=H;
+    paintBg(bgCache.getContext('2d'),W,H);}
+  ctx.drawImage(bgCache,0,0);
+  const glow=+glowEl.value*flick,cy=H*(tag?.44:.46);
+  const halo=ctx.createRadialGradient(W/2,cy,30,W/2,cy,W*.64);
+  halo.addColorStop(0,hexA(color,.34*glow/72));halo.addColorStop(.55,hexA(color,.10*glow/72));
+  halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+  let size=style==='script'?310:258;const setF=s=>ctx.font=FONTS[style].replace('%s',s);
+  setF(size);while(ctx.measureText(name).width>W*.87&&size>56){size-=10;setF(size);}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  // floor reflection
+  ctx.save();ctx.translate(0,cy+size*.78);ctx.scale(1,-.34);ctx.globalAlpha=.13;
+  ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.fillStyle=color;ctx.fillText(name,W/2,cy);ctx.restore();
+  // neon tube layers
+  [[size*.17,.13],[size*.095,.32],[size*.05,.8]].forEach(([lw,a])=>{
+    ctx.strokeStyle=hexA(color,a);ctx.lineWidth=lw;ctx.shadowColor=color;ctx.shadowBlur=glow*1.15;
+    ctx.strokeText(name,W/2,cy);});
+  if(style!=='outline'){ctx.shadowBlur=glow*.5;ctx.fillStyle='#fff';ctx.fillText(name,W/2,cy);
+    ctx.shadowBlur=glow*.95;ctx.fillStyle=hexA(color,.9);ctx.fillText(name,W/2,cy);}
+  ctx.shadowBlur=glow*.35;ctx.strokeStyle='rgba(255,255,255,.96)';ctx.lineWidth=Math.max(2.4,size*.012);
+  ctx.strokeText(name,W/2,cy);
+  if(tag){let ts=46;ctx.font=`600 ${ts}px -apple-system,"Segoe UI",Arial,sans-serif`;
+    while(ctx.measureText(tag).width>W*.82&&ts>24){ts-=3;ctx.font=`600 ${ts}px -apple-system,"Segoe UI",Arial,sans-serif`;}
+    ctx.shadowColor=color;ctx.shadowBlur=glow*.7;ctx.fillStyle=hexA(color,.95);
+    ctx.fillText(tag,W/2,cy+size*.72);}
+  ctx.shadowBlur=0;ctx.globalAlpha=.5;ctx.fillStyle='#fff';
+  ctx.font='600 32px -apple-system,"Segoe UI",Arial,sans-serif';
+  ctx.fillText('✦  name in lights  ✦',W/2,H*.925);ctx.globalAlpha=1;
+}
+// gentle neon hum: rare micro-flicker, pauses when tab hidden / reduced motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{if(document.hidden)return;
+    if(Math.random()<.16){flick=.72+Math.random()*.2;queue();
+      setTimeout(()=>{flick=1;queue();},70+Math.random()*90);}},900);
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2100);}
+function shareUrl(){const p=new URLSearchParams({n:nameEl.value.trim()||'Emma',c:color.slice(1),s:style,b:bg,g:glowEl.value});
+  if(subEl.value.trim())p.set('t',subEl.value.trim());
+  return location.origin+location.pathname+'?'+p.toString();}
+document.getElementById('download').onclick=()=>{flick=1;draw();
+  const a=document.createElement('a');a.download=(nameEl.value.trim()||'name')+'-in-lights.png';
+  a.href=cv.toDataURL('image/png');a.click();toast('Saved ✨ Set it as your wallpaper!');};
+document.getElementById('copyLink').onclick=async()=>{
+  try{await navigator.clipboard.writeText(shareUrl());toast('Link copied — send it to a friend 💌');}
+  catch(e){toast(shareUrl());}};
+document.getElementById('share').onclick=async()=>{flick=1;draw();
+  const url=shareUrl(),text=`I put my name in lights ✨ Make yours free:`;
+  try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const file=new File([blob],'name-in-lights.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,url});return;}
+    if(navigator.share){await navigator.share({title:'Name in Lights',text,url});return;}
+    throw 0;
+  }catch(e){if(e&&e.name==='AbortError')return;
+    try{await navigator.clipboard.writeText(text+' '+url);toast('Share text copied!');}catch(_){toast(url);}}};
+document.getElementById('surprise').onclick=()=>{
+  nameEl.value=NAMES[Math.floor(Math.random()*NAMES.length)];
+  const pick=s=>{const els=document.querySelectorAll(s);els[Math.floor(Math.random()*els.length)].click();};
+  pick('#colors .sw');pick('#styles .chip');pick('#bgs .chip');queue();};
+(function restore(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('n'))nameEl.value=p.get('n').slice(0,18);
+  if(p.get('t'))subEl.value=p.get('t').slice(0,34);
+  if(p.get('g'))glowEl.value=Math.max(20,Math.min(100,+p.get('g')||72));
+  const ci=COLORS.findIndex(c=>c[0].slice(1).toLowerCase()===(p.get('c')||'').toLowerCase());
+  if(ci>=0)colorsEl.querySelectorAll('.sw')[ci].click();
+  const sc=document.querySelector(`#styles [data-style="${p.get('s')}"]`);if(sc)sc.click();
+  const bc=document.querySelector(`#bgs [data-bg="${p.get('b')}"]`);if(bc)bc.click();
+  draw();
+})();
+</script>
+</body>
+</html>
